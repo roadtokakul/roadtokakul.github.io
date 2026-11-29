@@ -190,6 +190,9 @@ details.gd summary small{display:block}details.gd[open] summary{margin-bottom:6p
 .sheethead{text-align:center}.sheethead h3{margin:8px 0 2px}
 @media (max-width:370px){.stats4{grid-template-columns:repeat(2,1fr)}.kgrid{grid-template-columns:repeat(2,1fr)}.pal{grid-template-columns:repeat(6,1fr)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* waiting for approval */
+.waitc{border:1px solid rgba(217,180,95,.45);background:linear-gradient(160deg,rgba(217,180,95,.12),var(--card2) 70%)}
+.waitc small{display:block;color:var(--fg2);margin:4px 0 10px}
 </style></head><body><div id="app"></div>
 <noscript><p style="padding:20px">Road to MBBS needs JavaScript switched on.</p></noscript>
 <script>/* Road to MBBS — MDCAT practice (28 Nov 2026). The paper: 180 MCQs in 3 hours — Biology 81, Chemistry 45, Physics 36,
@@ -3143,7 +3146,7 @@ const GEN = (() => {
   return G;
 })();
 
-EXAM.genCount = {"p_vec":5,"p_force":627,"p_work":540,"p_rot":60,"p_fluid":48,"p_wave":831,"p_thermo":8,"p_estat":306,"p_curr":846,"p_emi":48,"p_ac":5,"p_modern":5,"p_nuc":100,"p_atom":4,"c_fund":243,"c_gas":238,"c_eq":132,"c_kin":42,"c_atom":52,"l_series":842,"l_prob":1892,"c_thermo":1593,"c_elec":21,"e_punct":1057,"e_vocab":105,"e_tense":1261,"e_prep":78,"e_agree":1284,"e_correct":772,"l_deduct":1535,"l_crit":42,"b_inher":1593,"b_evo":32,"b_mol":1421,"b_repro":108,"b_cell":84,"b_circ":105,"b_resp":57,"b_energy":8,"p_emag":270,"p_elec":82};
+EXAM.genCount = {"p_vec":5,"p_force":590,"p_work":518,"p_rot":60,"p_fluid":48,"p_wave":818,"p_thermo":8,"p_estat":294,"p_curr":837,"p_emi":48,"p_ac":5,"p_modern":5,"p_nuc":100,"p_atom":4,"c_fund":243,"c_gas":251,"c_eq":132,"c_kin":42,"c_atom":52,"l_series":866,"l_prob":1948,"c_thermo":1599,"c_elec":21,"e_punct":1035,"e_vocab":105,"e_tense":1259,"e_prep":78,"e_agree":1316,"e_correct":780,"l_deduct":1513,"l_crit":42,"b_inher":1532,"b_evo":32,"b_mol":1479,"b_repro":108,"b_cell":84,"b_circ":105,"b_resp":57,"b_energy":8,"p_emag":265,"p_elec":82};
 'use strict';
 /* =====================================================================
    The exam engine — Road to MBBS first, Road to CSS next, from the same file.
@@ -3227,8 +3230,9 @@ function track(ev, note) {
 }
 
 /* ---------- access: Free, the free Pro day, a pass ---------- */
-const TRIAL_H = () => EXAM.trialHours == null ? 24 : EXAM.trialHours;
-const trialLeft = () => S.trial && S.trial.until > Date.now() ? S.trial.until - Date.now() : 0;
+// the live pack can switch the free day off for every app (pay.trialHours 0); a day already running ends with it
+const TRIAL_H = () => { const h = (CFG.pay || {}).trialHours; return h != null ? Math.max(0, Math.min(+h || 0, 72)) : (EXAM.trialHours == null ? 24 : EXAM.trialHours); };
+const trialLeft = () => TRIAL_H() && S.trial && S.trial.until > Date.now() ? S.trial.until - Date.now() : 0;
 function payActive() { const p = S.pay; if (!p || !p.tid) return false; if ((CFG.blockTids || []).includes(p.tid) || p.off) return false; return p.until === 0 || p.until > Date.now(); }
 // v3: every pass opens a tier (Starter 1, Pro 2, Max 3, Ultra 4); the free first day and passes bought before v3 open everything
 const PLAN_TIER = Object.fromEntries(EXAM.plans.map(p => [p.id, p.tier || 4]));
@@ -3717,26 +3721,50 @@ V.passes = () => {
 };
 ACT.plan = id => { S.payPlan = id; save(); render(); };
 ACT.family = () => { const P = EXAM.plans.find(p => p.id === S.payPlan) || EXAM.plans[0]; const t = 'Assalam o Alaikum! I am preparing for ' + EXAM.short + ' with ' + EXAM.name + ' (' + EXAM.url + '). Please help me with the ' + P.n + ': Rs ' + P.p + '. Open the link, tap Passes, scan the QR in Easypaisa, then send me the Transaction ID. 🙏'; location.href = 'https://wa.me/?text=' + encodeURIComponent(t); };
+// The owner: "until I approve, nobody should get the premium features opened." A pass is sent for approval and waits
+// (S.payWait); the backend's status decides: 'active' = the owner tapped Approve, 'declined' / 'blocked' = refused.
 ACT.unlock = () => {
   const P = PAY(), plan = EXAM.plans.find(p => p.id === S.payPlan) || EXAM.plans[0];
   const tid = ($id('pay_tid').value || '').replace(/\D/g, '');
   if (tid.length < P.tidMin || tid.length > P.tidMax) { toast('Type the Transaction ID from the Easypaisa receipt'); return; }
   if (!$id('pay_oath').checked) { toast('Tick the box to confirm you paid'); return; }
-  if ((CFG.blockTids || []).includes(tid)) { modal('<h3>Not unlocked</h3><p>This Transaction ID cannot be used.</p><button class="btn big" data-act="close">OK</button>'); return; }
-  const before = S.pay;
-  const base = payActive() && S.pay.until ? S.pay.until : Date.now();
-  S.pay = { plan: plan.id, tid, at: Date.now(), until: plan.d ? base + plan.d * 864e5 : 0 };
+  if ((CFG.blockTids || []).includes(tid)) { modal('<h3>Not sent</h3><p>This Transaction ID cannot be used.</p><button class="btn big" data-act="close">OK</button>'); return; }
+  if ((S.payHist || []).some(h => h.tid === tid)) { toast('This Transaction ID was already sent'); return; }
+  S.payWait = { plan: plan.id, tid, asked: Date.now() };
   S.payHist.push({ plan: plan.id, tid, at: Date.now() }); save();
   formLog({ kind: 'pay', plan: EXAM.short + ' ' + plan.n + ' Rs ' + plan.p, tid, note: EXAM.name });
   track('paid', plan.id);
   if (apiOn()) apiCall('/pass/claim', { tid, plan: EXAM.key + '_' + plan.id, rs: plan.p, dev: S.dev, name: S.name || '', course: EXAM.key }).then(r => {
     if (r && r.ok === false && ['full', 'declined', 'blocked'].includes(r.status)) {
-      S.pay = before; S.payHist.pop(); save(); render();
-      modal('<h3>Not unlocked</h3><p>' + ({ full: 'This Transaction ID is already in use on two phones.', declined: 'This Transaction ID was not found in our Easypaisa account.', blocked: 'This Transaction ID cannot be used.' }[r.status]) + '</p><button class="btn big" data-act="close">OK</button>');
+      if (S.payWait && S.payWait.tid === tid) S.payWait = null;
+      S.payHist = S.payHist.filter(h => h.tid !== tid); save(); render();
+      modal('<h3>Not sent</h3><p>' + ({ full: 'This Transaction ID is already in use on two phones.', declined: 'This Transaction ID was not found in our Easypaisa account.', blocked: 'This Transaction ID cannot be used.' }[r.status]) + '</p><button class="btn big" data-act="close">OK</button>');
     }
   }).catch(() => { });
-  tab('home'); buzz(40); setTimeout(() => modal('<h3>★ Unlocked: ' + esc(plan.n) + '</h3><p>Everything in ' + esc(tierName(plan.tier || 4)) + ' is open. Make every day count.</p><button class="btn gold big" data-act="close">Start</button>'), 300);
+  tab('home'); buzz(40);
+  setTimeout(() => modal('<h3>⏳ Sent for approval</h3><p>Thank you! We check every payment in our Easypaisa account by hand. Your <b>' + esc(plan.n) + '</b> opens by itself as soon as it is confirmed — usually within a few hours. Your days start when it opens.</p><p class="mute">Keep practising — you do not need to do anything else.</p><button class="btn gold big" data-act="close">OK</button>'), 300);
+  setTimeout(() => waitCheck(true), 5000);
 };
+function waitCheck(force) {
+  const w = S.payWait; if (!w || !apiOn()) return;
+  if (!force && S.waitChk && Date.now() - S.waitChk < 60e3) return;
+  S.waitChk = Date.now();
+  apiCall('/pass/check?tid=' + encodeURIComponent(w.tid) + '&dev=' + encodeURIComponent(S.dev)).then(o => {
+    if (!o || !S.payWait || S.payWait.tid !== w.tid) return;
+    const plan = EXAM.plans.find(p => p.id === w.plan) || EXAM.plans[0];
+    if (o.pass === 'active') {
+      const base = payActive() && S.pay.until ? S.pay.until : Date.now();
+      S.pay = { plan: plan.id, tid: w.tid, at: Date.now(), until: plan.d ? base + plan.d * 864e5 : 0 }; S.payWait = null; save(); render(); buzz(40);
+      modal('<h3>★ Approved: ' + esc(plan.n) + '</h3><p>Your payment is confirmed and everything in ' + esc(tierName(plan.tier || 4)) + ' is open. Make every day count.</p><button class="btn gold big" data-act="close">Start</button>');
+    } else if (o.pass === 'declined' || o.pass === 'blocked') {
+      CFG.blockTids = (CFG.blockTids || []).concat([w.tid]); S.payWait = null; save(); render();
+      modal('<h3>Not approved</h3><p>Your payment could not be confirmed. If you really paid, send a screenshot of the receipt to the team.</p><button class="btn big" data-act="close">OK</button>');
+    }
+  }).catch(() => { });
+}
+ACT.waitCheck = () => { toast('Checking…'); waitCheck(true); };
+const waitCard = () => { const w = S.payWait; if (!w) return ''; const plan = EXAM.plans.find(p => p.id === w.plan) || {};
+  return '<div class="card waitc"><b>⏳ Waiting for approval</b><small>' + esc(plan.n || 'Your pass') + ' — Transaction ID ' + esc(String(w.tid).replace(/^(\d{3})\d+(\d{3})$/, '$1…$2')) + '. It opens by itself once your payment is confirmed — usually within a few hours.</small><button class="btn sm" data-act="waitCheck">Check now</button></div>'; };
 // a declined or blocked ID is switched off within the hour
 function passCheck() {
   if (!apiOn() || !S.pay || !S.pay.tid || S.pay.off) return;
@@ -3760,9 +3788,9 @@ ACT.keepPro2 = () => { closeModal(); ACT.keepPro(); };
 /* ---------- start ---------- */
 function boot() {
   if (S.v < 2) { S = Object.assign(defState(), S, { v: 2 }); save(); }
-  render(); loadExtra(); loadCfg().then(() => { if (S.onboard) track('open'); passCheck(); });
-  setTimeout(trialEnd, 2500); setInterval(() => { if (!document.hidden) { trialEnd(); passCheck(); } }, 60000);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(trialEnd, 1000); });
+  render(); loadExtra(); loadCfg().then(() => { if (S.onboard) track('open'); passCheck(); waitCheck(true); });
+  setTimeout(trialEnd, 2500); setInterval(() => { if (!document.hidden) { trialEnd(); passCheck(); waitCheck(); } }, 60000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { setTimeout(trialEnd, 1000); setTimeout(() => waitCheck(), 1500); } });
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => { });
 }
 
@@ -4076,7 +4104,7 @@ V.welcome = () => {
 };
 ACT.wset = a => { const [k, v] = String(a).split(':'); S.prefs[k] = S.prefs[k] === v ? null : v; save(); render(); };
 const _start = ACT.start;
-ACT.start = () => { const first = !S.onboard; _start(); if (first) { track('ob_course', S.prefs.board || 'none'); setTimeout(() => modal('<div class="center"><div class="bigtick">✓</div><h3>Your plan is ready</h3><p>For the next 24 hours <b>everything is open</b>: the Exam Hall, ' + fmt(pastCount()) + ' real past-paper MCQs, Grand Tests and the forecast papers.</p><p class="mute">Start with the 30-question MDCAT check — it shows your estimated score and where to begin.</p><button class="btn gold big" data-act="diagNow">Take the MDCAT check</button><button class="btn ghost big" data-act="close">Explore first</button></div>'), 250); } };
+ACT.start = () => { const first = !S.onboard; _start(); if (first) { track('ob_course', S.prefs.board || 'none'); setTimeout(() => modal('<div class="center"><div class="bigtick">✓</div><h3>Your plan is ready</h3>' + (TRIAL_H() ? '<p>For the next 24 hours <b>everything is open</b>: the Exam Hall, ' + fmt(pastCount()) + ' real past-paper MCQs, Grand Tests and the forecast papers.</p>' : '<p>Your daily practice, notes, formula sheets and the MDCAT guide are free.</p>') + '<p class="mute">Start with the 30-question MDCAT check — it shows your estimated score and where to begin.</p><button class="btn gold big" data-act="diagNow">Take the MDCAT check</button><button class="btn ghost big" data-act="close">Explore first</button></div>'), 250); } };
 ACT.diagNow = () => { closeModal(); ACT.diag(); };
 
 /* ---------- home ---------- */
@@ -4098,7 +4126,7 @@ V.home = () => {
   const subs = '<div class="tiles">' + EXAM.subjects.map(s => { const st = subjStat(s.id); return '<div class="tile" data-go="subject" data-arg="' + s.id + '"><span class="dot" style="background:' + s.c + '"></span><b>' + esc(s.n) + '</b><small>' + (st.n ? pct(st.c, st.n) + '% · ' + st.n + ' done' : fmt(subjCount(s.id)) + '+ questions') + '</small></div>'; }).join('') + '</div>';
   const nt = nextTier(), up = t < 4 && (payActive() || !trialLeft()) ? '<div class="card upsell tap" data-act="choosePlan" data-arg="' + (EXAM.plans.find(p => p.tier === Math.max(1, nt)) || EXAM.plans[0]).id + '"><small class="k">' + (t ? 'YOU ARE ON ' + tierName(t).toUpperCase() : 'UPGRADE') + '</small><b>' + tierName(Math.max(1, nt)) + ' adds:</b><ul class="ticks sm">' + EXAM.features.filter(f => f[3] === Math.max(1, nt)).slice(0, 3).map(f => '<li>' + esc(f[1]) + '</li>').join('') + '</ul></div>' : '';
   const mist = S.mist.length ? row('🗂 Mistake Vault', S.mist.length + ' saved · ' + mistDue().length + ' due for re-test', 'data-go="vault"') : '';
-  return { title: EXAM.name, tab: 'home', html: hi + trial + resume + hero + start + tiles + taste + planCard + subs + up + mist + installCard() + '<p class="fine c">' + esc(EXAM.disclaimer) + '</p>' };
+  return { title: EXAM.name, tab: 'home', html: hi + waitCard() + trial + resume + hero + start + tiles + taste + planCard + subs + up + mist + installCard() + '<p class="fine c">' + esc(EXAM.disclaimer) + '</p>' };
 };
 
 /* ---------- plans: ✓ and ✗, like Claude's plans ---------- */
@@ -4112,11 +4140,11 @@ V.passes = () => {
   const table = '<details class="card cmp"><summary><b>Compare all plans</b><small>Tap to open</small></summary><table><tr><th></th>' + ['Free'].concat(plans.map(p => tierName(p.tier))).map(x => '<th>' + x + '</th>').join('') + '</tr>' +
     EXAM.features.map(f => '<tr><td>' + esc(f[1]) + '</td>' + [0].concat(plans.map(p => p.tier)).map(t => '<td class="' + (t >= f[3] ? 'y' : 'n') + '">' + (t >= f[3] ? '✓' : '✗') + '</td>').join('') + '</tr>').join('') + '<tr><td><b>Price</b></td><td>Rs 0</td>' + plans.map(p => '<td><b>' + fmt(p.p) + '</b></td>').join('') + '</tr></table></details>';
   const qr = P.qr || EXAM.qr;
-  return { title: 'Plans', tab: 'me', html: status + '<div class="phero"><small class="k">CHOOSE YOUR PLAN</small><h2>Practise like the one in six who gets a seat</h2><p class="mute">140,125 candidates sat MDCAT 2025 for about 22,000 seats (PMDC).</p></div>' +
+  return { title: 'Plans', tab: 'me', html: waitCard() + status + '<div class="phero"><small class="k">CHOOSE YOUR PLAN</small><h2>Practise like the one in six who gets a seat</h2><p class="mute">140,125 candidates sat MDCAT 2025 for about 22,000 seats (PMDC).</p></div>' +
     '<div class="pcards">' + plans.map(card).join('') + '</div><div class="card"><h3>' + tierName(st) + ' includes</h3>' + list + '</div>' + table +
     '<div class="card center"><h3>Pay Rs ' + fmt(sel.p) + ' with Easypaisa</h3>' + (qr ? '<img src="' + qr + '" alt="Easypaisa QR code" class="payqr">' : '') +
     '<ol class="steps"><li>Take a screenshot of this QR code.</li><li>In Easypaisa: Scan QR → gallery icon → pick the screenshot → pay Rs ' + fmt(sel.p) + '.</li><li>Type the Transaction ID from the receipt below.</li></ol><small class="mute">JazzCash, SadaPay, NayaPay and bank apps can scan it too. Paying for someone else? <a href="#" data-act="family">Ask family to pay</a></small></div>' +
-    '<div class="card"><h3>Your Transaction ID</h3><input id="pay_tid" class="inp big mono" inputmode="numeric" autocomplete="off" placeholder="e.g. 41234567890" maxlength="20"><label class="oath"><input type="checkbox" id="pay_oath"> <span>I confirm I have actually paid Rs ' + fmt(sel.p) + '.</span></label><button class="btn gold big" data-act="unlock">Unlock ' + tierName(st) + '</button><small class="mute">It opens at once. Our team checks every payment; an ID that was not paid is switched off.</small></div>' };
+    '<div class="card"><h3>Your Transaction ID</h3><input id="pay_tid" class="inp big mono" inputmode="numeric" autocomplete="off" placeholder="e.g. 41234567890" maxlength="20"><label class="oath"><input type="checkbox" id="pay_oath"> <span>I confirm I have actually paid Rs ' + fmt(sel.p) + '.</span></label><button class="btn gold big" data-act="unlock">Send for approval</button><small class="mute">' + tierName(st) + ' opens as soon as we confirm the payment in our Easypaisa account — usually within a few hours. Fake or reused IDs are refused.</small></div>' };
 };
 
 
