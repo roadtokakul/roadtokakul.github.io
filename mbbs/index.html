@@ -193,8 +193,184 @@ details.gd summary small{display:block}details.gd[open] summary{margin-bottom:6p
 /* waiting for approval */
 .waitc{border:1px solid rgba(217,180,95,.45);background:linear-gradient(160deg,rgba(217,180,95,.12),var(--card2) 70%)}
 .waitc small{display:block;color:var(--fg2);margin:4px 0 10px}
+/* ---------- 3.9: the premium feel ---------- */
+#confetti{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:60}
+.rpw{overflow:hidden}.rp{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(244,214,133,.32) 0%,rgba(244,214,133,.12) 45%,transparent 70%);pointer-events:none;transform:scale(0);animation:rp .6s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes rp{to{transform:scale(1);opacity:0}}
+main.enter>.stg{animation:rise .42s cubic-bezier(.2,.8,.25,1) both;animation-delay:calc(var(--i) * 45ms)}
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.985)}}
+.btn.gold,.chip.pro{position:relative;overflow:hidden}
+.btn.gold::after,.chip.pro::after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-18deg);animation:shine 3.6s ease-in-out infinite;pointer-events:none}
+.chip.pro::after{animation-duration:4.8s}
+@keyframes shine{0%,62%{left:-60%}100%{left:140%}}
+.opt,.hopt{transition:transform .12s ease,border-color .2s,background .2s,box-shadow .25s}.opt:active,.hopt:active{transform:scale(.985)}
+.quizfx .opt.ok{animation:okpop .5s cubic-bezier(.2,1.4,.4,1);box-shadow:0 0 0 1px var(--ac),0 8px 26px rgba(63,191,116,.28)}
+.quizfx .opt.ok i{background:var(--ac);color:#06140c}
+.quizfx .opt.bad{animation:shake .42s ease}.quizfx .opt.bad i{background:var(--red);color:#1d0807}
+@keyframes okpop{40%{transform:scale(1.025)}}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.hopt.sel .bub{animation:bubin .28s cubic-bezier(.2,1.5,.4,1)}@keyframes bubin{from{transform:scale(.6)}}
+.sheet{animation:sheetup .36s cubic-bezier(.2,.9,.25,1.08) both}@keyframes sheetup{from{transform:translateY(40px);opacity:.4}}
+.toast{animation:toastin .3s cubic-bezier(.2,1.2,.4,1) both}@keyframes toastin{from{transform:translate(-50%,14px) scale(.96);opacity:0}}
+header .ib.rf{width:32px;height:32px;border-radius:10px;border:1px solid var(--line2);display:grid;place-items:center;padding:0}header .ib.rf svg{width:16px;height:16px}
+header .ib.rf.spin svg{animation:rfspin .8s linear infinite}@keyframes rfspin{to{transform:rotate(360deg)}}
+.res .big,.hero .big{text-shadow:0 0 26px rgba(244,214,133,.25)}
+.card.tap{transition:transform .15s ease,box-shadow .2s,border-color .2s}.card.tap:active{transform:scale(.985)}
+.sect{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold2);margin:18px 4px 8px}
+.sw{flex:none;width:46px;height:28px;border-radius:99px;background:rgba(255,255,255,.12);position:relative;transition:background .2s}
+.sw i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .22s cubic-bezier(.3,1.4,.5,1)}
+.sw.on{background:linear-gradient(135deg,var(--gold2),var(--gold))}.sw.on i{transform:translateX(18px)}
+.bn button.on svg{filter:drop-shadow(0 0 6px rgba(244,214,133,.45))}
 </style></head><body><div id="app"></div>
 <noscript><p style="padding:20px">Road to MBBS needs JavaScript switched on.</p></noscript>
+<script>window.GATE = { name: "Road to MBBS", accent: '#d9b45f', icon: 'icon.svg', sw: true,
+  idle: function () { return window.examIdle ? window.examIdle() : true; }, save: function () { if (window.examSave) window.examSave(); } };</script>
+<script>/* The front door, shared by Road to Kakul and Road to MBBS (web only, never inside the Android app).
+   The owner: "links opened on Instagram, Facebook and YouTube should auto redirect to Google Chrome where they are
+   guided to install first, and a refresh button refreshes the app to the latest version; it also auto refreshes
+   itself. No progress gets lost."
+   1. Inside an app's own browser (Instagram, Facebook, Messenger, YouTube, TikTok...) the page sends itself to Chrome at
+      once (Android: an intent link; iPhone: Safari's link). If that is blocked, a full screen shows the two taps to do it.
+   2. In Chrome, before anything else, a screen guides the first visit to install the app (Chrome's own Install button,
+      or the menu steps where Chrome has none). It comes back every few days until the app is installed.
+   3. window.appRefresh(): fetches the newest version, puts it in the offline copy and reloads. Progress lives in the
+      phone's storage, which a refresh never touches; the app's save hook runs first.
+   4. With cfg.sw: the offline worker is registered, checked when the app comes back and every 30 minutes, and a new
+      version is shown by itself the moment nothing is in progress (cfg.idle).
+   Configured by window.GATE = { name, accent, icon, sw, idle(), save() } before this script. */
+(function () {
+  var G = window.GATE || {}, ua = navigator.userAgent || '';
+  if (window.RTKNative && window.RTKNative.native) return;                 // the Android app installs nothing
+  var name = G.name || document.title, accent = G.accent || '#d9b45f';
+  var android = /android/i.test(ua), ios = /iphone|ipad|ipod/i.test(ua) && !window.MSStream;
+  var inapp = /Instagram|FBAN|FBAV|FB_IAB|FBIOS|Messenger|YouTube|com\.google\.android\.youtube|Line\/|Snapchat|musical_ly|BytedanceWebview|TikTok|Twitter|; wv\)/i.test(ua);
+  var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone;
+  var store = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) { } },
+    sget: function (k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
+    sset: function (k, v) { try { sessionStorage.setItem(k, v); } catch (e) { } }
+  };
+  var css = '#gate{position:fixed;inset:0;z-index:9999;background:radial-gradient(120% 80% at 50% 0%,#14281d 0%,#060908 60%);color:#f3efe4;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 22px calc(28px + env(safe-area-inset-bottom));text-align:center;font-family:Inter,system-ui,sans-serif;animation:gatein .35s ease both;overflow:auto}' +
+    '@keyframes gatein{from{opacity:0;transform:translateY(14px)}}#gate .gi{width:92px;height:92px;border-radius:24px;box-shadow:0 14px 40px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.06);margin-bottom:16px}' +
+    '#gate h2{font-size:1.45rem;margin:0 0 6px;letter-spacing:.01em}#gate p{color:#b9c2b8;margin:0 0 14px;line-height:1.5;max-width:420px}' +
+    '#gate ol{text-align:left;margin:4px auto 16px;padding-left:22px;max-width:400px;color:#e8e3d4;line-height:1.7}#gate b{color:#fff}' +
+    '#gate .gb{display:block;width:100%;max-width:400px;border:0;border-radius:16px;padding:16px;font:700 1.05rem Inter,system-ui,sans-serif;margin:6px auto;cursor:pointer;background:linear-gradient(135deg,#f4d685,' + accent + ');color:#1b1405;box-shadow:0 10px 28px rgba(217,180,95,.3);animation:gateglow 2.4s ease-in-out infinite}' +
+    '@keyframes gateglow{50%{box-shadow:0 10px 34px rgba(217,180,95,.55)}}#gate .gl{background:none;border:0;color:#9aa59c;font:600 .92rem Inter,system-ui,sans-serif;margin-top:10px;padding:10px;cursor:pointer;text-decoration:underline}' +
+    '#gate .gp{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:0 0 16px}#gate .gp span{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:99px;padding:6px 12px;font-size:.82rem;color:#e8e3d4}';
+  function sheet(html) {
+    var old = document.getElementById('gate'); if (old) old.remove();
+    if (!document.getElementById('gate-css')) { var s = document.createElement('style'); s.id = 'gate-css'; s.textContent = css; document.head.appendChild(s); }
+    var d = document.createElement('div'); d.id = 'gate'; d.setAttribute('role', 'dialog'); d.innerHTML = html;
+    (document.body || document.documentElement).appendChild(d); return d;
+  }
+  function close() { var d = document.getElementById('gate'); if (d) d.remove(); }
+  var icon = G.icon ? '<img class="gi" src="' + G.icon + '" alt="">' : '';
+
+  /* ---------- 1. out of Instagram / Facebook / YouTube, into Chrome ---------- */
+  function chromeLink() {
+    var u = new URL(location.href); u.searchParams.set('from', 'inapp');
+    return 'intent://' + u.host + u.pathname + u.search + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(location.href) + ';end';
+  }
+  function toChrome() { try { location.href = android ? chromeLink() : 'x-safari-' + location.href; } catch (e) { } }
+  function inappScreen() {
+    var steps = ios ? ['Tap <b>•••</b> (or the share icon) at the top or bottom.', 'Choose <b>Open in Safari</b> / <b>Open in browser</b>.', 'In Safari: Share → <b>Add to Home Screen</b>.']
+      : ['Tap <b>⋮</b> at the top right.', 'Choose <b>Open in Chrome</b> (or <b>Open in external browser</b>).', 'In Chrome, tap <b>Install</b>.'];
+    var d = sheet(icon + '<h2>Open ' + name + ' in ' + (ios ? 'Safari' : 'Chrome') + '</h2><p>This app browser can’t install apps or keep your progress safely. It takes two taps:</p><ol>' +
+      steps.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol>' +
+      (android ? '<button class="gb" id="gate-go">Open in Chrome</button>' : '') + '<button class="gl" id="gate-stay">Continue here for now</button>');
+    var go = d.querySelector('#gate-go'); if (go) go.onclick = toChrome;
+    d.querySelector('#gate-stay').onclick = function () { store.sset('gate_stay', '1'); close(); };
+  }
+  if (inapp && !standalone) {
+    if (store.sget('gate_stay')) return;                                // they chose to stay: not again in this visit
+    var tried = +(store.sget('gate_tried') || 0);
+    if (Date.now() - tried > 60000) { store.sset('gate_tried', String(Date.now())); setTimeout(toChrome, 300); }
+    var show = function () { if (document.body) inappScreen(); else document.addEventListener('DOMContentLoaded', inappScreen); };
+    setTimeout(show, 1400);                                              // still here: the app blocked the jump
+    return;
+  }
+
+  /* ---------- 3. refresh to the newest version, keeping every bit of progress ---------- */
+  window.appRefresh = function (quiet) {
+    var toast = window.gateToast || function () { };
+    if (!navigator.onLine) { toast('You are offline. Your app works offline; refresh when the internet is back.'); return Promise.resolve(false); }
+    if (!quiet) toast('Getting the newest version…');
+    try { if (G.save) G.save(); } catch (e) { }
+    var page = new URL('./', location.href).href;
+    return fetch(page + '?fresh=' + Date.now(), { cache: 'no-store' }).then(function (r) {
+      if (!r || !r.ok) throw new Error('offline');
+      var tasks = [];
+      if (window.caches) tasks.push(caches.keys().then(function (ks) {
+        return Promise.all(ks.map(function (k) {
+          return caches.open(k).then(function (c) {
+            return c.match(page).then(function (hit) {
+              if (!hit) return c.match(page + 'index.html').then(function (h2) { return h2 ? Promise.all([c.put(page + 'index.html', r.clone()), c.put(page, r.clone())]) : null; });
+              return Promise.all([c.put(page, r.clone()), c.put(page + 'index.html', r.clone())]);
+            });
+          });
+        }));
+      }));
+      if (navigator.serviceWorker) tasks.push(navigator.serviceWorker.getRegistration().then(function (g) { return g && g.update(); }).catch(function () { }));
+      return Promise.all(tasks);
+    }).then(function () {
+      store.sset('gate_refreshed', '1'); location.reload(); return true;
+    }).catch(function () { toast('Could not reach the internet. Try again in a moment — nothing was lost.'); return false; });
+  };
+  if (store.sget('gate_refreshed')) { store.sset('gate_refreshed', ''); setTimeout(function () { (window.gateToast || function () { })('✓ You have the newest version'); }, 1500); }
+
+  /* ---------- 4. the offline worker, and updates that arrive by themselves ---------- */
+  if (G.sw && 'serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').then(function (reg) {
+        var look = function () { try { reg.update(); } catch (e) { } };
+        document.addEventListener('visibilitychange', function () { if (!document.hidden) look(); });
+        setInterval(function () { if (!document.hidden) look(); }, 30 * 60e3);
+      }).catch(function () { });
+    });
+    var had = !!navigator.serviceWorker.controller, done = false;
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (!had) { had = true; return; }
+      var idle = function () { try { return !G.idle || !!G.idle(); } catch (e) { return false; } };
+      var go = function () { if (done || !idle()) return; done = true; try { if (G.save) G.save(); } catch (e) { } store.sset('gate_refreshed', '1'); location.reload(); };
+      go(); document.addEventListener('visibilitychange', go); setInterval(go, 5000);
+    });
+  }
+
+  /* ---------- 2. install first ---------- */
+  if (standalone) return;
+  var deferred = null, KEY = 'gate_install_next';
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; window.gatePrompt = e; });
+  window.addEventListener('appinstalled', function () { store.set(KEY, String(Date.now() + 3650 * 864e5)); close(); });
+  function install() {
+    if (window.rtkInstall && window.rtkInstall()) { close(); return; }
+    var p = deferred || window.gatePrompt;
+    if (p) { close(); p.prompt(); p.userChoice.then(function (c) { if (c.outcome !== 'accepted') later(1); deferred = window.gatePrompt = null; }); return; }
+    var b = document.getElementById('gate-ok'); if (b) b.textContent = 'Use the ⋮ menu above → Install app';
+  }
+  function later(days) { store.set(KEY, String(Date.now() + days * 864e5)); close(); }
+  function installScreen() {
+    var steps = ios ? ['Tap <b>Share</b> (the square with an arrow) at the bottom.', 'Choose <b>Add to Home Screen</b>, then <b>Add</b>.']
+      : ['Tap <b>⋮</b> at the top right of Chrome.', 'Tap <b>Install app</b> (or <b>Add to Home screen</b>).'];
+    var d = sheet(icon + '<h2>Install ' + name + '</h2><p>It opens like a real app from your home screen, works without internet and updates itself. Your progress stays on your phone.</p>' +
+      '<div class="gp"><span>⚡ Opens instantly</span><span>📶 Works offline</span><span>🔄 Always up to date</span></div>' +
+      (ios ? '<ol>' + steps.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol>'
+        : '<button class="gb" id="gate-ok">Install the app</button><ol id="gate-steps" style="display:none">' + steps.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol>') +
+      '<button class="gl" id="gate-later">Continue in the browser</button>');
+    var ok = d.querySelector('#gate-ok');
+    if (ok) ok.onclick = function () {
+      if (deferred || window.gatePrompt || window.rtkInstall) return install();
+      var st = d.querySelector('#gate-steps'); if (st) st.style.display = 'block'; ok.style.display = 'none';
+    };
+    d.querySelector('#gate-later').onclick = function () { later(3); };
+  }
+  var next = +(store.get(KEY) || 0);
+  if (Date.now() > next && !/[?&]noinstall/.test(location.search)) {
+    var when = function () { if (document.body) setTimeout(installScreen, 900); else document.addEventListener('DOMContentLoaded', function () { setTimeout(installScreen, 900); }); };
+    when();
+  }
+})();
+</script>
 <script>/* Road to MBBS — MDCAT practice (28 Nov 2026). The paper: 180 MCQs in 3 hours — Biology 81, Chemistry 45, Physics 36,
    English 9, Logical Reasoning 9 (PMDC MDCAT curriculum 2025, used for 2026). Prices as Road to Kakul's. */
 const EXAM = {
@@ -205,7 +381,7 @@ const EXAM = {
   disclaimer: 'Independent practice app. Not affiliated with PMDC, NUMS, any university or any academy. Questions follow the PMDC MDCAT curriculum.',
   syllabusNote: 'the PMDC MDCAT curriculum (2025, used for 2026)',
   shareText: 'Free MDCAT practice that follows the PMDC syllabus:',
-  total: 180, minutes: 180, secPerQ: 60, mini: 50, diagN: 30, diagName: 'MDCAT check', freeDaily: 30, dailyGoal: 40, trialHours: 24,
+  total: 180, minutes: 180, secPerQ: 60, mini: 50, diagN: 30, diagName: 'MDCAT check', freeDaily: 30, dailyGoal: 40, trialHours: 1,
   defaultName: 'Doctor-to-be', papers: 20, paperSalt: 'v1', patternName: 'PMDC MDCAT pattern',
   format: [['bio', 81], ['chem', 45], ['phy', 36], ['eng', 9], ['lr', 9]],
   // passes: each opens a tier (like Claude's Pro / Max): the plan table shows ✓ and ✗ for every feature
@@ -3146,7 +3322,7 @@ const GEN = (() => {
   return G;
 })();
 
-EXAM.genCount = {"p_vec":5,"p_force":590,"p_work":518,"p_rot":60,"p_fluid":48,"p_wave":818,"p_thermo":8,"p_estat":294,"p_curr":837,"p_emi":48,"p_ac":5,"p_modern":5,"p_nuc":100,"p_atom":4,"c_fund":243,"c_gas":251,"c_eq":132,"c_kin":42,"c_atom":52,"l_series":866,"l_prob":1948,"c_thermo":1599,"c_elec":21,"e_punct":1035,"e_vocab":105,"e_tense":1259,"e_prep":78,"e_agree":1316,"e_correct":780,"l_deduct":1513,"l_crit":42,"b_inher":1532,"b_evo":32,"b_mol":1479,"b_repro":108,"b_cell":84,"b_circ":105,"b_resp":57,"b_energy":8,"p_emag":265,"p_elec":82};
+EXAM.genCount = {"p_vec":5,"p_force":593,"p_work":530,"p_rot":60,"p_fluid":48,"p_wave":854,"p_thermo":8,"p_estat":301,"p_curr":846,"p_emi":48,"p_ac":5,"p_modern":5,"p_nuc":100,"p_atom":4,"c_fund":244,"c_gas":245,"c_eq":131,"c_kin":42,"c_atom":52,"l_series":835,"l_prob":1903,"c_thermo":1596,"c_elec":21,"e_punct":1088,"e_vocab":105,"e_tense":1249,"e_prep":78,"e_agree":1294,"e_correct":765,"l_deduct":1497,"l_crit":42,"b_inher":1527,"b_evo":32,"b_mol":1485,"b_repro":108,"b_cell":84,"b_circ":105,"b_resp":57,"b_energy":8,"p_emag":263,"p_elec":82};
 'use strict';
 /* =====================================================================
    The exam engine — Road to MBBS first, Road to CSS next, from the same file.
@@ -3232,7 +3408,10 @@ function track(ev, note) {
 /* ---------- access: Free, the free Pro day, a pass ---------- */
 // the live pack can switch the free day off for every app (pay.trialHours 0); a day already running ends with it
 const TRIAL_H = () => { const h = (CFG.pay || {}).trialHours; return h != null ? Math.max(0, Math.min(+h || 0, 72)) : (EXAM.trialHours == null ? 24 : EXAM.trialHours); };
-const trialLeft = () => TRIAL_H() && S.trial && S.trial.until > Date.now() ? S.trial.until - Date.now() : 0;
+// never longer than the pack allows from its start (an hour by default), whatever the phone stored
+const trialLeft = () => TRIAL_H() && S.trial && S.trial.until > Date.now() ? Math.max(0, Math.min(S.trial.until, (S.trial.at || 0) + TRIAL_H() * 3600e3) - Date.now()) : 0;
+const trialWord = () => TRIAL_H() >= 24 ? 'day' : TRIAL_H() === 1 ? 'hour' : TRIAL_H() + ' hours';
+const leftText = ms => ms <= 3600e3 ? Math.max(1, Math.ceil(ms / 60000)) + ' min' : Math.max(1, Math.ceil(ms / 3600e3)) + ' h';
 function payActive() { const p = S.pay; if (!p || !p.tid) return false; if ((CFG.blockTids || []).includes(p.tid) || p.off) return false; return p.until === 0 || p.until > Date.now(); }
 // v3: every pass opens a tier (Starter 1, Pro 2, Max 3, Ultra 4); the free first day and passes bought before v3 open everything
 const PLAN_TIER = Object.fromEntries(EXAM.plans.map(p => [p.id, p.tier || 4]));
@@ -3346,7 +3525,7 @@ function toast(t) { const d = document.createElement('div'); d.className = 'toas
 function modal(html) { closeModal(); const m = document.createElement('div'); m.className = 'modal'; m.id = 'modal'; m.innerHTML = '<div class="sheet">' + html + '</div>'; m.addEventListener('click', e => { if (e.target === m) closeModal(); }); document.body.appendChild(m); }
 function closeModal() { const m = $id('modal'); if (m) m.remove(); }
 const bar = (p, cls) => '<div class="bar ' + (cls || '') + '"><i style="width:' + Math.max(0, Math.min(100, p)) + '%"></i></div>';
-const chip = () => tierNow() ? '<span class="chip pro" data-go="passes">★ ' + tierName(tierNow()).toUpperCase() + (!payActive() ? ' · ' + hoursLeft(trialLeft()) + 'h' : '') + '</span>' : '<span class="chip" data-go="passes">FREE · Upgrade</span>';
+const chip = () => tierNow() ? '<span class="chip pro" data-go="passes">★ ' + tierName(tierNow()).toUpperCase() + (!payActive() ? ' · ' + leftText(trialLeft()).replace(' ', '') : '') + '</span>' : '<span class="chip" data-go="passes">FREE · Upgrade</span>';
 const lock = k => has(k || 'chapter') ? '' : ' <span class="lk">★ ' + tierName(featTier(k || 'chapter')) + '</span>';
 const NAV = [['home', 'Home', 'M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z'], ['practice', 'Practice', 'M4 5h16M4 12h16M4 19h10'],
   ['tests', 'Exams', 'M12 7v5l3 2M12 3a9 9 0 100 18 9 9 0 000-18z'], ['learn', 'Learn', 'M4 19.5A2.5 2.5 0 016.5 17H20V3H6.5A2.5 2.5 0 004 5.5zM4 19.5A2.5 2.5 0 006.5 22H20v-5'],
@@ -3363,7 +3542,7 @@ function render() {
 function draw(r) {
   const app = $id('app');
   const head = r.noHead ? '' : '<header><div class="hl">' + (stack.length > 1 ? '<button class="ib" data-act="back" aria-label="Back">' + ico('M15 18l-6-6 6-6') + '</button>' : '<span class="logo">' + EXAM.logo + '</span>') +
-    '<b class="ttl">' + esc(r.title || EXAM.name) + '</b></div><div class="hr">' + (streak() > 1 ? '<span class="chip">🔥 ' + streak() + '</span>' : '') + chip() + '</div></header>';
+    '<b class="ttl">' + esc(r.title || EXAM.name) + '</b></div><div class="hr"><button class="ib rf" data-act="appRefresh" aria-label="Refresh to the newest version">' + ico('M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8M21 3v5h-5M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16M8 16H3v5') + '</button>' + (streak() > 1 ? '<span class="chip">🔥 ' + streak() + '</span>' : '') + chip() + '</div></header>';
   const nav = r.noNav ? '' : '<nav class="bn">' + NAV.map(([k, n, d]) => '<button class="' + ((r.tab || cur()[0]) === k ? 'on' : '') + '" data-tab="' + k + '">' + ico(d) + '<span>' + n + '</span></button>').join('') + '</nav>';
   app.className = r.noNav ? 'nonav' : '';
   app.innerHTML = head + '<main class="enter">' + r.html + '</main>' + nav;
@@ -3400,7 +3579,7 @@ const daysTo = () => { if (!S.testDate) return null; return Math.ceil((Date.pars
 V.welcome = () => {
   track('ob_view');
   return { noHead: true, noNav: true, html: '<div class="welcome"><div class="wl">' + EXAM.logo + '</div><h1>' + esc(EXAM.name) + '</h1><p class="tag">' + esc(EXAM.tagline) + '</p>' +
-    '<p class="hook">' + esc(EXAM.hook) + '</p>' + (TRIAL_H() ? '<p class="trialnote">★ <b>Your first day is Pro, free.</b></p>' : '') +
+    '<p class="hook">' + esc(EXAM.hook) + '</p>' + (TRIAL_H() ? '<p class="trialnote">★ <b>Your first ' + trialWord() + ' is free.</b></p>' : '') +
     '<div class="card feats">' + EXAM.format.map(([s, n]) => '<div><span class="dot" style="background:' + SUBJ[s].c + '"></span><b>' + esc(SUBJ[s].n) + '</b><small>' + n + ' MCQs in the paper · ' + fmt(subjCount(s)) + '+ practice questions</small></div>').join('') + '</div>' +
     '<button class="btn gold big" data-act="start">Start practising free →</button>' +
     '<p class="fine">' + esc(EXAM.disclaimer) + '</p></div>' };
@@ -3425,7 +3604,7 @@ function planToday() {
 }
 V.home = () => {
   const d = daysTo(), rd = readiness(), done = (S.days[today()] || {}).q || 0, goal = EXAM.dailyGoal;
-  const trial = trialLeft() && !payActive() ? '<div class="card trialc">★ <b>Your free Pro day</b> · ' + hoursLeft(trialLeft()) + ' h left — every test, sample paper and flashcard is open. <button class="btn sm gold" data-act="keepPro">Keep Pro — Rs ' + EXAM.plans[0].p + ' a week</button></div>' : '';
+  const trial = trialLeft() && !payActive() ? '<div class="card trialc">★ <b>Your free ' + trialWord() + '</b> · ' + leftText(trialLeft()) + ' left — every test, sample paper and flashcard is open. <button class="btn sm gold" data-act="keepPro">Keep Pro — Rs ' + EXAM.plans[0].p + ' a week</button></div>' : '';
   const start = !S.diag ? '<div class="card startc"><small class="k">START HERE</small><h3>' + esc(EXAM.diagName) + '</h3><p class="mute">' + EXAM.diagN + ' questions in the real mix, about ' + Math.round(EXAM.diagN * EXAM.secPerQ / 60) + ' minutes. You get your estimated score out of ' + EXAM.total + ' and your weakest topics.</p><button class="btn gold big" data-act="diag">Take it free →</button></div>' : '';
   const hero = '<div class="hero"><div><small>' + (d != null ? (d >= 0 ? 'DAYS TO ' + esc(EXAM.short) : 'UPDATE YOUR TEST DATE') : 'YOUR ESTIMATED SCORE') + '</small><div class="big">' + (d != null ? Math.max(0, d) : estScore() + '<span>/' + EXAM.total + '</span>') + '</div>' +
     (d == null ? '<button class="btn sm ghost" data-go="settings">Set test date</button>' : '<small>Estimated score: <b>' + estScore() + '/' + EXAM.total + '</b></small>') + '</div><div class="ring" style="--p:' + rd + '"><b>' + rd + '</b><small>READY</small></div></div>';
@@ -3710,7 +3889,7 @@ V.passes = () => {
   track('paywall');
   const P = PAY(), plans = EXAM.plans, sel = plans.find(p => p.id === S.payPlan) || (S.payHist.length ? plans[2] : plans[0]);
   const status = payActive() ? '<div class="callout okc">✓ <b>' + esc((plans.find(p => p.id === S.pay.plan) || {}).n || 'Pass') + '</b> — ' + (S.pay.until ? 'until ' + pkDay(S.pay.until) : 'yours for good') + '</div>'
-    : trialLeft() ? '<div class="callout tip">★ <b>Your free Pro day ends in ' + hoursLeft(trialLeft()) + ' h.</b> A pass keeps everything open — from Rs ' + plans[0].p + ' a week.</div>' : '';
+    : trialLeft() ? '<div class="callout tip">★ <b>Your free ' + trialWord() + ' ends in ' + leftText(trialLeft()) + '.</b> A pass keeps everything open — from Rs ' + plans[0].p + ' a week.</div>' : '';
   const qr = P.qr || EXAM.qr;
   return { title: 'Passes', tab: 'me', html: status +
     '<div class="card"><h3>What Pro opens</h3><ul class="incl">' + EXAM.proIncl.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul><small class="mute">' + esc(EXAM.freeNote) + '</small></div>' +
@@ -3755,6 +3934,7 @@ function waitCheck(force) {
     if (o.pass === 'active') {
       const base = payActive() && S.pay.until ? S.pay.until : Date.now();
       S.pay = { plan: plan.id, tid: w.tid, at: Date.now(), until: plan.d ? base + plan.d * 864e5 : 0 }; S.payWait = null; save(); render(); buzz(40);
+      if (window.examCelebrate) window.examCelebrate();
       modal('<h3>★ Approved: ' + esc(plan.n) + '</h3><p>Your payment is confirmed and everything in ' + esc(tierName(plan.tier || 4)) + ' is open. Make every day count.</p><button class="btn gold big" data-act="close">Start</button>');
     } else if (o.pass === 'declined' || o.pass === 'blocked') {
       CFG.blockTids = (CFG.blockTids || []).concat([w.tid]); S.payWait = null; save(); render();
@@ -3781,7 +3961,7 @@ function trialEnd() {
   S.trial.told = 1; save(); track('trial_end');
   const q = Math.max(0, totalQ() - (S.trial.q || 0));
   render();
-  setTimeout(() => modal('<h3>★ Your free Ultra day is over</h3>' + (q ? '<p>You practised <b>' + q + ' questions</b> in it.</p>' : '') + '<p>Keep unlimited practice from <b>Rs ' + EXAM.plans[0].p + ' a week</b>, or the Exam Hall and real past papers with Pro — about Rs ' + Math.round(EXAM.plans[0].p / 7) + ' a day.</p><button class="btn gold big" data-act="keepPro2">Keep Pro</button><button class="btn ghost big" data-act="close">Not now</button>'), 400);
+  setTimeout(() => modal('<h3>★ Your free Ultra ' + trialWord() + ' is over</h3>' + (q ? '<p>You practised <b>' + q + ' questions</b> in it.</p>' : '') + '<p>Keep unlimited practice from <b>Rs ' + EXAM.plans[0].p + ' a week</b>, or the Exam Hall and real past papers with Pro — about Rs ' + Math.round(EXAM.plans[0].p / 7) + ' a day.</p><button class="btn gold big" data-act="keepPro2">Keep Pro</button><button class="btn ghost big" data-act="close">Not now</button>'), 400);
 }
 ACT.keepPro2 = () => { closeModal(); ACT.keepPro(); };
 
@@ -4099,19 +4279,19 @@ V.welcome = () => {
     '<ul class="promise">' + (EXAM.promise || []).map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' +
     '<div class="card wq"><small class="k">MAKE IT YOURS (OPTIONAL)</small><b>Where do you sit MDCAT?</b>' + chips('board', [['UHS', 'Punjab'], ['KMU', 'KPK'], ['SINDH', 'Sindh'], ['SZABMU', 'Federal'], ['NUMS', 'NUMS'], ['BAL', 'Balochistan']]) +
     '<b>Your goal</b>' + chips('goal', [['top', 'Top government college'], ['mbbs', 'Any MBBS seat'], ['bds', 'BDS']]) + '</div>' +
-    (TRIAL_H() ? '<button class="btn gold big glow" data-act="start">Start my free Ultra day →</button><p class="trialnote">Every feature open for 24 hours. No card, no sign-up.</p>' : '<button class="btn gold big" data-act="start">Start practising free →</button>') +
+    (TRIAL_H() ? '<button class="btn gold big glow" data-act="start">Start my free Ultra ' + trialWord() + ' →</button><p class="trialnote">Every feature open for ' + (TRIAL_H() === 1 ? 'your first hour' : TRIAL_H() + ' hours') + '. No card, no sign-up.</p>' : '<button class="btn gold big" data-act="start">Start practising free →</button>') +
     '<p class="fine">' + esc(EXAM.disclaimer) + '</p></div>' };
 };
 ACT.wset = a => { const [k, v] = String(a).split(':'); S.prefs[k] = S.prefs[k] === v ? null : v; save(); render(); };
 const _start = ACT.start;
-ACT.start = () => { const first = !S.onboard; _start(); if (first) { track('ob_course', S.prefs.board || 'none'); setTimeout(() => modal('<div class="center"><div class="bigtick">✓</div><h3>Your plan is ready</h3>' + (TRIAL_H() ? '<p>For the next 24 hours <b>everything is open</b>: the Exam Hall, ' + fmt(pastCount()) + ' real past-paper MCQs, Grand Tests and the forecast papers.</p>' : '<p>Your daily practice, notes, formula sheets and the MDCAT guide are free.</p>') + '<p class="mute">Start with the 30-question MDCAT check — it shows your estimated score and where to begin.</p><button class="btn gold big" data-act="diagNow">Take the MDCAT check</button><button class="btn ghost big" data-act="close">Explore first</button></div>'), 250); } };
+ACT.start = () => { const first = !S.onboard; _start(); if (first) { track('ob_course', S.prefs.board || 'none'); setTimeout(() => modal('<div class="center"><div class="bigtick">✓</div><h3>Your plan is ready</h3>' + (TRIAL_H() ? '<p>For the next ' + (TRIAL_H() === 1 ? 'hour' : TRIAL_H() + ' hours') + ' <b>everything is open</b>: the Exam Hall, ' + fmt(pastCount()) + ' real past-paper MCQs, Grand Tests and the forecast papers.</p>' : '<p>Your daily practice, notes, formula sheets and the MDCAT guide are free.</p>') + '<p class="mute">Start with the 30-question MDCAT check — it shows your estimated score and where to begin.</p><button class="btn gold big" data-act="diagNow">Take the MDCAT check</button><button class="btn ghost big" data-act="close">Explore first</button></div>'), 250); } };
 ACT.diagNow = () => { closeModal(); ACT.diag(); };
 
 /* ---------- home ---------- */
 V.home = () => {
   const d = daysTo(), rd = readiness(), done = (S.days[today()] || {}).q || 0, goal = EXAM.dailyGoal, t = tierNow();
   const hi = '<div class="greet"><div><small>' + (new Date().getHours() < 12 ? 'Good morning' : new Date().getHours() < 17 ? 'Good afternoon' : 'Good evening') + '</small><h2>' + esc(S.name || 'Doctor-to-be') + '</h2></div><span class="tier t' + t + '">' + tierName(t) + '</span></div>';
-  const trial = trialLeft() && !payActive() ? '<div class="card trialc">★ <b>Your free Ultra day</b> · ' + hoursLeft(trialLeft()) + ' h left — every feature is open. <button class="btn sm gold" data-act="keepPro">Keep it — from Rs ' + EXAM.plans[0].p + '</button></div>' : '';
+  const trial = trialLeft() && !payActive() ? '<div class="card trialc">★ <b>Your free Ultra ' + trialWord() + '</b> · ' + leftText(trialLeft()) + ' left — every feature is open. <button class="btn sm gold" data-act="keepPro">Keep it — from Rs ' + EXAM.plans[0].p + '</button></div>' : '';
   const hero = '<div class="hero"><div><small>' + (d != null ? (d >= 0 ? 'DAYS TO ' + esc(EXAM.short) : 'UPDATE YOUR TEST DATE') : 'YOUR ESTIMATED SCORE') + '</small><div class="big">' + (d != null ? Math.max(0, d) : estScore() + '<span>/' + EXAM.total + '</span>') + '</div>' +
     (d == null ? '<button class="btn sm ghost" data-go="settings">Set test date</button>' : '<small>Estimated score: <b>' + estScore() + '/' + EXAM.total + '</b></small>') + '</div><div class="ring" style="--p:' + rd + '"><b>' + rd + '</b><small>READY</small></div></div>';
   const resume = S.hall ? '<div class="card resume tap" data-act="resume"><small class="k">CONTINUE</small><b>' + esc(S.hall.title) + '</b><small>' + S.hall.picks.filter(x => x != null).length + ' of ' + S.hall.items.length + ' answered · tap to resume</small></div>' : '';
@@ -4134,7 +4314,7 @@ V.passes = () => {
   track('paywall');
   const P = PAY(), plans = EXAM.plans, sel = plans.find(p => p.id === S.payPlan) || plans.find(p => p.id === 'q3') || plans[0], st = sel.tier || 4;
   const status = payActive() ? '<div class="callout okc">✓ <b>' + esc((plans.find(p => p.id === S.pay.plan) || {}).n || 'Pass') + '</b> — ' + (S.pay.until ? 'until ' + pkDay(S.pay.until) : 'yours for good') + '. A bigger plan starts today and keeps your days.</div>'
-    : trialLeft() ? '<div class="callout tip">★ <b>Your free Ultra day ends in ' + hoursLeft(trialLeft()) + ' h.</b> Pick a plan to keep going.</div>' : '';
+    : trialLeft() ? '<div class="callout tip">★ <b>Your free Ultra ' + trialWord() + ' ends in ' + leftText(trialLeft()) + '.</b> Pick a plan to keep going.</div>' : '';
   const card = p => '<div class="pcard' + (p.id === sel.id ? ' sel' : '') + ' t' + p.tier + '" data-act="plan" data-arg="' + p.id + '">' + (p.tag ? '<em>' + esc(p.tag) + '</em>' : '') + '<div class="row sp"><b class="pn">' + tierName(p.tier) + '</b><span class="pp">Rs ' + fmt(p.p) + '</span></div><small>' + (p.d ? p.d + ' days · about Rs ' + Math.max(1, Math.round(p.p / p.d)) + ' a day' : 'Lifetime · pay once') + '</small><small class="tl2">' + esc((EXAM.tierLine || [])[p.tier] || '') + '</small></div>';
   const list = '<ul class="fx">' + EXAM.features.map(f => '<li class="' + (st >= f[3] ? 'y' : 'n') + '"><i>' + (st >= f[3] ? '✓' : '✗') + '</i><span><b>' + esc(f[1]) + '</b><small>' + esc(f[2]) + '</small></span></li>').join('') + '</ul>';
   const table = '<details class="card cmp"><summary><b>Compare all plans</b><small>Tap to open</small></summary><table><tr><th></th>' + ['Free'].concat(plans.map(p => tierName(p.tier))).map(x => '<th>' + x + '</th>').join('') + '</tr>' +
@@ -4147,6 +4327,146 @@ V.passes = () => {
     '<div class="card"><h3>Your Transaction ID</h3><input id="pay_tid" class="inp big mono" inputmode="numeric" autocomplete="off" placeholder="e.g. 41234567890" maxlength="20"><label class="oath"><input type="checkbox" id="pay_oath"> <span>I confirm I have actually paid Rs ' + fmt(sel.p) + '.</span></label><button class="btn gold big" data-act="unlock">Send for approval</button><small class="mute">' + tierName(st) + ' opens as soon as we confirm the payment in our Easypaisa account — usually within a few hours. Fake or reused IDs are refused.</small></div>' };
 };
 
+
+/* ---------- the premium feel (Road to MBBS 3.9) ----------
+   The owner: "the sounds on clicks, the effects, the premium feeling — everything that makes the app feel premium is
+   still missing on Road to MBBS." Road to Kakul's sound design, brought over: sounds made in the phone (no audio
+   files), haptics, confetti, a ripple under every tap, answers that land (a chime and a glow, or a low note and a
+   shake), celebrations for a strong paper and the daily goal, numbers that count up, screens that ease in, a gold
+   shimmer. Sound and vibration can be switched off in Settings. Also the hooks the front door (src/web/gate.js) uses:
+   save before a reload, never reload mid-paper, and the Refresh button. */
+const FX = () => S.fx || (S.fx = { snd: true, vib: true });
+const SND = { ctx: null, out: null, verb: null };
+function actx() {
+  if (SND.ctx) { if (SND.ctx.state === 'suspended') SND.ctx.resume().catch(() => { }); return SND.ctx; }
+  const C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
+  const c = new C(), comp = c.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 4; comp.connect(c.destination);
+  const out = c.createGain(); out.gain.value = .85; out.connect(comp);
+  const len = Math.floor(c.sampleRate * 1.2), ir = c.createBuffer(2, len, c.sampleRate);
+  for (let ch = 0; ch < 2; ch++) { const d = ir.getChannelData(ch); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3); }
+  const verb = c.createConvolver(); verb.buffer = ir; const wet = c.createGain(); wet.gain.value = .2; verb.connect(wet); wet.connect(out);
+  SND.ctx = c; SND.out = out; SND.verb = verb; return c;
+}
+function tone(f, o) {
+  o = o || {}; const c = actx(); if (!c) return; const t = c.currentTime + (o.at || 0), d = o.d || .15, v = o.v == null ? .12 : o.v;
+  const os = c.createOscillator(); os.type = o.type || 'sine'; os.frequency.setValueAtTime(f, t); if (o.to) os.frequency.exponentialRampToValueAtTime(o.to, t + d);
+  const g = c.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + (o.a || .006)); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+  let node = os; if (o.lp) { const fl = c.createBiquadFilter(); fl.type = 'lowpass'; fl.frequency.value = o.lp; os.connect(fl); node = fl; }
+  node.connect(g); g.connect(SND.out); if (o.rv) g.connect(SND.verb); os.start(t); os.stop(t + d + .05);
+}
+function noise(o) {
+  o = o || {}; const c = actx(); if (!c) return; const t = c.currentTime + (o.at || 0), d = o.d || .12;
+  const b = c.createBuffer(1, Math.floor(c.sampleRate * d), c.sampleRate), ch = b.getChannelData(0); for (let i = 0; i < ch.length; i++) ch[i] = Math.random() * 2 - 1;
+  const s = c.createBufferSource(); s.buffer = b; const f = c.createBiquadFilter(); f.type = 'bandpass'; f.frequency.setValueAtTime(o.f || 1800, t); if (o.to) f.frequency.exponentialRampToValueAtTime(o.to, t + d); f.Q.value = o.q || 1;
+  const g = c.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(o.v || .08, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+  s.connect(f); f.connect(g); g.connect(SND.out); s.start(t); s.stop(t + d + .02);
+}
+const SFX = {
+  tap() { tone(1250, { d: .035, v: .045, type: 'triangle' }); },
+  tick() { tone(1900, { d: .025, v: .045 }); noise({ f: 3800, d: .02, v: .025 }); },
+  ok() { tone(1046.5, { d: .18, v: .1, type: 'triangle', rv: 1 }); tone(1568, { at: .075, d: .32, v: .09, rv: 1 }); tone(3136, { at: .075, d: .2, v: .015 }); },
+  bad() { tone(311, { d: .16, v: .1, type: 'triangle', lp: 1400 }); tone(233, { at: .1, d: .26, v: .1, type: 'triangle', lp: 1100 }); },
+  flip() { noise({ f: 700, to: 2600, d: .16, v: .05, q: .8 }); },
+  pop() { tone(660, { d: .07, v: .08, to: 990 }); },
+  win() { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => { tone(f, { at: i * .085, d: .45, v: .085, type: 'triangle', rv: 1 }); tone(f * 2, { at: i * .085, d: .3, v: .02, rv: 1 }); }); tone(1318.5, { at: .36, d: .9, v: .06, rv: 1 }); },
+  badge() { [1318.5, 1568, 2093, 2637].forEach((f, i) => tone(f, { at: i * .06, d: .5, v: .05, rv: 1 })); },
+  combo(n) { const k = Math.pow(2, Math.min(n, 12) / 12); tone(523.25 * k, { d: .14, v: .09, type: 'triangle' }); tone(1046.5 * k, { at: .05, d: .2, v: .05 }); },
+  go() { tone(1175, { d: .35, v: .12, type: 'triangle', rv: 1 }); tone(1760, { d: .3, v: .04 }); }
+};
+function hap(p) { if (FX().vib && navigator.vibrate) try { navigator.vibrate(p); } catch (e) { } }
+function sfx(k, n) {
+  if (FX().snd && SFX[k]) try { SFX[k](n); } catch (e) { }
+  const h = { tap: 8, tick: 6, pop: 8, ok: [12, 40, 18], bad: [30, 50, 30], win: [20, 40, 40, 40, 70], badge: [15, 30, 25], combo: 10, go: [30, 40, 30] }[k];
+  if (h) hap(h);
+}
+function confetti(n) {
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let cv = $id('confetti'); if (!cv) { cv = document.createElement('canvas'); cv.id = 'confetti'; document.body.appendChild(cv); }
+  const dpr = Math.min(2, window.devicePixelRatio || 1), W = innerWidth, H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; const x = cv.getContext('2d'); x.scale(dpr, dpr);
+  const cols = ['#f4d685', '#d9b45f', '#3fbf74', '#86e3ae', '#ffffff', '#2dd4bf'];
+  const ps = Array.from({ length: n || 140 }, () => ({ x: W / 2 + (Math.random() - .5) * 80, y: H * .32, vx: (Math.random() - .5) * 13, vy: -Math.random() * 13 - 4, w: 6 + Math.random() * 6, h: 3 + Math.random() * 5, r: Math.random() * 6, vr: (Math.random() - .5) * .3, c: cols[Math.floor(Math.random() * cols.length)] }));
+  const t0 = performance.now();
+  (function fr(t) {
+    const el = t - t0; x.clearRect(0, 0, W, H);
+    ps.forEach(p => { p.vy += .32; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr; x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.globalAlpha = Math.max(0, 1 - el / 2400); x.fillStyle = p.c; x.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); x.restore(); });
+    if (el < 2400) requestAnimationFrame(fr); else cv.remove();
+  })(t0);
+}
+window.examCelebrate = () => { sfx('win'); confetti(160); };
+
+/* ---------- every tap: a sound, a touch and a ripple ---------- */
+const QUIET_ACTS = ['pick', 'hp', 'flipCard', 'close'];
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-act],[data-go],[data-tab]'); if (!t) return;
+  if (t.dataset.tab) sfx('tick'); else if (t.dataset.act === 'hp') sfx('pop'); else if (!QUIET_ACTS.includes(t.dataset.act)) sfx('tap');
+}, true);
+document.addEventListener('pointerdown', e => {
+  const b = e.target.closest('.btn,.opt,.hopt,.card.tap,.qt,.tile,.pcard,.bn button'); if (!b) return;
+  const r = b.getBoundingClientRect(), s = Math.max(r.width, r.height) * 1.2, d = document.createElement('span');
+  d.className = 'rp'; d.style.cssText = 'width:' + s + 'px;height:' + s + 'px;left:' + (e.clientX - r.left - s / 2) + 'px;top:' + (e.clientY - r.top - s / 2) + 'px';
+  if (getComputedStyle(b).position === 'static') b.style.position = 'relative';
+  b.classList.add('rpw'); b.appendChild(d); setTimeout(() => d.remove(), 650);
+}, { passive: true });
+
+/* ---------- answers land ---------- */
+let comboN = 0;
+{ const _pick = ACT.pick; ACT.pick = (i, el) => {
+  const before = Q && Q.items ? Q.picks[Q.i] : null; _pick(i, el);
+  if (!Q || !Q.items) return;
+  const q = Q.items[Q.i], mine = Q.picks[Q.i];
+  const m = document.querySelector('main'); if (m) m.classList.add('quizfx');
+  if (isMock()) { sfx('pop'); return; }
+  if (before != null || mine == null) return;
+  if (mine === q.a) { comboN++; comboN >= 3 ? sfx('combo', comboN) : sfx('ok'); if (comboN === 5 || comboN === 10 || comboN === 20) { toast('🔥 ' + comboN + ' in a row'); sfx('badge'); } }
+  else { comboN = 0; sfx('bad'); }
+}; }
+{ const _flip = ACT.flipCard; if (_flip) ACT.flipCard = (a, el) => { sfx('flip'); _flip(a, el); }; }
+
+/* ---------- a strong paper, the daily goal ---------- */
+{ const _fin = finishQuiz; finishQuiz = function () {
+  const was = !Q || Q.done; _fin(); comboN = 0;
+  if (was || !Q || !Q.res || !Q.res.n) return;
+  const p = Q.res.c / Q.res.n;
+  setTimeout(() => { if (p >= .7) window.examCelebrate(); else if (p >= .5) sfx('badge'); else sfx('go'); }, 250);
+}; }
+{ const _add = addDay; addDay = function (q, c) {
+  const before = (S.days[today()] || {}).q || 0; _add(q, c);
+  const now = (S.days[today()] || {}).q || 0, goal = EXAM.dailyGoal || 40;
+  if (before < goal && now >= goal) setTimeout(() => { toast('🎯 Daily goal done — ' + goal + ' questions today'); sfx('badge'); confetti(90); }, 400);
+}; }
+
+/* ---------- screens ease in; numbers count up ---------- */
+{ const _draw = draw; draw = function (r) {
+  _draw(r);
+  const m = document.querySelector('main'); if (!m) return;
+  [...m.children].slice(0, 10).forEach((el, i) => { el.style.setProperty('--i', i); el.classList.add('stg'); });
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  m.querySelectorAll('.res .big, .hero .big').forEach(el => {
+    const n = el.firstChild; if (!n || n.nodeType !== 3) return;
+    const to = parseInt(n.textContent, 10); if (!(to > 1)) return;
+    const t0 = performance.now(), dur = Math.min(900, 300 + to * 6);
+    (function step(t) { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); n.textContent = String(Math.round(to * e)); if (k < 1) requestAnimationFrame(step); })(t0);
+  });
+}; }
+
+/* ---------- Settings: sound, vibration, refresh ---------- */
+{ const _set = V.settings; V.settings = p => {
+  const r = _set(p), f = FX();
+  const sw = (k, on, t, s) => '<div class="card row sp tap" data-act="fxSet" data-arg="' + k + '"><div><b>' + t + '</b><small>' + s + '</small></div><span class="sw' + (on ? ' on' : '') + '"><i></i></span></div>';
+  r.html += '<h3 class="sect">Sound & feel</h3>' + sw('snd', f.snd, '🔊 Sounds', 'A soft click on every tap, a chime for a right answer') + sw('vib', f.vib, '📳 Vibration', 'A light touch on taps and answers') +
+    '<div class="card row sp tap" data-act="appRefresh"><div><b>🔄 Refresh to the newest version</b><small>Your progress stays. The app also updates by itself.</small></div><span class="chev">›</span></div>';
+  return r;
+}; }
+ACT.fxSet = k => { const f = FX(); f[k] = !f[k]; save(); render(); if (k === 'snd' && f.snd) sfx('ok'); if (k === 'vib' && f.vib) hap([20, 40, 20]); };
+
+/* ---------- the front door's hooks: save first, never reload mid-paper, Refresh ---------- */
+window.examSave = () => saveNow();
+window.examIdle = () => !['quiz', 'card', 'hall', 'result'].includes(cur()[0]) && !S.hall && !$id('modal');
+window.gateToast = m => toast(m);
+ACT.appRefresh = () => {
+  saveNow(); const b = document.querySelector('header .rf'); if (b) b.classList.add('spin');
+  if (window.appRefresh) window.appRefresh(); else location.reload();
+};
 
 /* Start the app (after engine.js and v3.js are loaded), then load the real past papers in the background. */
 boot();
