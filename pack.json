@@ -1,5 +1,5 @@
 {
- "version": "2026-11-28.190438",
+ "version": "2026-11-29.073606",
  "news": [
   {
    "t": "Apply only on official websites — joinpakarmy.gov.pk, joinpaknavy.gov.pk, joinpaf.gov.pk",
@@ -72,7 +72,8 @@
     "course": "entry.1116286298",
     "at": "entry.1853725172",
     "note": "entry.2075329372"
-   }
+   },
+   "trialHours": 0
   },
   "blockTids": [
    "6785256921525",
