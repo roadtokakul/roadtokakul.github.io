@@ -73,7 +73,9 @@
     "at": "entry.1853725172",
     "note": "entry.2075329372"
    },
-   "trialHours": 1
+   "trialHours": 1,
+   "iban": "PK19TMFB0000000044090957",
+   "ibanBank": "Easypaisa · Telenor Microfinance Bank"
   },
   "blockTids": [
    "6785256921525",

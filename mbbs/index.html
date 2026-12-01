@@ -226,10 +226,41 @@ header .ib.rf.spin svg{animation:rfspin .8s linear infinite}@keyframes rfspin{to
 .instc{border:1px solid rgba(63,191,116,.45);background:linear-gradient(160deg,rgba(63,191,116,.12),var(--card2) 70%)}
 .instc.must{border-color:rgba(217,180,95,.7);background:linear-gradient(160deg,rgba(217,180,95,.16),var(--card2) 70%);box-shadow:0 0 0 1px rgba(217,180,95,.2),0 10px 30px rgba(217,180,95,.12)}
 .instc small{display:block;color:var(--fg2);margin:4px 0 0}.instc .row.g{display:flex;gap:8px;margin-top:12px}
+/* Road to MBBS 4: premium notes, diagrams, the sidebar (v4.js) */
+.n4h .row.g{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.st4{color:#d9b45f;letter-spacing:1px;font-size:.72rem}.st4 i{color:rgba(217,180,95,.25);font-style:normal}
+.n4top{border:1px solid}.ov4{font-size:1rem;line-height:1.55;margin:8px 0}.tools4{display:flex;flex-wrap:wrap;gap:8px}.tools4 .on4{background:rgba(45,212,191,.2)}
+.n4s h3{color:#2dd4bf}.n4l{margin:0;padding-left:18px}.n4l li{margin:7px 0;line-height:1.5;border-radius:8px;padding:2px 4px;transition:background .2s}
+.n4l li.hl4{background:rgba(217,180,95,.22);box-shadow:inset 3px 0 0 #d9b45f}
+.k4{color:#f4d685;font-weight:700}.cover4 .k4{color:transparent;background:rgba(45,212,191,.22);border-radius:6px;padding:0 4px;cursor:pointer;user-select:none;border-bottom:2px dashed #2dd4bf}
+.cover4 .k4.rv4{color:#f4d685;background:rgba(217,180,95,.15);border-bottom-color:transparent}
+.tbw4{overflow-x:auto}.tb4{width:100%;border-collapse:collapse;font-size:.86rem}.tb4 th{background:rgba(45,212,191,.14);color:#87ecdc;text-align:left;padding:8px 8px}.tb4 td{padding:7px 8px;border-top:1px solid rgba(255,255,255,.07);vertical-align:top}.tb4 td.n{color:#ffb4ad;font-weight:700}.tb4 td.y{color:#7fe3a9}
+.d4{width:100%;height:auto;display:block;margin:6px 0}.dg4 .blur4{filter:blur(6px);pointer-events:none}
+.mn4 .mnr4{padding:8px 0;border-top:1px solid rgba(255,255,255,.06)}.mn4 .mnr4 b{color:#f4d685;display:block}.tr4{border:1px solid rgba(240,100,92,.35);background:linear-gradient(160deg,rgba(240,100,92,.1),transparent 70%)}
+.ol4 ol{padding-left:20px;margin:0}.ol4 li{margin:6px 0;line-height:1.45}.lock4{border:1px solid rgba(217,180,95,.5)}
+.due4{border:1px solid rgba(45,212,191,.45)}.due4 small{display:block;color:var(--fg2);margin-bottom:6px}
+.n4card{border:1px solid rgba(217,180,95,.55);background:linear-gradient(150deg,rgba(217,180,95,.16),var(--card2) 70%)}.n4card .k{color:#d9b45f;letter-spacing:.08em}.n4card small{display:block}
+.pn4{border:1px solid rgba(240,100,92,.7);background:linear-gradient(150deg,rgba(240,100,92,.24),var(--card2) 75%);animation:pnc4 2.2s ease-in-out infinite}.pn4 small{display:block}.pn4 .k{color:#ffa49e;letter-spacing:.08em}
+@keyframes pnc4{50%{box-shadow:0 0 0 3px rgba(240,100,92,.22)}}.pnh4 .k{color:#ffa49e}
+.focus4 .clock4{font-size:4.2rem;font-weight:800;letter-spacing:.04em;margin:8px 0 14px;font-variant-numeric:tabular-nums}
+.heat4{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:4px;margin:8px 0 14px}.heat4 i{aspect-ratio:1;border-radius:4px;background:rgba(255,255,255,.06)}.heat4 i.on{background:#2dd4bf}
+.pred4 .big4{font-size:3.4rem;font-weight:800;color:#f4d685}.pred4 .big4 small{font-size:1rem;color:var(--fg2)}
+.pt4{display:grid;grid-template-columns:repeat(18,1fr);gap:2px;margin:8px 0}.pt4 i{font-style:normal;background:rgba(45,212,191,.14);border-radius:4px;font-size:.6rem;text-align:center;padding:2px 0;font-weight:700;line-height:1.1}.pt4 i small{display:block;font-size:.45rem;opacity:.7;font-weight:500}
+.ibx4{border:1px solid rgba(217,180,95,.45)}.ibrow4{display:flex;gap:10px;align-items:center;justify-content:space-between;border:1px dashed rgba(217,180,95,.55);border-radius:14px;padding:10px 12px;margin:8px 0 4px}.ibrow4 .mono{font-weight:700;letter-spacing:.04em;word-break:break-all}
+.save4{display:block;color:#7fe3a9;font-weight:700;font-size:.76rem;margin-top:4px}.proof4{background:rgba(63,191,116,.1);border:1px solid rgba(63,191,116,.35);border-radius:14px;padding:10px 12px;margin:0 0 12px;font-size:.88rem}
+/* the sidebar */
+.mb4{margin-right:4px}.sb4bg{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .25s;z-index:60}
+.sb4{position:fixed;top:0;left:0;bottom:0;width:min(84vw,330px);background:linear-gradient(180deg,#0b1f22,#060c0d);border-right:1px solid rgba(45,212,191,.25);transform:translateX(-102%);transition:transform .28s cubic-bezier(.2,.8,.2,1);z-index:61;overflow-y:auto;padding:18px 12px calc(18px + env(safe-area-inset-bottom))}
+body.sbon4 .sb4{transform:none}body.sbon4 .sb4bg{opacity:1;pointer-events:auto}
+.sbh4{display:flex;gap:12px;align-items:center;margin:4px 4px 14px}.sbh4 small{display:block;color:var(--fg2)}
+.ring4{--p:0;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#2dd4bf calc(var(--p)*1%),rgba(255,255,255,.08) 0);position:relative}.ring4::before{content:'';position:absolute;inset:5px;border-radius:50%;background:#0b1f22}.ring4 b{position:relative;font-size:.78rem}
+.sbup4{width:100%;margin:0 0 10px}.sb4 nav a{display:flex;gap:12px;align-items:center;padding:11px 10px;border-radius:12px;color:var(--fg);text-decoration:none;font-weight:600;font-size:.95rem;cursor:pointer}
+.sb4 nav a:active{background:rgba(45,212,191,.12)}.sb4 nav a span{width:24px;text-align:center}.sb4 nav a.gold{color:#f4d685}.sb4 nav a.red{color:#ffa49e}
+.sb4 nav a .lk{margin-left:auto;font-size:.68rem;padding:2px 8px;border-radius:99px;line-height:1.4;width:auto;height:auto}
 </style></head><body><div id="app"></div>
 <noscript><p style="padding:20px">Road to MBBS needs JavaScript switched on.</p></noscript>
 <script>window.GATE = { name: "Road to MBBS", accent: '#d9b45f', icon: 'icon.svg', sw: true,
-  idle: function () { return window.examIdle ? window.examIdle() : true; }, save: function () { if (window.examSave) window.examSave(); } };</script>
+  idle: function () { return window.examIdle ? window.examIdle() : true; }, save: function () { if (window.examSave) window.examSave(); },
+  installWhen: function () { return (window.examAnswered ? window.examAnswered() >= 5 : false) || (window.examPaid && window.examPaid()); } };</script>
 <script>/* The front door, shared by Road to Kakul and Road to MBBS (web only, never inside the Android app).
    The owner: "links opened on Instagram, Facebook and YouTube should auto redirect to Google Chrome where they are
    guided to install first, and a refresh button refreshes the app to the latest version; it also auto refreshes
@@ -371,8 +402,16 @@ header .ib.rf.spin svg{animation:rfspin .8s linear infinite}@keyframes rfspin{to
   }
   var next = +(store.get(KEY) || 0);
   if (Date.now() > next && !/[?&]noinstall/.test(location.search)) {
-    var when = function () { if (document.body) setTimeout(installScreen, 900); else document.addEventListener('DOMContentLoaded', function () { setTimeout(installScreen, 900); }); };
-    when();
+    // installWhen (3.11): not on the very first open - after a few answered questions or a payment, so a visitor from
+    // a Reel sees the app first (a full screen before anything made many leave)
+    var ready = function () { try { return !G.installWhen || G.installWhen(); } catch (e) { return true; } };
+    var shown = false, show = function () { if (shown || document.getElementById('gate')) return; shown = true; installScreen(); };
+    var wait = function () {
+      if (ready()) return setTimeout(show, 900);
+      var t = setInterval(function () { if (ready() && !document.querySelector('#modal, .modal') && (!G.idle || G.idle())) { clearInterval(t); setTimeout(show, 1200); } }, 2500);
+    };
+    // the app's own script comes after this one: start looking once the page has loaded
+    if (document.readyState === 'complete') setTimeout(wait, 600); else window.addEventListener('load', function () { setTimeout(wait, 600); });
   }
 })();
 </script>
@@ -2340,6 +2379,834 @@ FACTS.phy = (FACTS.phy || []).concat([
     ['nuclear regulator', 'the Pakistan Nuclear Regulatory Authority (PNRA)']] }
 ]);
 
+// Road to MBBS premium notes — Biology (FSc / MDCAT syllabus). **key words** show in gold and hide in Cover & Recall.
+var NOTES4 = typeof NOTES4 !== 'undefined' ? NOTES4 : {};
+Object.assign(NOTES4, {
+  b_mol: {
+    ov: 'Life is built from **water**, **carbohydrates**, **lipids**, **proteins** and **nucleic acids**. MDCAT asks which bond joins which units, and which molecule does which job.',
+    s: [
+      ['Water', ['About **70–90%** of a cell is water; it is a **polar** molecule held together by **hydrogen bonds**.', 'High **specific heat** keeps body temperature steady; high **heat of vaporization** makes sweating cool us.', 'Best **solvent** of life — ions and polar molecules dissolve in it; non-polar fats do not.']],
+      ['Carbohydrates', ['General formula **Cn(H2O)n**. **Monosaccharides** (glucose, fructose, galactose — C6H12O6; ribose C5) are the units.', 'Two monosaccharides join by a **glycosidic bond** with loss of water (**condensation**): **sucrose** = glucose + fructose, **lactose** = glucose + galactose, **maltose** = glucose + glucose.', '**Starch** (plants: amylose + amylopectin) and **glycogen** (animals, liver & muscle) store energy; **cellulose** (β-glucose) builds plant cell walls; **chitin** builds fungal walls and insect skeletons.', 'Glycogen is **more branched** than amylopectin.']],
+      ['Lipids', ['**Triglyceride** = 1 **glycerol** + 3 **fatty acids** joined by **ester bonds**.', '**Saturated** fats have no C=C (solid, animal); **unsaturated** have C=C (liquid oils).', '**Phospholipids** have a polar head and two non-polar tails — they form the **bilayer** of membranes.', '**Steroids** (cholesterol, sex hormones) have four fused rings; **waxes** waterproof surfaces.']],
+      ['Proteins and nucleic acids', ['Proteins are chains of **20 amino acids** joined by **peptide bonds** (–CO–NH–).', '**Primary** = sequence; **secondary** = α-helix / β-sheet (**hydrogen bonds**); **tertiary** = 3-D folding (**disulphide**, ionic, H-bonds, hydrophobic); **quaternary** = several chains (haemoglobin has **4**).', '**Fibrous** proteins (collagen, keratin) are structural; **globular** proteins (enzymes, antibodies, haemoglobin) are soluble.', 'A **nucleotide** = pentose sugar + phosphate + nitrogenous base; nucleotides join by **phosphodiester bonds**.', 'DNA: **deoxyribose**, bases A T G C, **double helix**; RNA: **ribose**, A U G C, usually single-stranded.']],
+    ],
+    tb: [['Which bond joins what', [['Molecule', 'Unit', 'Bond'], ['Carbohydrate', 'Monosaccharide', '**Glycosidic**'], ['Triglyceride', 'Glycerol + fatty acids', '**Ester**'], ['Protein', 'Amino acid', '**Peptide**'], ['Nucleic acid', 'Nucleotide', '**Phosphodiester**']]]],
+    dg: [{ t: 'Levels of protein structure', k: 'flow', n: ['Primary — amino acid sequence', 'Secondary — α-helix / β-sheet (H-bonds)', 'Tertiary — 3-D fold (S–S, ionic, H-bonds)', 'Quaternary — several chains (e.g. haemoglobin)'] }],
+    mn: [['"Some Lazy Girls Make Cake"', 'Sucrose = Glucose + Fructose, Lactose = Glucose + Galactose, Maltose = 2 Glucose'], ['"Pure As Gold"', '**P**urines are **A**denine and **G**uanine (two rings)']],
+    tr: ['**Cellulose** is made of **β-glucose**, starch and glycogen of **α-glucose** — options swap them.', '**Uracil** replaces thymine only in **RNA**.', 'A **condensation** reaction releases water; **hydrolysis** uses water to break a bond.'],
+    ol: ['Most abundant compound in a cell — **water**.', 'Animal storage carbohydrate — **glycogen**.', 'Bond in proteins — **peptide bond**.', 'Haemoglobin shows **quaternary** structure.', 'Phospholipids form the membrane **bilayer**.', 'Fructose and glucose share the formula **C6H12O6** (isomers).'],
+  },
+  b_enz: {
+    ov: '**Enzymes** are biological **catalysts** — mostly globular proteins that lower the **activation energy** of a reaction without being used up.',
+    s: [
+      ['How enzymes work', ['The **substrate** fits the **active site**, forming an **enzyme–substrate complex**.', '**Lock and key** model (Emil Fischer): a rigid active site. **Induced fit** model (Koshland): the active site changes shape to fit the substrate.', 'Enzymes are **specific**, work in **small amounts**, and are **unchanged** at the end.']],
+      ['Factors affecting activity', ['**Temperature**: activity rises to an **optimum** (about **37 °C** for human enzymes), then falls as the enzyme is **denatured**.', '**pH**: each enzyme has an optimum — **pepsin ~2**, **trypsin ~8**, salivary amylase ~6.8.', '**Substrate concentration**: rate rises, then levels off at **Vmax** when all active sites are busy.', '**Enzyme concentration**: rate rises in proportion while substrate is in excess.']],
+      ['Inhibitors and helpers', ['**Competitive** inhibitors resemble the substrate and block the active site — overcome by **more substrate**.', '**Non-competitive** inhibitors bind elsewhere (**allosteric site**) and change the active site — more substrate does **not** help.', '**Irreversible** inhibitors (e.g. **cyanide** on cytochrome oxidase) bind permanently.', '**Cofactors**: **activators** (inorganic ions like Mg²⁺), **coenzymes** (organic, loosely bound, e.g. **NAD⁺, FAD** from vitamins), **prosthetic groups** (tightly bound, e.g. **haem**).', 'Protein part alone = **apoenzyme**; apoenzyme + cofactor = **holoenzyme**.']],
+    ],
+    tb: [['Competitive vs non-competitive', [['', 'Competitive', 'Non-competitive'], ['Binds', '**Active site**', '**Allosteric site**'], ['Shape like substrate', 'Yes', 'No'], ['More substrate', '**Overcomes it**', 'Does not help']]]],
+    dg: [{ t: 'Enzyme activity and temperature', k: 'graph', x: 'Temperature (°C)', y: 'Rate', pts: [[0, 0.5], [10, 2], [20, 4.5], [30, 7.5], [37, 9.5], [42, 7], [50, 2], [60, 0.2]], mark: [[37, 'Optimum 37 °C']] }],
+    mn: [['"CANS"', '**C**ompetitive inhibitors **A**ct at the active site; **N**on-competitive at **S**omewhere else']],
+    tr: ['High temperature **denatures** an enzyme; low temperature only **slows** it — it is not destroyed.', 'At **Vmax** adding substrate does nothing — the enzyme is the limit.', '**Coenzymes** are organic; **activators** are inorganic ions.'],
+    ol: ['Enzymes lower the **activation energy**.', 'Induced fit model — **Koshland**.', 'Optimum pH of pepsin — about **2**.', 'Haem in cytochromes is a **prosthetic group**.', 'Apoenzyme + cofactor = **holoenzyme**.', 'Cyanide is an **irreversible** inhibitor.'],
+  },
+  b_cell: {
+    ov: 'The **cell** is the unit of life. MDCAT tests organelles and their jobs, membrane structure, and prokaryote–eukaryote differences.',
+    s: [
+      ['Membrane and wall', ['**Fluid mosaic model** (Singer & Nicolson, 1972): a **phospholipid bilayer** with proteins floating in it, plus cholesterol and glycocalyx.', 'The membrane is **selectively permeable**; transport is by diffusion, osmosis, facilitated diffusion, **active transport** (needs ATP) and endo/exocytosis.', 'Plant cell wall: **cellulose**; fungal: **chitin**; bacterial: **peptidoglycan (murein)**.', 'Middle lamella (**calcium pectate**) glues neighbouring plant cells.']],
+      ['Organelles', ['**Nucleus**: holds DNA; the **nucleolus** makes **ribosomal RNA**.', '**Rough ER** (ribosomes) makes proteins; **smooth ER** makes lipids and **detoxifies** (liver).', '**Golgi apparatus** modifies, packs and secretes; it forms **lysosomes**.', '**Lysosomes** hold **hydrolytic enzymes** — "suicide bags" (autophagy).', '**Mitochondria**: **aerobic respiration** and ATP; own **circular DNA** and **70S ribosomes**; inner folds = **cristae**.', '**Chloroplasts**: photosynthesis; **grana** (thylakoid stacks) and **stroma**.', '**Ribosomes**: protein synthesis — **80S** (60S + 40S) in eukaryotes, **70S** (50S + 30S) in prokaryotes.', '**Centrioles** (animal cells) form spindle fibres; **peroxisomes** break down **H2O2** (catalase).']],
+      ['Prokaryotes and eukaryotes', ['Prokaryotes: **no nucleus** (nucleoid), no membrane-bound organelles, **70S** ribosomes, circular DNA (+ plasmids).', 'Eukaryotes: true nucleus with nuclear envelope, membrane-bound organelles, **80S** ribosomes, linear chromosomes.', '**Endosymbiont theory**: mitochondria and chloroplasts were once free prokaryotes.']],
+    ],
+    tb: [['Organelle → job', [['Organelle', 'Main job'], ['Mitochondrion', '**ATP** (powerhouse)'], ['Golgi', '**Packaging & secretion**'], ['Lysosome', '**Intracellular digestion**'], ['Smooth ER', '**Lipids, detoxification**'], ['Rough ER', '**Protein synthesis**'], ['Nucleolus', '**rRNA, ribosome subunits**'], ['Peroxisome', '**Breaks H2O2**']]]],
+    dg: [{ t: 'The secretory pathway', k: 'flow', n: ['Ribosomes on rough ER make the protein', 'Transport vesicle buds off', 'Golgi modifies and packs it', 'Secretory vesicle fuses with the membrane (exocytosis)'] }],
+    mn: [['"Mighty Mito"', '**M**itochondria have their **own** DNA and **70S** ribosomes — like bacteria']],
+    tr: ['**Prokaryotes** have ribosomes (70S) — they lack only **membrane-bound** organelles.', 'Lysosomes are made by the **Golgi**, not the ER directly.', 'The **nucleolus** makes rRNA, not mRNA.'],
+    ol: ['Fluid mosaic model — **Singer and Nicolson**.', 'Powerhouse of the cell — **mitochondrion**.', 'Suicide bags — **lysosomes**.', 'Bacterial cell wall — **peptidoglycan**.', 'Eukaryotic ribosome — **80S**.', 'Detoxification in liver cells — **smooth ER**.'],
+  },
+  b_acell: {
+    ov: '**Viruses** are acellular: a **nucleic acid** core inside a **protein coat**. They multiply only inside living cells — **obligate intracellular parasites**.',
+    s: [
+      ['Structure', ['A virus particle (**virion**) = **DNA or RNA** (never both) + **capsid** made of **capsomeres**.', 'Some have a lipid **envelope** from the host membrane (e.g. **HIV**, influenza).', 'Shapes: **helical** (TMV), **polyhedral** (adenovirus), **complex** (bacteriophage).', 'Viruses are crystallizable, have no metabolism and no ribosomes.']],
+      ['Bacteriophage life cycles', ['**Lytic cycle**: attach → inject DNA → make phage parts → assemble → **lyse** the cell.', '**Lysogenic cycle**: phage DNA joins the host chromosome as a **prophage** and is copied with it; it can later turn lytic.', 'T4 phage infects **E. coli**.']],
+      ['HIV and AIDS', ['HIV is a **retrovirus**: its RNA is copied into DNA by **reverse transcriptase**.', 'It attacks **helper T cells (CD4)**, weakening the immune system.', 'Spread by **blood, sexual contact, mother to child** — not by touch, food or mosquitoes.', 'Other viral diseases: **hepatitis**, polio, measles, influenza, **dengue**, COVID-19.']],
+    ],
+    tb: [['Lytic vs lysogenic', [['', 'Lytic', 'Lysogenic'], ['Host cell', '**Destroyed**', 'Survives for now'], ['Viral DNA', 'Stays separate', 'Becomes a **prophage**'], ['Speed', 'Fast', 'Delayed']]]],
+    dg: [{ t: 'Lytic cycle of a phage', k: 'cycle', c: 'Lytic cycle', n: ['Attachment', 'Injection of DNA', 'Synthesis of parts', 'Assembly', 'Lysis & release'] }],
+    mn: [['"RT = Reverse Turn"', '**R**etro**v**iruses turn RNA back into DNA with reverse transcriptase']],
+    tr: ['A virus has **DNA or RNA**, never both.', 'Antibiotics do **not** kill viruses.', 'HIV destroys **helper T (CD4)** cells, not B cells.'],
+    ol: ['Protein coat of a virus — **capsid**.', 'Units of the capsid — **capsomeres**.', 'Enzyme of retroviruses — **reverse transcriptase**.', 'Phage DNA inside the host chromosome — **prophage**.', 'TMV shape — **helical**.', 'Cells attacked by HIV — **helper T cells**.'],
+  },
+  b_energy: {
+    ov: '**Photosynthesis** traps light energy in glucose; **respiration** releases it as **ATP**. Know where each stage happens and what it makes.',
+    s: [
+      ['Photosynthesis', ['6CO2 + 12H2O → **C6H12O6** + 6O2 + 6H2O, in **chloroplasts**.', '**Light reactions** (thylakoids): **photolysis** of water releases **O2**; **PS II (P680)** and **PS I (P700)** make **ATP** and **NADPH**.', '**Non-cyclic** flow makes ATP + NADPH + O2; **cyclic** flow (PS I only) makes ATP only.', '**Calvin cycle** (stroma, light-independent): **RuBisCO** fixes CO2 onto **RuBP**; ATP and NADPH reduce it to **G3P (PGAL)**.', 'Chlorophyll absorbs **blue and red** light most; reflects green.']],
+      ['Respiration', ['**Glycolysis** (cytoplasm): glucose → **2 pyruvate**, net **2 ATP + 2 NADH**, no O2 needed.', '**Link reaction** (mitochondrial matrix): pyruvate → **acetyl CoA** + CO2.', '**Krebs cycle** (matrix): turns **twice** per glucose; makes CO2, **NADH**, **FADH2** and 2 ATP.', '**Electron transport chain** (inner membrane/**cristae**): NADH and FADH2 give electrons; **O2 is the final acceptor** (forms water); most ATP made here by **oxidative phosphorylation**.', 'Total: about **36–38 ATP** per glucose aerobically.']],
+      ['Without oxygen', ['**Anaerobic respiration** gives only **2 ATP** (glycolysis).', 'Muscles: pyruvate → **lactic acid** (fatigue, cramps).', 'Yeast: pyruvate → **ethanol + CO2** (**fermentation**).']],
+    ],
+    tb: [['Stages of respiration', [['Stage', 'Where', 'Net ATP'], ['Glycolysis', '**Cytoplasm**', '**2**'], ['Link reaction', 'Matrix', '0'], ['Krebs cycle', '**Matrix**', '2'], ['ETC', '**Cristae**', '**~32–34**']]]],
+    dg: [{ t: 'Aerobic respiration', k: 'flow', n: ['Glucose', 'Glycolysis → 2 pyruvate (2 ATP)', 'Link reaction → acetyl CoA', 'Krebs cycle (×2) → NADH, FADH2', 'Electron transport chain → ~34 ATP, H2O'] },
+      { t: 'Calvin cycle', k: 'cycle', c: 'Stroma', n: ['CO2 + RuBP (RuBisCO)', '3-phosphoglycerate', 'G3P (uses ATP, NADPH)', 'RuBP regenerated'] }],
+    mn: [['"Good People Keep Everything"', '**G**lycolysis → **P**yruvate/link → **K**rebs → **E**TC']],
+    tr: ['**O2** released in photosynthesis comes from **water**, not CO2.', 'The Krebs cycle turns **twice** per glucose.', 'Glycolysis needs **no oxygen** and happens in the **cytoplasm**.'],
+    ol: ['Most abundant enzyme on Earth — **RuBisCO**.', 'Final electron acceptor in respiration — **oxygen**.', 'Reaction centre of PS I — **P700**.', 'Net ATP from glycolysis — **2**.', 'Yeast fermentation products — **ethanol and CO2**.', 'Site of the Calvin cycle — **stroma**.'],
+  },
+  b_dig: {
+    ov: 'Digestion breaks big molecules into small ones the blood can take up: **carbohydrates → glucose**, **proteins → amino acids**, **fats → fatty acids + glycerol**.',
+    s: [
+      ['Mouth and stomach', ['**Salivary amylase** (ptyalin) starts starch digestion in the mouth.', 'Stomach: **parietal (oxyntic) cells** secrete **HCl** and intrinsic factor; **chief (peptic) cells** secrete **pepsinogen**.', 'HCl turns pepsinogen into **pepsin** and kills germs; **mucus** protects the stomach lining.', 'Food leaves the stomach as **chyme** through the **pyloric sphincter**.']],
+      ['Small intestine and pancreas', ['**Duodenum** receives **bile** (liver, stored in the **gall bladder**) and **pancreatic juice**.', 'Bile has **no enzymes** — its salts **emulsify** fats.', 'Pancreas: **trypsin** (protein), **pancreatic amylase**, **lipase** (fats); juice is alkaline (**NaHCO3**).', 'Absorption in the **ileum** through **villi** and microvilli; fats enter the **lacteals** (lymph).']],
+      ['Large intestine, liver, disorders', ['Colon absorbs **water and salts**; bacteria make **vitamin K**.', 'Liver: makes bile, stores **glycogen**, breaks down old RBCs, **deaminates** amino acids (makes **urea**).', 'Hormones: **gastrin** (stomach acid), **secretin** and **CCK** (pancreas and gall bladder).', 'Disorders: **peptic ulcer** (H. pylori, acid), constipation, **dyspepsia**, food poisoning.']],
+    ],
+    tb: [['Enzyme → where → acts on', [['Enzyme', 'Made by', 'Acts on'], ['Salivary amylase', 'Salivary glands', '**Starch**'], ['Pepsin', '**Chief cells**', '**Proteins**'], ['Trypsin', '**Pancreas**', 'Proteins'], ['Lipase', 'Pancreas', '**Fats**'], ['Bile salts', '**Liver**', 'Emulsify fats (no enzyme)']]]],
+    dg: [{ t: 'The path of food', k: 'flow', n: ['Mouth (amylase)', 'Oesophagus (peristalsis)', 'Stomach (HCl, pepsin)', 'Duodenum (bile, pancreatic juice)', 'Ileum (absorption by villi)', 'Colon (water absorbed)'] }],
+    mn: [['"Parietal = Protons"', '**Parietal** cells make the acid (H⁺, HCl); **Chief** cells make the **chief** enzyme pepsinogen']],
+    tr: ['**Bile** is made in the **liver**, stored in the gall bladder, and has **no digestive enzyme**.', 'Most absorption is in the **ileum**, not the colon.', 'Pepsin is secreted as inactive **pepsinogen**.'],
+    ol: ['HCl is secreted by **parietal cells**.', 'Fat is absorbed into **lacteals**.', 'Hormone that stimulates gastric juice — **gastrin**.', 'Urea is made in the **liver**.', 'Vitamin K is made by **colon bacteria**.', 'Valve from stomach to duodenum — **pyloric sphincter**.'],
+  },
+  b_resp: {
+    ov: 'Gas exchange happens in the **alveoli**; **haemoglobin** carries oxygen, and most CO2 travels as **bicarbonate**.',
+    s: [
+      ['The respiratory tract', ['Nose → pharynx → **larynx** → **trachea** (C-shaped cartilage rings) → bronchi → bronchioles → **alveoli**.', 'About **300 million alveoli**: thin walls, moist, rich capillaries — ideal for diffusion.', 'The **epiglottis** closes the larynx when swallowing.']],
+      ['Breathing', ['**Inspiration** (active): **diaphragm** contracts and flattens, **external intercostals** lift the ribs → chest volume up, pressure down → air in.', '**Expiration** at rest is mostly **passive** (elastic recoil).', 'Breathing is controlled by the **medulla oblongata**, which responds mainly to **CO2 / H⁺** levels in blood.', '**Tidal volume** about **500 mL**; **vital capacity** about 4.5–5 L.']],
+      ['Transport of gases', ['About **97%** of O2 travels as **oxyhaemoglobin**; each haemoglobin carries **4 O2**.', 'CO2: about **70%** as **bicarbonate** (made by **carbonic anhydrase** in RBCs), **23%** as carbaminohaemoglobin, **7%** dissolved in plasma.', '**Bohr effect**: more CO2 / acidity lowers haemoglobin\'s O2 affinity, releasing O2 to active tissues.', 'Carbon monoxide binds haemoglobin far more strongly than O2 (**carboxyhaemoglobin**).']],
+    ],
+    tb: [['How CO2 travels', [['Form', 'Share'], ['**Bicarbonate ions**', '**~70%**'], ['Carbaminohaemoglobin', '~23%'], ['Dissolved in plasma', '~7%']]]],
+    dg: [{ t: 'Oxygen dissociation curve', k: 'graph', x: 'Partial pressure of O2 (kPa)', y: '% saturation', pts: [[0, 0], [2, 20], [4, 60], [6, 82], [8, 92], [10, 96], [13, 98]], mark: [[4, 'Steep part: O2 released in tissues']] }],
+    mn: [['"Diaphragm Down = Draw in"', 'When the diaphragm contracts and moves **down**, air is **drawn in**']],
+    tr: ['The breathing centre responds mostly to **CO2**, not to low O2.', 'Normal expiration is **passive**.', 'Most CO2 travels as **bicarbonate**, not bound to haemoglobin.'],
+    ol: ['Site of gas exchange — **alveoli**.', 'Enzyme forming bicarbonate in RBCs — **carbonic anhydrase**.', 'Breathing centre — **medulla oblongata**.', 'Normal tidal volume — about **500 mL**.', 'O2 molecules per haemoglobin — **4**.', 'CO2 shifting the O2 curve right — **Bohr effect**.'],
+  },
+  b_circ: {
+    ov: 'The **heart** pumps blood through a **double circulation**; its beat starts at the **SA node**. MDCAT asks the conduction path, the cardiac cycle and blood components.',
+    s: [
+      ['The heart', ['Four chambers; the **left ventricle** has the thickest wall (pumps to the whole body).', 'Valves: **tricuspid** (right), **bicuspid / mitral** (left), **semilunar** valves at the aorta and pulmonary artery.', 'Double circulation: **pulmonary** (heart ↔ lungs) and **systemic** (heart ↔ body).', 'The **pulmonary artery** carries deoxygenated blood; the **pulmonary vein** carries oxygenated blood.']],
+      ['Beat and cycle', ['**SA node** (pacemaker, right atrium) → **AV node** → **bundle of His** → **Purkinje fibres**.', 'Heart muscle is **myogenic** — it beats on its own; nerves only change the rate.', 'Cardiac cycle about **0.8 s** at 72 beats/min: atrial systole **0.1 s**, ventricular systole **0.3 s**, diastole **0.4 s**.', '"Lub" = AV valves closing; "dub" = semilunar valves closing.', 'Normal BP about **120/80 mm Hg**.']],
+      ['Blood and vessels', ['**Arteries** carry blood away from the heart (thick muscular walls); **veins** return it (valves, thin walls); **capillaries** are one cell thick.', 'Plasma about **55%** of blood; cells about 45%.', '**RBCs** (no nucleus, haemoglobin, live ~**120 days**), **WBCs** (immunity; **neutrophils** most common), **platelets** (clotting).', 'Clotting: **thromboplastin** → prothrombin to **thrombin** (needs **Ca²⁺**, vitamin K) → fibrinogen to **fibrin**.', 'Disorders: **atherosclerosis**, **hypertension**, **myocardial infarction**, thrombosis.']],
+    ],
+    tb: [['Arteries vs veins', [['', 'Arteries', 'Veins'], ['Direction', '**Away** from heart', '**To** heart'], ['Wall', '**Thick, muscular**', 'Thin'], ['Valves', 'None (except at heart)', '**Present**'], ['Pressure', 'High', 'Low']]]],
+    dg: [{ t: 'Conduction of the heartbeat', k: 'flow', n: ['SA node (pacemaker)', 'Atria contract', 'AV node (short delay)', 'Bundle of His', 'Purkinje fibres → ventricles contract'] }],
+    mn: [['"Try Before You Buy"', '**Tri**cuspid on the right **before** **Bi**cuspid on the left']],
+    tr: ['The **pulmonary artery** carries **deoxygenated** blood.', 'The pacemaker is the **SA node**, not the AV node.', 'Heart muscle is **myogenic**, not neurogenic.'],
+    ol: ['Pacemaker of the heart — **SA node**.', 'Thickest chamber — **left ventricle**.', 'Cardiac cycle at 72/min — **0.8 s**.', 'Life of an RBC — **120 days**.', 'Most common WBC — **neutrophil**.', 'Mitral valve — **bicuspid**, left side.'],
+  },
+  b_imm: {
+    ov: 'The body defends itself with **innate** (non-specific) and **adaptive** (specific) immunity. **B cells** make antibodies; **T cells** kill infected cells.',
+    s: [
+      ['Lines of defence', ['First line: **skin**, mucus, **lysozyme** in tears and saliva, stomach acid.', 'Second line: **phagocytes** (neutrophils, macrophages), **inflammation**, fever, **interferons**, natural killer cells.', 'Third line: **specific immunity** by lymphocytes — with **memory**.']],
+      ['B and T cells', ['Both start in the **bone marrow**; **B cells mature in bone marrow**, **T cells in the thymus**.', '**Humoral immunity**: B cells become **plasma cells** that secrete **antibodies**; memory B cells remain.', '**Cell-mediated immunity**: **killer (cytotoxic) T cells** destroy infected and cancer cells; **helper T cells** activate B and T cells; **suppressor T cells** calm the response.', 'Primary response is slow; the **secondary response** is faster and stronger because of **memory cells**.']],
+      ['Antibodies and immunity types', ['An antibody (**immunoglobulin**) is Y-shaped: **2 heavy + 2 light chains** joined by **disulphide bonds**; antigen binds the **variable region**.', 'Five classes: **IgG** (most common, crosses the placenta), **IgA** (milk, secretions), **IgM** (first made, largest), **IgE** (allergy), **IgD**.', '**Active** immunity: your body makes antibodies (infection or **vaccine**) — long lasting.', '**Passive** immunity: ready-made antibodies (mother\'s milk/placenta, **antiserum**) — quick but short.']],
+    ],
+    tb: [['Active vs passive immunity', [['', 'Active', 'Passive'], ['Antibodies made by', '**Your own body**', 'Another source'], ['Example', '**Vaccine**, infection', '**Breast milk**, antiserum'], ['Starts', 'Slowly', '**At once**'], ['Lasts', '**Long**', 'Short']]]],
+    dg: [{ t: 'The immune response', k: 'tree', root: 'Specific immunity', kids: [['Humoral (B cells)', ['Plasma cells', 'Antibodies', 'Memory B cells']], ['Cell-mediated (T cells)', ['Killer T', 'Helper T', 'Memory T']]] }],
+    mn: [['"B for Bone, T for Thymus"', 'B cells mature in the **B**one marrow, T cells in the **T**hymus'], ['"GAMED"', 'The five antibody classes: Ig**G**, Ig**A**, Ig**M**, Ig**E**, Ig**D**']],
+    tr: ['**IgG** crosses the placenta; **IgA** is in breast milk.', 'A **vaccine** gives **active** immunity, not passive.', 'Helper T cells do **not** kill cells — killer T cells do.'],
+    ol: ['Antibody-making cells — **plasma cells**.', 'T cells mature in the **thymus**.', 'Largest antibody — **IgM**.', 'Antibody of allergy — **IgE**.', 'Antibody chains — **2 heavy + 2 light**.', 'Enzyme in tears — **lysozyme**.'],
+  },
+  b_supp: {
+    ov: 'The **skeleton** (206 bones) supports and protects; **muscles** move it by the **sliding filament** mechanism.',
+    s: [
+      ['Skeleton', ['**206 bones**: **axial** 80 (skull, vertebral column, ribs, sternum) + **appendicular** 126 (limbs and girdles).', 'Bone cells: **osteoblasts** build, **osteocytes** maintain, **osteoclasts** break down bone.', '**Cartilage**: hyaline (ends of bones, trachea), elastic (ear pinna), fibrocartilage (intervertebral discs).', 'Joints: fibrous (immovable, skull **sutures**), cartilaginous (slightly movable), **synovial** (freely movable: ball & socket, hinge, pivot).', '**Ligaments** join bone to bone; **tendons** join muscle to bone.']],
+      ['Muscles and contraction', ['Three types: **skeletal** (striated, voluntary), **cardiac** (striated, involuntary), **smooth** (non-striated, involuntary).', 'A **sarcomere** runs **Z line to Z line**; thick filaments = **myosin**, thin = **actin** (+ troponin, tropomyosin).', 'Nerve impulse → **Ca²⁺** released from the **sarcoplasmic reticulum** → Ca²⁺ binds **troponin** → tropomyosin moves → myosin heads bind actin (**cross-bridges**) → **ATP** powers the power stroke.', 'In contraction the **I band and H zone shorten**; the **A band stays the same**.']],
+      ['Disorders', ['**Osteoporosis**: brittle bones (calcium loss, old age).', '**Arthritis**: inflamed joints (osteoarthritis, rheumatoid).', '**Tetany**: low blood Ca²⁺; **muscle fatigue**: lactic acid build-up.', '**Rickets**: lack of vitamin D in children.']],
+    ],
+    tb: [['Bands during contraction', [['Band', 'Made of', 'In contraction'], ['A band', '**Myosin** (+ overlap)', '**Unchanged**'], ['I band', '**Actin only**', '**Shortens**'], ['H zone', 'Myosin only', '**Shortens / disappears**'], ['Sarcomere', 'Z to Z', 'Shortens']]]],
+    dg: [{ t: 'Sliding filament steps', k: 'flow', n: ['Impulse reaches the muscle fibre', 'Ca²⁺ released from sarcoplasmic reticulum', 'Ca²⁺ binds troponin; tropomyosin moves', 'Myosin heads bind actin (cross-bridges)', 'ATP → power stroke; filaments slide'] }],
+    mn: [['"HI, A stays"', 'In contraction the **H** zone and **I** band shrink — the **A** band stays the same'], ['"Blasts Build, Clasts Crush"', 'Osteo**blasts** build bone, osteo**clasts** break it']],
+    tr: ['The **A band** does not shorten in contraction.', '**Tendons** join muscle to bone; **ligaments** join bone to bone.', 'Ca²⁺ binds **troponin**, not myosin.'],
+    ol: ['Bones in the adult skeleton — **206**.', 'Thin filament protein — **actin**.', 'Calcium store of muscle — **sarcoplasmic reticulum**.', 'Bone-dissolving cells — **osteoclasts**.', 'Intervertebral discs — **fibrocartilage**.', 'Skull joints — **sutures** (immovable).'],
+  },
+  b_coord: {
+    ov: 'The **nervous system** sends fast electrical signals; the **endocrine system** sends slower chemical ones (**hormones**).',
+    s: [
+      ['Neurons and the impulse', ['A neuron: **dendrites** (in), **cell body**, **axon** (out). **Myelin** (Schwann cells) speeds conduction; gaps = **nodes of Ranvier** (saltatory conduction).', '**Resting potential** about **−70 mV**, kept by the **Na⁺/K⁺ pump** (**3 Na⁺ out, 2 K⁺ in**, uses ATP).', '**Action potential**: Na⁺ rushes in (**depolarization**), then K⁺ flows out (**repolarization**); brief **refractory period**.', 'All-or-none: a stimulus below **threshold** gives no impulse.']],
+      ['Synapse and reflex', ['At a **synapse** the impulse crosses chemically: **acetylcholine** (or noradrenaline) is released, crosses the cleft and binds receptors; **cholinesterase** breaks acetylcholine down.', 'Impulses cross a synapse in **one direction** only.', '**Reflex arc**: receptor → **sensory neuron** → **relay (inter) neuron** in spinal cord → **motor neuron** → effector.']],
+      ['Brain and hormones', ['**Cerebrum**: thinking, memory, voluntary actions; **cerebellum**: balance and coordination; **medulla**: breathing, heartbeat; **hypothalamus**: temperature, thirst, controls the pituitary.', '**Pituitary** ("master gland"): GH, **TSH**, ACTH, **FSH, LH**, prolactin; posterior lobe releases **ADH** and **oxytocin**.', '**Thyroid**: **thyroxine** (metabolism; needs **iodine**). **Adrenal**: **adrenaline** (fight or flight), cortisol, aldosterone.', '**Pancreas (islets of Langerhans)**: **β cells → insulin** (lowers glucose), **α cells → glucagon** (raises glucose).', 'Disorders: **diabetes mellitus**, **goitre** (iodine lack), **Parkinson\'s** (dopamine), **Alzheimer\'s**, epilepsy.']],
+    ],
+    tb: [['Gland → hormone → effect', [['Gland', 'Hormone', 'Effect'], ['Pancreas β cells', '**Insulin**', '**Lowers** blood glucose'], ['Pancreas α cells', '**Glucagon**', '**Raises** blood glucose'], ['Thyroid', '**Thyroxine**', 'Raises metabolic rate'], ['Adrenal medulla', '**Adrenaline**', 'Fight or flight'], ['Posterior pituitary', '**ADH**', 'Water reabsorption']]]],
+    dg: [{ t: 'Reflex arc', k: 'flow', n: ['Receptor (e.g. skin)', 'Sensory neuron', 'Relay neuron (spinal cord)', 'Motor neuron', 'Effector (muscle / gland)'] },
+      { t: 'Action potential', k: 'graph', x: 'Time (ms)', y: 'Membrane potential (mV)', pts: [[0, -70], [1, -70], [1.5, -55], [2, 30], [2.6, -10], [3.2, -80], [4.5, -70]], mark: [[2, '+30 mV peak'], [3.2, 'Hyperpolarization']] }],
+    mn: [['"3 Na out, 2 K in"', 'The sodium–potassium pump: **3 Na⁺ out, 2 K⁺ in** for each ATP'], ['"Insulin puts glucose IN cells"', 'Insulin **lowers** blood sugar; glucagon releases it from glycogen']],
+    tr: ['**Glucagon** raises blood sugar; **glycogen** is the stored form — don\'t mix the names.', 'The **posterior pituitary stores** ADH and oxytocin; the **hypothalamus makes** them.', 'Synapses pass impulses in **one direction** only.'],
+    ol: ['Resting potential — about **−70 mV**.', 'Insulin is made by **β cells** of the islets.', 'Balance is controlled by the **cerebellum**.', 'Master gland — **pituitary**.', 'Gaps in the myelin sheath — **nodes of Ranvier**.', 'Enzyme breaking acetylcholine — **cholinesterase**.'],
+  },
+  b_homeo: {
+    ov: '**Homeostasis** keeps the internal environment constant — water, salts, wastes and temperature. The **kidney nephron** is the star of MDCAT questions.',
+    s: [
+      ['The nephron', ['About **1 million nephrons** per kidney.', '**Ultrafiltration** at the **glomerulus** into **Bowman\'s capsule** (blood cells and proteins stay in blood).', '**Selective reabsorption** in the **PCT**: all glucose, amino acids, most water and salts.', '**Loop of Henle** builds a salt gradient in the medulla (**counter-current multiplier**) — longest in desert animals.', '**DCT and collecting duct**: fine-tuning under **ADH** and **aldosterone**.']],
+      ['Hormonal control', ['**ADH** (made in hypothalamus, released by **posterior pituitary**) makes the collecting duct **more permeable to water** → concentrated urine.', 'Lack of ADH → **diabetes insipidus** (lots of dilute urine).', '**Aldosterone** (adrenal cortex) makes the DCT **reabsorb Na⁺** (and lose K⁺).', 'Urea is made in the **liver** (ornithine cycle) from amino groups.']],
+      ['Temperature and disorders', ['The **hypothalamus** is the thermostat. Hot: **vasodilation**, sweating. Cold: **vasoconstriction**, shivering, hair erection.', 'Kidney stones (**calcium oxalate**), kidney failure → **dialysis** or transplant.', 'Plants: **xerophytes** save water; **hydrophytes** live in water; **halophytes** tolerate salt.']],
+    ],
+    tb: [['Part of the nephron → job', [['Part', 'Job'], ['Glomerulus / Bowman\'s capsule', '**Ultrafiltration**'], ['PCT', '**Reabsorbs all glucose**, most water and salts'], ['Loop of Henle', '**Salt gradient** in medulla'], ['DCT', 'Na⁺ reabsorbed (**aldosterone**)'], ['Collecting duct', 'Water reabsorbed (**ADH**)']]]],
+    dg: [{ t: 'Urine formation', k: 'flow', n: ['Glomerulus: ultrafiltration', 'PCT: selective reabsorption', 'Loop of Henle: salt gradient', 'DCT: fine-tuning (aldosterone)', 'Collecting duct: water out (ADH) → urine'] }],
+    mn: [['"ADH = Add Da H2O back"', 'ADH puts **water back** into blood → less, concentrated urine']],
+    tr: ['**Glucose** is fully reabsorbed in the **PCT** — glucose in urine signals diabetes mellitus.', 'ADH acts mainly on the **collecting duct**.', '**Diabetes insipidus** is an **ADH** problem, not insulin.'],
+    ol: ['Site of ultrafiltration — **glomerulus**.', 'Hormone for water reabsorption — **ADH**.', 'Hormone for Na⁺ reabsorption — **aldosterone**.', 'Thermostat of the body — **hypothalamus**.', 'Urea is made in the **liver**.', 'Common kidney stone — **calcium oxalate**.'],
+  },
+  b_repro: {
+    ov: 'Human reproduction is controlled by **FSH, LH, oestrogen, progesterone** and **testosterone**. MDCAT asks the menstrual cycle, gametogenesis and where fertilization happens.',
+    s: [
+      ['Male system', ['**Testes** in the scrotum (2–3 °C cooler than the body) make sperm in the **seminiferous tubules**.', '**Sertoli cells** nourish developing sperm; **Leydig (interstitial) cells** make **testosterone** under **LH**.', 'Path: seminiferous tubules → **epididymis** (storage, maturation) → **vas deferens** → urethra.', 'Glands: **seminal vesicles**, **prostate**, Cowper\'s (bulbourethral).']],
+      ['Female system and the cycle', ['**Ovaries** make eggs and hormones; fertilization happens in the **oviduct (fallopian tube)**.', 'Cycle about **28 days**: menstrual phase (days 1–5), **follicular phase** (FSH, rising **oestrogen**), **ovulation about day 14** (**LH surge**), **luteal phase** (**corpus luteum** makes **progesterone**).', 'No pregnancy: corpus luteum breaks down, progesterone falls, menstruation starts.', 'Pregnancy: the embryo\'s **hCG** keeps the corpus luteum alive (basis of pregnancy tests).']],
+      ['Gametogenesis and health', ['**Spermatogenesis**: one primary spermatocyte → **4 sperm**.', '**Oogenesis**: one primary oocyte → **1 ovum + polar bodies**; the secondary oocyte is released at ovulation.', 'Implantation in the **uterus** (endometrium); the **placenta** exchanges food, gases and wastes.', 'STDs: **gonorrhoea**, **syphilis** (bacteria), **AIDS**, genital herpes (viruses).']],
+    ],
+    tb: [['Hormones of the cycle', [['Hormone', 'From', 'Main job'], ['FSH', '**Anterior pituitary**', 'Grows the follicle'], ['LH', 'Anterior pituitary', '**Triggers ovulation**'], ['Oestrogen', '**Follicle**', 'Repairs the uterine lining'], ['Progesterone', '**Corpus luteum**', 'Maintains the lining']]]],
+    dg: [{ t: 'Menstrual cycle', k: 'cycle', c: '28 days', n: ['Menstruation (days 1–5)', 'Follicular phase (FSH, oestrogen)', 'Ovulation ~day 14 (LH surge)', 'Luteal phase (progesterone)'] }],
+    mn: [['"LH Launches the egg"', 'The **LH** surge **launches** ovulation'], ['"Sertoli Supports, Leydig Lets testosterone"', 'Sertoli nourish sperm; Leydig make testosterone']],
+    tr: ['Fertilization happens in the **oviduct**, not the uterus.', 'Testosterone comes from **Leydig** cells, not Sertoli cells.', 'One oocyte gives **one** ovum; one spermatocyte gives **four** sperm.'],
+    ol: ['Ovulation trigger — **LH surge**.', 'Hormone of the corpus luteum — **progesterone**.', 'Sperm stored and matured in — **epididymis**.', 'Pregnancy-test hormone — **hCG**.', 'Site of fertilization — **oviduct**.', 'Testosterone-making cells — **Leydig cells**.'],
+  },
+  b_inher: {
+    ov: '**Mendel\'s laws** and their exceptions. Most MDCAT genetics questions are a **ratio** — learn the classic ones cold.',
+    s: [
+      ['Mendel', ['**Law of segregation**: the two alleles of a gene separate into different gametes.', '**Law of independent assortment**: genes on different chromosomes sort independently.', '**Monohybrid** cross (Aa × Aa): **3 : 1** phenotypes, **1 : 2 : 1** genotypes.', '**Dihybrid** cross (AaBb × AaBb): **9 : 3 : 3 : 1**.', '**Test cross** with the recessive (aa): **1 : 1** shows the parent was heterozygous.']],
+      ['Beyond Mendel', ['**Incomplete dominance**: blend — red × white four o\'clock → pink; F2 **1 : 2 : 1**.', '**Codominance**: both show — **AB blood group**.', '**Multiple alleles**: ABO has three alleles (I^A, I^B, i) → **4 phenotypes, 6 genotypes**.', '**Epistasis**: one gene masks another (e.g. **9 : 3 : 4** in Bombay phenotype / coat colour).', '**Polygenic** traits (height, skin colour) show continuous variation.']],
+      ['Sex-linked inheritance', ['Genes on the **X chromosome**: **haemophilia**, **red-green colour blindness** — X-linked **recessive**, far more common in **males**.', 'A carrier mother (X^H X^h) × normal father → half her sons affected.', 'An affected father passes the allele to **all daughters** (carriers), **no sons**.', 'Human: 46 chromosomes; males **XY**, females **XX**; sex decided by the **father\'s sperm**.']],
+    ],
+    tb: [['Ratios to remember', [['Cross', 'Phenotype ratio'], ['Monohybrid F2', '**3 : 1**'], ['Dihybrid F2', '**9 : 3 : 3 : 1**'], ['Test cross (Aa × aa)', '**1 : 1**'], ['Incomplete dominance F2', '**1 : 2 : 1**'], ['Recessive epistasis', '**9 : 3 : 4**']]]],
+    dg: [{ t: 'ABO blood groups', k: 'tree', root: 'ABO (three alleles)', kids: [['Group A', ['IᴬIᴬ', 'Iᴬi']], ['Group B', ['IᴮIᴮ', 'Iᴮi']], ['Group AB', ['IᴬIᴮ']], ['Group O', ['ii']]] }],
+    mn: [['"9-3-3-1, dihybrid done"', 'A dihybrid F2 is always 9 : 3 : 3 : 1'], ['"Sons from Mum"', 'X-linked recessive traits pass from carrier **mothers** to **sons**']],
+    tr: ['**AB** blood is **codominance**, not incomplete dominance.', 'A colour-blind father cannot pass it to his **sons** (they get his Y).', 'ABO has **6 genotypes** but **4 phenotypes**.'],
+    ol: ['Monohybrid F2 genotype ratio — **1 : 2 : 1**.', 'Test cross uses the **homozygous recessive**.', 'Haemophilia is **X-linked recessive**.', 'Pink four o\'clock flowers — **incomplete dominance**.', 'Universal donor — group **O**.', 'Continuous variation — **polygenic** traits.'],
+  },
+  b_evo: {
+    ov: '**Evolution** is the change in species over generations. MDCAT asks Lamarck vs Darwin, the evidences, and **Hardy–Weinberg**.',
+    s: [
+      ['Theories', ['**Lamarck**: use and disuse, **inheritance of acquired characters** (giraffe neck) — rejected.', '**Darwin & Wallace**: **natural selection** — variation, overproduction, struggle for existence, **survival of the fittest**.', '**Neo-Darwinism** (modern synthesis) adds **genetics**: mutation, recombination, gene flow, **genetic drift**.']],
+      ['Evidence', ['**Fossils** (palaeontology) show change through time.', '**Homologous organs**: same origin, different job (human arm, whale flipper) → **divergent** evolution.', '**Analogous organs**: different origin, same job (bird and insect wings) → **convergent** evolution.', '**Vestigial organs**: appendix, coccyx, wisdom teeth.', 'Embryology and **molecular biology** (DNA, proteins like cytochrome c) agree.']],
+      ['Populations and origin of life', ['**Hardy–Weinberg**: **p + q = 1** and **p² + 2pq + q² = 1** — allele frequencies stay constant if there is no selection, mutation, migration, drift, and mating is random.', 'Example: q² = 0.04 → **q = 0.2**, p = 0.8, carriers 2pq = **0.32**.', '**Oparin–Haldane**: life began in a reducing atmosphere; **Miller–Urey** made **amino acids** from CH4, NH3, H2 and water with sparks.']],
+    ],
+    tb: [['Homologous vs analogous', [['', 'Homologous', 'Analogous'], ['Origin', '**Same**', 'Different'], ['Function', 'Different', '**Same**'], ['Example', 'Arm & flipper', 'Bird & insect wings'], ['Evolution', '**Divergent**', '**Convergent**']]]],
+    dg: [{ t: 'Natural selection', k: 'flow', n: ['Variation exists in a population', 'More young are born than survive', 'Struggle for existence', 'The fittest survive and reproduce', 'Useful traits become common'] }],
+    mn: [['"HoMologous = Mother same, job differs"', 'Homologous organs share a common ancestor']],
+    tr: ['**Bird and insect wings** are **analogous**, not homologous.', 'Lamarck = acquired characters; Darwin = **natural selection**.', 'In Hardy–Weinberg, **2pq** is the carrier (heterozygote) frequency.'],
+    ol: ['Survival of the fittest — **Darwin** (phrase by Spencer).', 'Appendix in humans — **vestigial organ**.', 'p² + 2pq + q² = 1 — **Hardy–Weinberg**.', 'Amino acids from a spark experiment — **Miller–Urey**.', 'Same function, different origin — **analogous**.', 'Random change in small populations — **genetic drift**.'],
+  },
+  b_biotech: {
+    ov: '**Biotechnology** uses living things and DNA tools. Learn the tools of **recombinant DNA** and the three steps of **PCR**.',
+    s: [
+      ['Recombinant DNA', ['**Restriction endonucleases** cut DNA at specific **palindromic** sites, often leaving **sticky ends** (e.g. **EcoRI**).', '**DNA ligase** joins the pieces ("molecular glue").', '**Vectors** carry the gene: **plasmids**, bacteriophages, cosmids.', 'Example: the human **insulin** gene put into **E. coli** → insulin made by bacteria.', '**Reverse transcriptase** makes **cDNA** from mRNA (no introns — good for bacteria).']],
+      ['PCR and gel electrophoresis', ['**PCR** copies DNA millions of times: **denaturation ~94 °C** → **annealing ~50–60 °C** (primers bind) → **extension ~72 °C** with **Taq polymerase** (from *Thermus aquaticus*).', 'Each cycle **doubles** the DNA: n cycles → 2ⁿ copies.', '**Gel electrophoresis** separates DNA fragments by **size**; DNA is negative and moves to the **anode (+)**; **smaller fragments move farther**.', '**DNA fingerprinting** compares fragment patterns (crime, paternity).']],
+      ['Uses', ['**Transgenic** plants and animals (pest-resistant **Bt cotton**, golden rice).', '**Gene therapy** treats genetic disease (first for **ADA deficiency / SCID**).', '**Cloning**: Dolly the sheep (**somatic cell nuclear transfer**, 1996).', 'Vaccines (hepatitis B), **monoclonal antibodies**, the **Human Genome Project**.']],
+    ],
+    tb: [['Tools of genetic engineering', [['Tool', 'Job'], ['Restriction enzyme', '**Cuts** DNA at a site'], ['DNA ligase', '**Joins** DNA'], ['Plasmid', '**Carries** the gene (vector)'], ['Taq polymerase', '**Copies** DNA in PCR'], ['Reverse transcriptase', 'mRNA → **cDNA**']]]],
+    dg: [{ t: 'One PCR cycle', k: 'cycle', c: 'PCR ×2 each cycle', n: ['Denaturation ~94 °C', 'Annealing ~55 °C (primers)', 'Extension ~72 °C (Taq)'] }],
+    mn: [['"Don\'t Agitate Eddie"', 'PCR steps: **D**enature, **A**nneal, **E**xtend']],
+    tr: ['In electrophoresis **smaller** DNA moves **farther**, towards the **positive** electrode.', 'Taq polymerase is used because it is **heat-stable**.', 'Ligase **joins** DNA; restriction enzymes **cut** it.'],
+    ol: ['Molecular scissors — **restriction endonucleases**.', 'Molecular glue — **DNA ligase**.', 'Heat-stable polymerase — **Taq**.', 'First cloned mammal — **Dolly the sheep**.', 'DNA moves towards the **anode**.', 'Copies after 10 PCR cycles — **2¹⁰ = 1024**.'],
+  },
+});
+
+// Road to MBBS premium notes — Chemistry (FSc / MDCAT syllabus).
+var NOTES4 = typeof NOTES4 !== 'undefined' ? NOTES4 : {};
+Object.assign(NOTES4, {
+  c_fund: {
+    ov: 'The **mole** links mass, particles and volume. Most questions here are a two-line calculation — know the three conversions.',
+    s: [
+      ['The mole', ['1 mole = **6.02 × 10²³** particles (**Avogadro\'s number**).', 'Moles = **mass ÷ molar mass**; e.g. 18 g of water = **1 mol**.', 'At **STP**, 1 mole of any gas occupies **22.414 dm³**.', '**Gram atom**, **gram molecule** and **gram formula** are the mole of atoms, molecules and ionic units.']],
+      ['Formulas and yield', ['**Empirical formula**: simplest whole-number ratio; **molecular formula** = n × empirical.', '**Limiting reactant** is used up first and decides the amount of product.', '**Percentage yield** = (actual ÷ theoretical) × 100.', 'Isotopes: same Z, different mass number; relative atomic mass is their weighted average.']],
+      ['Spectrometry', ['The **mass spectrometer** separates ions by **m/z**; used to find isotopes and their abundance.', 'Combustion analysis finds C and H for empirical formulas.']],
+    ],
+    tb: [['Converting with the mole', [['From', 'To', 'Do this'], ['Mass (g)', 'Moles', '**÷ molar mass**'], ['Moles', 'Particles', '**× 6.02 × 10²³**'], ['Moles of gas', 'Volume at STP', '**× 22.414 dm³**']]]],
+    dg: [{ t: 'Mole map', k: 'tree', root: 'Moles', kids: [['Mass', ['× molar mass']], ['Particles', ['× 6.02 × 10²³']], ['Gas volume', ['× 22.414 dm³ at STP']]] }],
+    mn: [['"Mass Over Molar = Moles"', 'n = m / M']],
+    tr: ['22.414 dm³ is the molar volume of a **gas** at **STP** only — not of liquids.', 'The **limiting reactant** is not always the one with less mass — compare **moles**.', 'Empirical formula of glucose (C6H12O6) is **CH2O**.'],
+    ol: ['Avogadro\'s number — **6.02 × 10²³**.', 'Molar volume at STP — **22.414 dm³**.', '1 mole of water weighs **18 g**.', 'Reactant that runs out first — **limiting reactant**.', 'Empirical formula of benzene — **CH**.', 'Instrument for isotopes — **mass spectrometer**.'],
+  },
+  c_atom: {
+    ov: 'Atomic structure: the particles, **quantum numbers**, and how electrons fill orbitals.',
+    s: [
+      ['Particles and models', ['**Electron** (J.J. Thomson, cathode rays), **proton** (Goldstein, canal rays), **neutron** (**Chadwick**, 1932).', '**Rutherford**: most of the atom is empty, mass and charge in a tiny **nucleus**.', '**Bohr**: electrons in fixed energy levels; light emitted when an electron drops levels (**E = hf**).', '**Planck**: energy comes in quanta; **de Broglie**: λ = h / mv; **Heisenberg uncertainty principle**.']],
+      ['Quantum numbers', ['**n** (principal): shell and energy; **l** (azimuthal): subshell (s=0, p=1, d=2, f=3); **m** (magnetic): orientation; **s** (spin): +½ or −½.', 'Max electrons in a shell = **2n²**; in a subshell = 2(2l+1): s **2**, p **6**, d **10**, f **14**.']],
+      ['Filling orbitals', ['**Aufbau**: fill lower energy first — order by the **(n + l) rule**: 1s 2s 2p 3s 3p **4s 3d** 4p…', '**Pauli exclusion**: no two electrons have the same four quantum numbers (max 2 per orbital, opposite spins).', '**Hund\'s rule**: fill degenerate orbitals singly before pairing.', 'Exceptions: **Cr = [Ar] 3d⁵ 4s¹**, **Cu = [Ar] 3d¹⁰ 4s¹** (half-filled / filled d is stable).']],
+    ],
+    tb: [['Discoverers', [['Particle', 'Discovered by'], ['Electron', '**J.J. Thomson**'], ['Proton', '**Goldstein** (canal rays)'], ['Neutron', '**Chadwick**'], ['Nucleus', '**Rutherford**']]]],
+    dg: [{ t: 'Order of filling (n + l rule)', k: 'flow', n: ['1s → 2s → 2p', '3s → 3p → 4s', '3d → 4p → 5s', '4d → 5p → 6s → 4f'] }],
+    mn: [['"Some Poor Dogs Fight"', 'Subshells s, p, d, f hold 2, 6, 10, 14']],
+    tr: ['**4s fills before 3d** but is **emptied first** when ions form.', 'Cr and Cu are the classic **exceptions** to Aufbau.', 'The neutron was found by **Chadwick**, not Rutherford.'],
+    ol: ['Max electrons in shell n — **2n²**.', 'Electron configuration of Cu — **[Ar] 3d¹⁰ 4s¹**.', 'Two electrons in one orbital must have **opposite spins** (Pauli).', 'Single filling first — **Hund\'s rule**.', 'Wave nature of matter — **de Broglie**.', 'l value of a p subshell — **1**.'],
+  },
+  c_gas: {
+    ov: 'Gases follow simple laws: **Boyle**, **Charles**, **Avogadro**, combined in **PV = nRT**. Real gases deviate at **high pressure and low temperature**.',
+    s: [
+      ['Gas laws', ['**Boyle**: PV = constant at constant T (P ∝ 1/V).', '**Charles**: V/T = constant at constant P (V ∝ T in **kelvin**).', '**Avogadro**: equal volumes of gases at the same T and P hold equal numbers of molecules.', '**Ideal gas equation**: **PV = nRT**, R = **8.314 J K⁻¹ mol⁻¹** = 0.0821 dm³ atm K⁻¹ mol⁻¹.', '**Dalton**: total pressure = sum of **partial pressures**.', '**Graham**: rate of diffusion ∝ **1/√M** — lighter gases diffuse faster.']],
+      ['Kinetic theory and real gases', ['Kinetic theory: tiny molecules, random motion, **elastic** collisions, no attractions, KE ∝ **absolute temperature**.', 'Real gases deviate because molecules have **volume** and **attractions** — most at **high P, low T**.', '**Van der Waals equation**: (P + an²/V²)(V − nb) = nRT; **a** for attraction, **b** for volume.', '**Liquefaction** needs cooling below the **critical temperature**; **Joule–Thomson** cooling on expansion.']],
+    ],
+    tb: [['Gas laws', [['Law', 'Constant', 'Relation'], ['Boyle', '**T**', 'P ∝ 1/V'], ['Charles', '**P**', 'V ∝ T'], ['Avogadro', 'T and P', 'V ∝ n'], ['Graham', '—', 'rate ∝ 1/√M']]]],
+    dg: [{ t: 'Boyle\'s law (constant T)', k: 'graph', x: 'Volume', y: 'Pressure', pts: [[1, 10], [2, 5], [3, 3.33], [4, 2.5], [5, 2], [6, 1.67], [8, 1.25]], mark: [[2, 'P × V stays constant']] }],
+    mn: [['"Boyle has a Pressure Valve"', 'Boyle: **P**ressure and **V**olume (T fixed)'], ['"Charles drove a Volkswagen Turbo"', 'Charles: **V**olume and **T**emperature (P fixed)']],
+    tr: ['Use **kelvin** in Charles\'s law — never °C.', 'Gases are most ideal at **low P and high T**.', 'H2 diffuses **4 times** faster than O2 (√(32/2) = 4).'],
+    ol: ['R = **8.314 J K⁻¹ mol⁻¹**.', 'Lighter gases diffuse **faster** (Graham).', 'Real gases deviate most at **high P, low T**.', 'Van der Waals "b" corrects for **molecular volume**.', 'Absolute zero — **0 K = −273 °C**.', 'Total pressure = sum of partial pressures — **Dalton**.'],
+  },
+  c_liq: {
+    ov: 'Liquids are held by **intermolecular forces**. The strength of those forces explains boiling points, viscosity and surface tension.',
+    s: [
+      ['Intermolecular forces', ['**London dispersion** forces: in all molecules, grow with size (larger electron cloud).', '**Dipole–dipole**: between polar molecules (HCl).', '**Hydrogen bonding**: H bonded to **N, O or F** — strongest intermolecular force (water, HF, NH3).', 'Water has an unusually high **boiling point** because of hydrogen bonding; ice is **less dense** than water (open lattice).']],
+      ['Properties', ['**Vapour pressure** rises with temperature; a liquid **boils** when vapour pressure = **external pressure**.', 'Lower pressure → lower boiling point (water boils below 100 °C on mountains; a **pressure cooker** raises it).', '**Evaporation** cools; it happens at all temperatures, from the surface.', '**Surface tension** and **viscosity** rise with stronger forces and fall with temperature.', '**Liquid crystals**: between solid and liquid (used in displays).']],
+    ],
+    tb: [['Forces, weakest to strongest', [['Force', 'Example'], ['London dispersion', '**Noble gases**, I2'], ['Dipole–dipole', '**HCl**'], ['Hydrogen bond', '**H2O, HF, NH3**']]]],
+    dg: [{ t: 'Boiling points of group 16 hydrides', k: 'bars', items: [['H2O', 100, '100 °C'], ['H2S', 0.1, '−60 °C'], ['H2Se', 0.1, '−41 °C'], ['H2Te', 0.1, '−2 °C']] }],
+    mn: [['"FON"', 'Hydrogen bonds need H on **F**, **O** or **N**']],
+    tr: ['Hydrogen bonding is **intermolecular** — weaker than covalent bonds.', 'Boiling point depends on **external pressure**.', 'Ice floats because hydrogen bonds give an **open structure**.'],
+    ol: ['Strongest intermolecular force — **hydrogen bond**.', 'Boiling: vapour pressure = **external pressure**.', 'Forces present in all molecules — **London dispersion**.', 'Pressure cooker cooks faster — **higher boiling point**.', 'Evaporation causes **cooling**.', 'HF has hydrogen bonds because F is very **electronegative**.'],
+  },
+  c_sol: {
+    ov: 'Solids are **crystalline** (ordered) or **amorphous**. Know the four types of crystalline solid and their properties.',
+    s: [
+      ['Crystalline vs amorphous', ['Crystalline: sharp **melting point**, regular shape, **anisotropic**.', 'Amorphous (glass, plastics): melt over a range, **isotropic**, "supercooled liquids".', '**Isomorphism**: different substances, same crystal shape; **polymorphism**: one substance, different crystal forms (**allotropy** for elements, e.g. diamond and graphite).']],
+      ['Four types of crystal', ['**Ionic** (NaCl): high m.p., conduct when **molten or dissolved**, brittle.', '**Covalent network** (diamond, SiO2): very hard, very high m.p., non-conductors (except **graphite**).', '**Molecular** (ice, iodine, dry ice): soft, low m.p.', '**Metallic**: sea of delocalized electrons → conduct, **malleable**, lustrous.', 'NaCl: **face-centred cubic**, coordination number **6**; CsCl: coordination number **8**.']],
+    ],
+    tb: [['Types of crystalline solid', [['Type', 'Particles', 'Example'], ['Ionic', 'Ions', '**NaCl**'], ['Covalent network', 'Atoms', '**Diamond**'], ['Molecular', 'Molecules', '**Ice, I2**'], ['Metallic', 'Cations + electrons', '**Cu**']]]],
+    dg: [{ t: 'Kinds of solid', k: 'tree', root: 'Solids', kids: [['Crystalline', ['Ionic', 'Covalent', 'Molecular', 'Metallic']], ['Amorphous', ['Glass', 'Plastics', 'Rubber']]] }],
+    mn: [['"Glass is a lazy liquid"', 'Amorphous solids have no sharp melting point']],
+    tr: ['**Graphite** conducts electricity though it is a covalent network.', 'Ionic solids do **not** conduct as solids.', 'Amorphous solids are **isotropic**.'],
+    ol: ['Coordination number in NaCl — **6**.', 'Diamond and graphite — **allotropes**.', 'Glass is an **amorphous** solid.', 'Ionic solids conduct when **molten**.', 'Metals conduct because of **delocalized electrons**.', 'Dry ice is a **molecular** solid.'],
+  },
+  c_eq: {
+    ov: 'At **equilibrium** the forward and backward rates are equal. **Kc**, **Le Chatelier**, and **pH** calculations are the core of MDCAT questions.',
+    s: [
+      ['Equilibrium constant', ['For aA + bB ⇌ cC + dD: **Kc = [C]^c[D]^d / [A]^a[B]^b**.', 'Large Kc → products favoured; Kc changes **only with temperature**.', '**Kp = Kc(RT)^Δn**, Δn = gas moles of products − reactants.', 'A **catalyst** does not change K — it only reaches equilibrium faster.']],
+      ['Le Chatelier\'s principle', ['A system at equilibrium shifts to **oppose** a change.', 'Add reactant → shifts **right**; remove product → right.', 'Increase pressure → shifts towards **fewer gas moles**.', 'Increase temperature → favours the **endothermic** direction.', '**Haber process** (N2 + 3H2 ⇌ 2NH3, exothermic): high pressure (~200 atm), ~450 °C, **iron** catalyst.']],
+      ['Acids, bases, pH', ['**pH = −log[H⁺]**; pH + pOH = **14** at 25 °C; Kw = **1 × 10⁻¹⁴**.', '**Buffers** resist pH change (weak acid + its salt); **Henderson equation**: pH = pKa + log([salt]/[acid]).', '**Common ion effect** lowers the solubility of a salt; **Ksp** is the solubility product.', 'Blood is buffered at pH about **7.4**.']],
+    ],
+    tb: [['Le Chatelier in one table', [['Change', 'Shift'], ['Add reactant', '**Forward**'], ['Raise pressure', 'To **fewer gas moles**'], ['Raise temperature', '**Endothermic** side'], ['Add catalyst', '**No shift**']]]],
+    dg: [{ t: 'Reaching equilibrium', k: 'graph', x: 'Time', y: 'Rate', pts: [[0, 10], [1, 6.5], [2, 4.6], [3, 3.8], [4, 3.5], [6, 3.4], [8, 3.4]], mark: [[6, 'Forward rate = backward rate']] }],
+    mn: [['"LeChat hates change"', 'The equilibrium always moves to **undo** what you did']],
+    tr: ['A catalyst does **not** change the position of equilibrium or K.', 'Only **temperature** changes K.', 'Pressure has no effect when **Δn = 0** (e.g. H2 + I2 ⇌ 2HI).'],
+    ol: ['pH of 0.01 M HCl — **2**.', 'Kw at 25 °C — **1 × 10⁻¹⁴**.', 'Haber process catalyst — **iron**.', 'Exothermic reaction + heat → shifts **backward**.', 'Kp = Kc when **Δn = 0**.', 'Buffer pH equation — **Henderson–Hasselbalch**.'],
+  },
+  c_kin: {
+    ov: '**Reaction kinetics** is about **rates**: what speeds a reaction up, the order of a reaction, and **activation energy**.',
+    s: [
+      ['Rate and order', ['Rate = change in concentration ÷ time.', '**Rate law**: rate = k[A]^m[B]^n; **order** = m + n, found by **experiment** (not from the equation).', '**Half-life** of a **first-order** reaction is **constant**: t½ = **0.693 / k** (radioactive decay).', '**Zero order**: rate independent of concentration.']],
+      ['What changes the rate', ['**Concentration** (more collisions), **surface area** (powder faster than lumps), **temperature** (roughly doubles for every 10 °C rise), **catalyst**, **light** (photochemical).', '**Activation energy (Ea)**: minimum energy for a successful collision; **Arrhenius**: k = Ae^(−Ea/RT).', 'A **catalyst** gives a new path with **lower Ea**; it is unchanged chemically.', '**Homogeneous** catalysts are in the same phase; **heterogeneous** in a different phase (Ni in hydrogenation). **Enzymes** are biological catalysts.']],
+    ],
+    tb: [['Order and half-life', [['Order', 'Half-life'], ['Zero', 'Falls as conc. falls'], ['**First**', '**Constant**: 0.693/k'], ['Second', 'Grows as conc. falls']]]],
+    dg: [{ t: 'Energy profile with and without catalyst', k: 'graph', x: 'Reaction progress', y: 'Energy', pts: [[0, 3], [2, 3.2], [4, 9], [6, 3.6], [8, 1], [10, 1]], mark: [[4, 'Ea (uncatalysed peak)']] }],
+    mn: [['"Hot, Crowded, Crushed, Catalysed"', 'Temperature, concentration, surface area and catalysts all speed up reactions']],
+    tr: ['Order comes from **experiment**, not the balanced equation.', 'A catalyst lowers **Ea** — it does not change **ΔH**.', 'First-order half-life does **not** depend on concentration.'],
+    ol: ['t½ of a first-order reaction — **0.693/k**.', 'Catalyst lowers the **activation energy**.', 'Rate roughly doubles every **10 °C**.', 'Ni in hydrogenation — **heterogeneous** catalyst.', 'k = Ae^(−Ea/RT) — **Arrhenius equation**.', 'Radioactive decay is **first order**.'],
+  },
+  c_thermo: {
+    ov: '**Thermochemistry** measures heat in reactions: **ΔH**, exothermic vs endothermic, and **Hess\'s law**.',
+    s: [
+      ['Enthalpy changes', ['**Exothermic**: heat released, **ΔH negative** (combustion, neutralization).', '**Endothermic**: heat absorbed, **ΔH positive** (photosynthesis, dissolving NH4Cl).', 'Standard conditions: **298 K, 1 atm**.', '**Enthalpy of neutralization** (strong acid + strong base) about **−57.3 kJ mol⁻¹**.', 'Enthalpy of formation of an element in its standard state = **0**.']],
+      ['Hess\'s law and measurement', ['**Hess\'s law**: total ΔH is the same whatever the route (energy conservation).', 'Used with **Born–Haber cycles** to find **lattice energy**.', '**Bomb calorimeter** measures heat at constant volume (ΔE); a glass calorimeter at constant pressure (ΔH).', 'q = **m c ΔT**.']],
+      ['First law', ['**ΔE = q + w**: internal energy changes by heat added and work done on the system.', '**State functions** (H, E, P, V, T) depend only on the state, not the path.', 'ΔH = ΔE + PΔV.']],
+    ],
+    tb: [['Exo vs endo', [['', 'Exothermic', 'Endothermic'], ['Heat', '**Released**', '**Absorbed**'], ['ΔH', '**Negative**', '**Positive**'], ['Example', 'Combustion', 'Photosynthesis']]]],
+    dg: [{ t: 'Exothermic reaction profile', k: 'graph', x: 'Reaction progress', y: 'Enthalpy', pts: [[0, 6], [2, 6.2], [4, 9], [6, 3], [8, 1.5], [10, 1.5]], mark: [[10, 'Products lower: ΔH < 0']] }],
+    mn: [['"EXO = EXit heat"', 'Exothermic: heat **exits**, ΔH negative']],
+    tr: ['Exothermic reactions have **negative** ΔH.', 'ΔH of formation of O2(g) is **zero**.', 'A bomb calorimeter measures **ΔE**, not ΔH directly.'],
+    ol: ['Neutralization enthalpy — about **−57.3 kJ mol⁻¹**.', 'Route-independent ΔH — **Hess\'s law**.', 'Standard temperature for ΔH° — **298 K**.', 'q = **mcΔT**.', 'Lattice energy from a **Born–Haber cycle**.', 'Enthalpy is a **state function**.'],
+  },
+  c_elec: {
+    ov: '**Electrochemistry**: redox, **electrode potentials**, cells and **electrolysis**. Remember: oxidation at the **anode**, reduction at the **cathode** — always.',
+    s: [
+      ['Redox', ['**Oxidation** = loss of electrons (increase in oxidation number); **reduction** = gain.', 'The **oxidizing agent** is itself reduced; the **reducing agent** is oxidized.', 'Oxidation numbers: O usually −2 (−1 in peroxides), H +1 (−1 in metal hydrides).']],
+      ['Cells', ['**Galvanic (voltaic) cell**: chemical → electrical energy; **anode negative**, cathode positive.', '**Electrolytic cell**: electrical → chemical; **anode positive**.', '**Standard hydrogen electrode (SHE)**: E° = **0.00 V**.', 'E°cell = E°cathode − E°anode; positive E°cell → **spontaneous**.', 'Daniell cell (Zn/Cu) gives about **1.1 V**. **Electrochemical series**: higher E° = stronger oxidizing agent.']],
+      ['Electrolysis', ['**Faraday\'s first law**: mass deposited ∝ **charge passed**; **1 F = 96 500 C** deposits 1 mole of a +1 ion.', 'Molten NaCl → Na at the cathode, Cl2 at the anode; **brine** → H2 at the cathode, Cl2 at the anode, NaOH left.', 'Uses: **electroplating**, refining copper, making Al, NaOH.', 'Batteries: lead–acid (rechargeable), **dry cell**, fuel cells (H2 + O2 → water).']],
+    ],
+    tb: [['Galvanic vs electrolytic', [['', 'Galvanic', 'Electrolytic'], ['Energy', '**Chemical → electrical**', '**Electrical → chemical**'], ['Anode sign', '**Negative**', '**Positive**'], ['At anode', 'Oxidation', 'Oxidation']]]],
+    dg: [{ t: 'Daniell cell', k: 'flow', n: ['Zn anode: Zn → Zn²⁺ + 2e⁻ (oxidation)', 'Electrons flow through the wire', 'Cu cathode: Cu²⁺ + 2e⁻ → Cu (reduction)', 'Salt bridge keeps the solutions neutral'] }],
+    mn: [['"An Ox, Red Cat"', '**An**ode = **Ox**idation, **Red**uction = **Cat**hode'], ['"OIL RIG"', '**O**xidation **I**s **L**oss, **R**eduction **I**s **G**ain (of electrons)']],
+    tr: ['The **sign** of the anode differs between galvanic (−) and electrolytic (+) cells, but **oxidation is always at the anode**.', 'The oxidizing agent is **reduced**.', 'E° of SHE is **zero** by definition.'],
+    ol: ['1 faraday — **96 500 C**.', 'Daniell cell voltage — about **1.1 V**.', 'Anode in a galvanic cell is **negative**.', 'Positive E°cell means **spontaneous**.', 'Brine electrolysis gives **NaOH, H2, Cl2**.', 'Reference electrode — **SHE (0.00 V)**.'],
+  },
+  c_bond: {
+    ov: 'Chemical bonding: **ionic**, **covalent**, **coordinate** and **metallic** bonds, plus **VSEPR shapes** and **hybridization**.',
+    s: [
+      ['Kinds of bond', ['**Ionic**: transfer of electrons (large electronegativity difference, about > 1.7).', '**Covalent**: sharing; **polar** if electronegativities differ.', '**Coordinate (dative)**: both electrons from one atom (NH4⁺, H3O⁺).', '**Sigma (σ)** bonds from head-on overlap; **pi (π)** from sideways overlap. A double bond = 1σ + 1π.']],
+      ['Shapes', ['**VSEPR**: electron pairs repel; **lone pairs repel more** than bond pairs.', 'BeCl2 **linear 180°**; BF3 **trigonal planar 120°**; CH4 **tetrahedral 109.5°**; NH3 **pyramidal 107°**; H2O **bent 104.5°**.', 'PCl5 trigonal bipyramidal; SF6 octahedral.']],
+      ['Hybridization and polarity', ['**sp** (180°, e.g. BeCl2, C2H2), **sp²** (120°, BF3, C2H4), **sp³** (109.5°, CH4, NH3, H2O).', '**Dipole moment** shows polarity: CO2 and CCl4 are **non-polar** (symmetry), H2O and NH3 polar.', 'Bond energy rises and bond length falls: single < double < triple.', '**Electronegativity**: F is the highest (4.0).']],
+    ],
+    tb: [['Shapes from VSEPR', [['Molecule', 'Shape', 'Angle'], ['BeCl2', '**Linear**', '**180°**'], ['BF3', '**Trigonal planar**', '**120°**'], ['CH4', '**Tetrahedral**', '**109.5°**'], ['NH3', '**Pyramidal**', '**107°**'], ['H2O', '**Bent**', '**104.5°**']]]],
+    dg: [{ t: 'Bond angles fall as lone pairs rise', k: 'bars', items: [['CH4 (0 lp)', 109.5, '109.5°'], ['NH3 (1 lp)', 107, '107°'], ['H2O (2 lp)', 104.5, '104.5°']] }],
+    mn: [['"Lone pairs push harder"', 'Each lone pair squeezes the bond angle smaller']],
+    tr: ['**CO2** has polar bonds but is a **non-polar** molecule.', 'A triple bond is **1σ + 2π**.', 'NH4⁺ has a **coordinate** bond but all four N–H bonds are identical.'],
+    ol: ['Bond angle of water — **104.5°**.', 'Hybridization of carbon in ethene — **sp²**.', 'Most electronegative element — **fluorine**.', 'σ + 2π = **triple bond**.', 'Shape of NH3 — **pyramidal**.', 'Bond with both electrons from one atom — **coordinate**.'],
+  },
+  c_sp: {
+    ov: '**s- and p-block** trends across periods and down groups, with the special behaviour of the first member of each group.',
+    s: [
+      ['Periodic trends', ['Across a period (left → right): **atomic radius decreases**, ionization energy and electronegativity **increase**.', 'Down a group: **radius increases**, ionization energy and electronegativity **decrease**.', 'Metallic character falls across a period and rises down a group.', 'Noble gases have the highest ionization energies of their period.']],
+      ['Groups 1 and 2', ['Alkali metals (group 1): soft, very reactive, react with water to give **hydroxide + H2**; reactivity **increases down** the group.', 'Alkaline earth metals (group 2): less reactive; Be and Mg form protective oxide layers.', '**Diagonal relationship**: Li resembles Mg, Be resembles Al.', 'Flame colours: **Li crimson**, **Na yellow**, **K lilac**, Ca brick-red, Ba green.']],
+      ['Groups 13–17', ['Halogens: reactivity **decreases** down the group (**F2 strongest oxidizing agent**); a higher halogen displaces a lower one from its salt.', 'Oxides: **metal oxides basic**, non-metal oxides **acidic**, Al2O3 **amphoteric**.', 'Group 14: C, Si non-metals → Sn, Pb metals; **inert pair effect** makes +2 stable for Pb.', 'Nitrogen is inert (**N≡N triple bond**); oxygen forms ozone (O3).']],
+    ],
+    tb: [['Trends', [['Property', 'Across a period', 'Down a group'], ['Atomic radius', '**Decreases**', '**Increases**'], ['Ionization energy', '**Increases**', 'Decreases'], ['Electronegativity', 'Increases', '**Decreases**'], ['Metallic character', 'Decreases', 'Increases']]]],
+    dg: [{ t: 'First ionization energy, period 3 (kJ/mol)', k: 'bars', items: [['Na', 496], ['Mg', 738], ['Al', 578], ['Si', 787], ['P', 1012], ['S', 1000], ['Cl', 1251], ['Ar', 1521]] }],
+    mn: [['"Little Naughty Kids"', 'Flame colours: **Li** crimson, **Na** yellow, **K** lilac']],
+    tr: ['Al has a **lower** first ionization energy than Mg (3p electron is easier to remove).', 'Halogen reactivity **decreases** down the group, unlike alkali metals.', 'Al2O3 is **amphoteric** — it reacts with acids and bases.'],
+    ol: ['Strongest oxidizing halogen — **fluorine**.', 'Li resembles Mg — **diagonal relationship**.', 'Sodium flame colour — **golden yellow**.', 'Pb prefers +2 — **inert pair effect**.', 'Radius across a period — **decreases**.', 'Amphoteric oxide — **Al2O3**.'],
+  },
+  c_trans: {
+    ov: '**Transition elements** (d-block) have partly filled **d orbitals**: variable valency, **coloured** ions, catalysis and **complexes**.',
+    s: [
+      ['Properties', ['First series **Sc to Zn**; partly filled d subshell in the element or a common ion.', '**Variable oxidation states** (Mn shows +2 to +7).', '**Coloured** compounds from **d–d transitions**; Zn²⁺ (d¹⁰) and Sc³⁺ (d⁰) are colourless.', '**Paramagnetic** when they have unpaired electrons.', 'Good **catalysts**: Fe (Haber), V2O5 (contact process), Ni (hydrogenation), Pt.']],
+      ['Complexes', ['A **complex** = central metal ion + **ligands** donating lone pairs (coordinate bonds).', '**Coordination number** = number of bonds to the metal (e.g. 6 in [Fe(CN)6]⁴⁻).', 'Ligands: monodentate (NH3, Cl⁻, CN⁻), bidentate (en), polydentate (**EDTA**, hexadentate).', 'Examples: **haemoglobin** (Fe), chlorophyll (**Mg**, not a transition metal), vitamin B12 (**Co**).']],
+      ['Iron and alloys', ['Iron ore (haematite) is reduced in the **blast furnace** by **CO**.', '**Steel** = iron + carbon; stainless steel adds **Cr and Ni**.', 'Corrosion (rusting) needs **water and oxygen**; prevented by painting, galvanizing (**zinc**), alloying.']],
+    ],
+    tb: [['Catalysts to remember', [['Process', 'Catalyst'], ['Haber (NH3)', '**Iron**'], ['Contact (H2SO4)', '**V2O5**'], ['Hydrogenation of oils', '**Nickel**'], ['Ostwald (HNO3)', '**Platinum**']]]],
+    dg: [{ t: 'A complex ion', k: 'tree', root: '[Cu(NH3)4]²⁺', kids: [['Central ion', ['Cu²⁺']], ['Ligands', ['4 × NH3']], ['Coordination no.', ['4']]] }],
+    mn: [['"Zinc is not colourful"', 'Zn²⁺ is d¹⁰ — no d–d transitions, no colour']],
+    tr: ['**Zn** is d-block but is often **not** counted as a true transition metal (full d¹⁰).', 'Chlorophyll has **Mg**, haemoglobin has **Fe**, B12 has **Co**.', 'Galvanizing uses **zinc**, not tin.'],
+    ol: ['Colour of transition ions — **d–d transitions**.', 'Catalyst in the contact process — **V2O5**.', 'Metal in vitamin B12 — **cobalt**.', 'EDTA is a **hexadentate** ligand.', 'Highest oxidation state of Mn — **+7**.', 'Stainless steel contains **Cr and Ni**.'],
+  },
+  c_org: {
+    ov: 'Fundamentals of organic chemistry: **functional groups**, **isomerism**, **hybridization of carbon** and the kinds of reagent.',
+    s: [
+      ['Carbon and classification', ['Carbon is **tetravalent** and **catenates** (forms chains and rings).', 'Open chain (**aliphatic**) and closed chain (alicyclic, **aromatic** — benzene).', 'Coal, petroleum and natural gas are the main sources; **cracking** breaks large alkanes into smaller ones.', 'Hybridization: alkanes **sp³**, alkenes **sp²**, alkynes **sp**.']],
+      ['Isomerism', ['**Structural**: chain, position, functional group, **metamerism**, tautomerism.', '**Geometrical (cis–trans)** in alkenes when each double-bonded carbon has two different groups.', '**Optical** isomerism needs a **chiral carbon** (four different groups); the two forms are **enantiomers**.', 'Ethanol and dimethyl ether are **functional group isomers** (C2H6O).']],
+      ['Reagents and reactions', ['**Electrophiles** are electron-loving (H⁺, NO2⁺, Br⁺); **nucleophiles** donate a lone pair (OH⁻, CN⁻, NH3).', '**Homolytic** fission gives **free radicals**; **heterolytic** gives ions (carbocation, carbanion).', 'Carbocation stability: **3° > 2° > 1° > methyl**.', 'Reaction types: substitution, addition, elimination, rearrangement.']],
+    ],
+    tb: [['Functional groups', [['Group', 'Formula', 'Class'], ['Hydroxyl', '**–OH**', 'Alcohol'], ['Carbonyl (end)', '**–CHO**', 'Aldehyde'], ['Carbonyl (middle)', '**>C=O**', 'Ketone'], ['Carboxyl', '**–COOH**', 'Carboxylic acid'], ['Amino', '**–NH2**', 'Amine'], ['Ester', '**–COOR**', 'Ester']]]],
+    dg: [{ t: 'Isomerism', k: 'tree', root: 'Isomerism', kids: [['Structural', ['Chain', 'Position', 'Functional group', 'Metamerism']], ['Stereo', ['Geometrical (cis–trans)', 'Optical (chiral C)']]] }],
+    mn: [['"Electrophile Eats Electrons"', 'Electrophiles **seek** electrons; nucleophiles **give** them']],
+    tr: ['Cis–trans isomerism is impossible if one double-bonded carbon has **two identical** groups.', 'Optical isomers need a carbon with **four different** groups.', 'A **3°** carbocation is the most stable.'],
+    ol: ['Self-linking of carbon — **catenation**.', 'Hybridization in ethyne — **sp**.', 'C2H6O isomers — **functional group isomers**.', 'OH⁻ is a **nucleophile**.', 'Homolytic fission gives **free radicals**.', 'Mirror-image isomers — **enantiomers**.'],
+  },
+  c_hc: {
+    ov: '**Hydrocarbons**: alkanes (substitution), alkenes and alkynes (**addition**), and **benzene** (electrophilic substitution).',
+    s: [
+      ['Alkanes', ['CnH2n+2; **sp³**; quite unreactive ("paraffins").', '**Free radical substitution** with Cl2 in **sunlight**: initiation, propagation, termination.', 'Combustion gives CO2 + H2O; incomplete gives CO.', 'Made by **Wurtz reaction**, decarboxylation (soda lime), **hydrogenation** of alkenes.']],
+      ['Alkenes and alkynes', ['Alkenes CnH2n (sp²); alkynes CnH2n−2 (sp).', '**Electrophilic addition**: H2, X2, HX, H2O.', '**Markovnikov\'s rule**: H adds to the carbon that already has **more H atoms** (anti-Markovnikov with peroxides for HBr).', '**Bromine water** is decolourized by alkenes (test for C=C); **Baeyer\'s test** (cold KMnO4 → diol).', 'Ozonolysis splits C=C into carbonyls. Alkynes with ammoniacal AgNO3 (terminal alkynes) give a precipitate.']],
+      ['Benzene', ['C6H6, planar, **sp²**, delocalized π electrons, bond angle **120°**, all C–C bonds equal (**1.39 Å**).', 'Prefers **electrophilic substitution** (keeps aromatic stability): nitration (**HNO3 + H2SO4**, NO2⁺), halogenation (**FeBr3**), **Friedel–Crafts** (AlCl3), sulphonation.', '**Ortho/para directors**: –OH, –NH2, –CH3, halogens; **meta directors**: –NO2, –CHO, –COOH, –CN.']],
+    ],
+    tb: [['Which reaction', [['Hydrocarbon', 'Typical reaction'], ['Alkane', '**Free radical substitution**'], ['Alkene', '**Electrophilic addition**'], ['Alkyne', 'Addition (twice)'], ['Benzene', '**Electrophilic substitution**']]]],
+    dg: [{ t: 'Free radical chlorination of methane', k: 'flow', n: ['Initiation: Cl2 → 2Cl• (sunlight)', 'Propagation: Cl• + CH4 → HCl + CH3•', 'Propagation: CH3• + Cl2 → CH3Cl + Cl•', 'Termination: radicals pair up'] }],
+    mn: [['"The rich get richer"', 'Markovnikov: H goes to the carbon that already has **more H**']],
+    tr: ['Benzene does **substitution**, not addition, despite its double bonds.', '–Cl is deactivating but **ortho/para directing**.', 'Bromine water tests for **unsaturation**, not for benzene.'],
+    ol: ['Nitrating mixture — **conc. HNO3 + conc. H2SO4**.', 'Electrophile in nitration — **NO2⁺**.', 'Test for C=C — **bromine water decolourized**.', 'Friedel–Crafts catalyst — **AlCl3**.', 'Alkane formula — **CnH2n+2**.', '–NO2 on benzene is a **meta** director.'],
+  },
+  c_alk: {
+    ov: '**Alkyl halides** (R–X) react by **nucleophilic substitution** (SN1, SN2) and **elimination**.',
+    s: [
+      ['Structure and reactivity', ['C–X bond is polar; carbon is **δ+**, open to nucleophiles.', 'Reactivity: **R–I > R–Br > R–Cl > R–F** (weakest bond breaks easiest).', 'Classified **1°, 2°, 3°** by the carbon holding the halogen.']],
+      ['SN1 and SN2', ['**SN2**: one step, **backside attack**, rate = k[RX][Nu], **inversion** of configuration; best for **1°** halides.', '**SN1**: two steps via a **carbocation**, rate = k[RX], **racemization**; best for **3°** halides.', 'Polar protic solvents favour SN1.']],
+      ['Elimination and Grignard', ['**Elimination** (E1, E2) with **alcoholic KOH** gives **alkenes**; aqueous KOH gives **alcohols** (substitution).', '**Saytzeff rule**: the more substituted alkene is the main product.', '**Grignard reagent** R–MgX (in dry ether) makes alcohols, acids and alkanes — a key C–C bond former.']],
+    ],
+    tb: [['SN1 vs SN2', [['', 'SN1', 'SN2'], ['Steps', '**Two** (carbocation)', '**One**'], ['Rate law', 'k[RX]', 'k[RX][Nu]'], ['Best for', '**3°**', '**1°**'], ['Stereo', '**Racemization**', '**Inversion**']]]],
+    dg: [{ t: 'KOH decides the product', k: 'tree', root: 'R–X + KOH', kids: [['Aqueous KOH', ['Substitution', '→ alcohol']], ['Alcoholic KOH', ['Elimination', '→ alkene']]] }],
+    mn: [['"Aqueous = Alcohol, Alcoholic = alkEne"', 'The solvent of KOH decides substitution vs elimination']],
+    tr: ['**Alcoholic** KOH gives alkenes — not alcohols.', 'SN2 is fastest for **primary** halides.', 'Grignard reagents must be kept **dry** (water destroys them).'],
+    ol: ['Most reactive alkyl halide — **R–I**.', 'SN2 gives **inversion** (Walden).', 'SN1 goes through a **carbocation**.', 'Grignard reagent — **RMgX**.', 'More substituted alkene — **Saytzeff rule**.', '3° halides prefer **SN1**.'],
+  },
+  c_alc: {
+    ov: '**Alcohols** (R–OH) and **phenols** (Ar–OH). Know how to tell 1°, 2°, 3° alcohols apart and why phenol is acidic.',
+    s: [
+      ['Alcohols', ['Classified **1°, 2°, 3°**; hydrogen bonding gives high boiling points and water solubility (small ones).', '**Lucas test** (ZnCl2 + conc. HCl): **3° turbid at once**, 2° in ~5 min, 1° no turbidity at room temperature.', 'Oxidation: **1° → aldehyde → acid**; **2° → ketone**; 3° resist.', 'Ethanol made by **fermentation** of sugar (**zymase**, yeast); methanol is **poisonous** (blindness).', 'Dehydration with conc. H2SO4 gives alkenes or ethers.']],
+      ['Phenols', ['Phenol is **acidic** (more than alcohols, less than carboxylic acids) because the **phenoxide ion** is **resonance-stabilized**.', 'Reacts with **NaOH** (alcohols do not) but not with NaHCO3.', 'Gives a **violet colour with FeCl3**.', 'Very reactive to electrophiles: with **bromine water → 2,4,6-tribromophenol** (white precipitate).']],
+    ],
+    tb: [['Lucas test', [['Alcohol', 'Turbidity appears'], ['**3°**', '**At once**'], ['2°', 'In about 5 minutes'], ['1°', '**Not at room temperature**']]]],
+    dg: [{ t: 'Oxidation of alcohols', k: 'flow', n: ['Primary alcohol', 'Aldehyde', 'Carboxylic acid'] }],
+    mn: [['"Lucas: 3 is quick, 1 is sick"', '3° alcohols react at once in the Lucas test']],
+    tr: ['Phenol reacts with **NaOH** but **not NaHCO3** (carboxylic acids react with both).', '3° alcohols **resist** oxidation.', 'Methanol, not ethanol, causes **blindness**.'],
+    ol: ['Lucas reagent — **ZnCl2 + conc. HCl**.', 'Phenol + FeCl3 — **violet colour**.', 'Enzyme of fermentation — **zymase**.', '2° alcohol oxidizes to a **ketone**.', 'Phenol + bromine water — **2,4,6-tribromophenol**.', 'Phenoxide is stabilized by **resonance**.'],
+  },
+  c_ald: {
+    ov: '**Aldehydes** (–CHO) and **ketones** (>C=O) react by **nucleophilic addition**. Many MDCAT questions are the tests that tell them apart.',
+    s: [
+      ['Structure and reactions', ['The **carbonyl** carbon is **δ+** and open to **nucleophilic addition** (HCN, NaHSO3, Grignard).', 'Aldehydes are **more reactive** than ketones (less hindered, less electron-donation).', 'Reduction: aldehyde → **1° alcohol**, ketone → **2° alcohol** (LiAlH4, NaBH4).', '**Aldol condensation**: aldehydes with an **α-hydrogen** in dilute NaOH.', '**Cannizzaro reaction**: aldehydes **without α-H** (HCHO, benzaldehyde) in conc. NaOH → alcohol + acid salt.']],
+      ['Tests', ['**Tollens\' reagent** (ammoniacal AgNO3): aldehydes give a **silver mirror**; ketones do not.', '**Fehling\'s solution**: aliphatic aldehydes give a **red Cu2O precipitate**.', '**2,4-DNPH**: both give an orange/yellow precipitate (test for C=O).', '**Iodoform test** (I2 + NaOH): yellow precipitate for **methyl ketones**, **ethanal** and ethanol.']],
+    ],
+    tb: [['Telling them apart', [['Test', 'Aldehyde', 'Ketone'], ['Tollens\'', '**Silver mirror**', 'No change'], ['Fehling\'s', '**Red precipitate**', 'No change'], ['2,4-DNPH', 'Orange ppt', 'Orange ppt']]]],
+    dg: [{ t: 'Nucleophilic addition', k: 'flow', n: ['Nucleophile attacks the δ+ carbonyl carbon', 'Tetrahedral alkoxide intermediate', 'Protonated → addition product'] }],
+    mn: [['"Tollens Tells Aldehydes"', 'Silver mirror means **aldehyde**']],
+    tr: ['2,4-DNPH does **not** distinguish aldehydes from ketones.', 'Cannizzaro needs **no α-hydrogen**; aldol needs one.', 'Benzaldehyde does **not** give Fehling\'s test.'],
+    ol: ['Silver mirror test — **Tollens\' reagent**.', 'Reaction of carbonyls — **nucleophilic addition**.', 'HCHO in conc. NaOH — **Cannizzaro**.', 'Yellow precipitate with I2 + NaOH — **iodoform**.', 'Ketone reduces to a **2° alcohol**.', 'Fehling\'s positive gives **Cu2O** (red).'],
+  },
+  c_carb: {
+    ov: '**Carboxylic acids** (–COOH) and their derivatives: acidity, and the reactions that make esters, amides and acid chlorides.',
+    s: [
+      ['Acidity', ['The **carboxylate ion** is resonance-stabilized → acids are stronger than phenols and alcohols.', 'They react with **NaHCO3 releasing CO2** (brisk effervescence) — the classic test.', 'Electron-withdrawing groups increase acidity: **Cl3C–COOH > Cl2CH–COOH > ClCH2–COOH > CH3COOH**.', 'Formic acid (HCOOH) is the strongest simple aliphatic acid and also gives Tollens\' test.']],
+      ['Reactions', ['**Esterification**: acid + alcohol ⇌ **ester** + water (conc. H2SO4) — fruity smell.', 'With **SOCl2 or PCl5** → **acid chloride**.', 'With NH3 then heat → **amide**; reduction with LiAlH4 → **1° alcohol**.', 'Reactivity of derivatives: **acid chloride > anhydride > ester > amide**.']],
+    ],
+    tb: [['Acidity order', [['Compound', 'Acidity'], ['Carboxylic acid', '**Strongest**'], ['Phenol', 'Middle'], ['Water', 'Weaker'], ['Alcohol', '**Weakest**']]]],
+    dg: [{ t: 'Making derivatives', k: 'tree', root: 'R–COOH', kids: [['+ R\'OH', ['Ester']], ['+ SOCl2', ['Acid chloride']], ['+ NH3, heat', ['Amide']], ['+ LiAlH4', ['1° alcohol']]] }],
+    mn: [['"CAEA"', 'Derivative reactivity: **C**hloride > **A**nhydride > **E**ster > **A**mide']],
+    tr: ['Only carboxylic acids (not phenols) release CO2 from **NaHCO3**.', 'More Cl atoms near –COOH means a **stronger** acid.', 'Esterification is **reversible**.'],
+    ol: ['Test for –COOH — **CO2 with NaHCO3**.', 'Acid + alcohol — **ester**.', 'Strongest of the chloroacetic acids — **trichloroacetic acid**.', 'Most reactive acid derivative — **acid chloride**.', 'Acid in vinegar — **acetic acid**.', 'Formic acid also gives **Tollens\'** test.'],
+  },
+  c_macro: {
+    ov: '**Macromolecules**: synthetic **polymers** and the natural ones of life — proteins, carbohydrates, lipids, nucleic acids.',
+    s: [
+      ['Polymers', ['**Addition polymers** from alkenes, no by-product: **polythene**, **PVC**, polystyrene, Teflon.', '**Condensation polymers** lose a small molecule (water): **nylon-6,6** (polyamide), **polyester (terylene)**, Bakelite.', '**Thermoplastics** soften on heating; **thermosets** (Bakelite) do not.', 'Natural rubber is **polyisoprene**; **vulcanization** with sulphur makes it harder.']],
+      ['Biomolecules', ['Proteins: amino acids joined by **peptide bonds**.', 'Starch, glycogen, cellulose: glucose joined by **glycosidic** bonds.', 'Fats: **esters** of glycerol and fatty acids; **saponification** with NaOH gives **soap**.', 'Nucleic acids: nucleotides joined by **phosphodiester** bonds.']],
+    ],
+    tb: [['Polymer → monomer', [['Polymer', 'Monomer(s)'], ['Polythene', '**Ethene**'], ['PVC', '**Vinyl chloride**'], ['Teflon', '**Tetrafluoroethene**'], ['Nylon-6,6', '**Hexamethylenediamine + adipic acid**'], ['Natural rubber', '**Isoprene**']]]],
+    dg: [{ t: 'Kinds of polymerization', k: 'tree', root: 'Polymerization', kids: [['Addition', ['Polythene', 'PVC', 'Teflon']], ['Condensation', ['Nylon', 'Polyester', 'Bakelite']]] }],
+    mn: [['"Nylon Needs a partner"', 'Nylon is a **condensation** polymer of two monomers']],
+    tr: ['Nylon and polyester are **condensation**, not addition, polymers.', 'Bakelite is a **thermoset**.', 'Soap is made by **saponification** of fats with alkali.'],
+    ol: ['Monomer of PVC — **vinyl chloride**.', 'Non-stick coating — **Teflon**.', 'Rubber hardened by sulphur — **vulcanization**.', 'Fat + NaOH — **soap**.', 'Nylon-6,6 is a **polyamide**.', 'Natural rubber — **polyisoprene**.'],
+  },
+  c_ind: {
+    ov: '**Industrial chemistry**: fertilizers, cement, paper and the environment — favourite one-mark questions.',
+    s: [
+      ['Fertilizers', ['Plants need **N, P, K** most (macronutrients).', '**Urea** CO(NH2)2 has the highest nitrogen (**46%**), made from NH3 + CO2.', 'Ammonium nitrate, ammonium sulphate, DAP (diammonium phosphate), superphosphate.']],
+      ['Cement, paper, glass', ['**Portland cement**: limestone + clay heated in a rotary kiln → **clinker**; **gypsum** is added to slow setting.', 'Paper from **wood pulp** (cellulose); the **kraft (sulphate) process**.', 'Glass is made from **silica (sand)**, soda ash and limestone.']],
+      ['Environment', ['**Ozone layer** is destroyed by **CFCs** (chlorine radicals).', '**Acid rain** from **SO2 and NOx**; **greenhouse effect** from CO2, CH4.', '**Smog**: photochemical smog from NOx + hydrocarbons in sunlight.', 'Water hardness: **temporary** (bicarbonates, removed by boiling), **permanent** (sulphates/chlorides).']],
+    ],
+    tb: [['Pollutant → problem', [['Pollutant', 'Problem'], ['CFCs', '**Ozone depletion**'], ['SO2, NOx', '**Acid rain**'], ['CO2, CH4', '**Greenhouse effect**'], ['CO', 'Binds haemoglobin']]]],
+    dg: [{ t: 'Nitrogen in fertilizers (%)', k: 'bars', items: [['Urea', 46, '46%'], ['NH4NO3', 35, '35%'], ['(NH4)2SO4', 21, '21%']] }],
+    mn: [['"N-P-K: Nice Plants Keep growing"', 'The three main nutrients: Nitrogen, Phosphorus, Potassium']],
+    tr: ['Gypsum is added to cement to **slow** setting, not speed it.', 'Temporary hardness is caused by **bicarbonates**.', 'CFCs harm the **ozone layer**; CO2 causes **global warming** — different problems.'],
+    ol: ['Highest-nitrogen fertilizer — **urea (46%)**.', 'Gypsum in cement — **retards setting**.', 'Ozone destroyer — **CFCs**.', 'Acid rain gases — **SO2 and NOx**.', 'Temporary hardness removed by **boiling**.', 'Main raw material of glass — **sand (silica)**.'],
+  },
+});
+
+// Road to MBBS premium notes — English and Logical Reasoning (9 MCQs each in MDCAT).
+var NOTES4 = typeof NOTES4 !== 'undefined' ? NOTES4 : {};
+Object.assign(NOTES4, {
+  e_vocab: {
+    ov: 'Vocabulary questions give a word and ask for its **synonym**, **antonym** or the word that fits a sentence. Read the whole sentence before choosing.',
+    s: [
+      ['How to attack', ['Find the **tone** of the sentence (positive or negative) — it removes half the options.', 'Break the word into **roots, prefixes and suffixes**: bene- (good), mal- (bad), -phobia (fear), anti- (against), circum- (around).', 'Watch for **look-alike words**: affect/effect, principal/principle, stationary/stationery, complement/compliment.']],
+      ['High-frequency words', ['**Abate** = lessen; **benevolent** = kind; **candid** = frank; **diligent** = hard-working.', '**Ephemeral** = short-lived; **frugal** = thrifty; **gregarious** = sociable; **lethargic** = sluggish.', '**Meticulous** = very careful; **obsolete** = out of date; **pragmatic** = practical; **resilient** = quick to recover.', '**Superfluous** = unnecessary; **tenacious** = persistent; **verbose** = wordy; **zealous** = enthusiastic.']],
+    ],
+    tb: [['Confusing pairs', [['Word', 'Meaning'], ['Affect / Effect', '**Verb** (to influence) / **noun** (result)'], ['Principal / Principle', 'Head; main / **a rule**'], ['Stationary / Stationery', 'Not moving / **paper, pens**'], ['Complement / Compliment', 'Completes / **praise**']]]],
+    dg: [{ t: 'Useful roots', k: 'tree', root: 'Word roots', kids: [['Prefixes', ['bene- good', 'mal- bad', 'anti- against']], ['Suffixes', ['-phobia fear', '-cide killing', '-logy study']]] }],
+    mn: [['"stationERy = papER"', 'Stationery with **er** is paper and pens']],
+    tr: ['An **antonym** question often hides a **synonym** in the options — read the question word.', 'Don\'t pick a word just because it "sounds" similar.'],
+    ol: ['Ephemeral — **short-lived**.', 'Frugal — **thrifty**.', 'Antonym of verbose — **concise**.', 'Benevolent — **kind**.', 'Obsolete — **out of date**.', 'Tenacious — **persistent**.'],
+  },
+  e_tense: {
+    ov: '**Tenses** and **sentence structure**: the twelve tenses, time markers, and conditional sentences.',
+    s: [
+      ['Time markers', ['**Since** + point of time (since 2020); **for** + period (for two years) — with **perfect** tenses.', '**Already, just, yet, ever, never** → present perfect.', '**Yesterday, ago, last week** → simple past (never present perfect).', '**By the time / before** an event in the past → past perfect for the earlier action.']],
+      ['Conditionals', ['**Zero**: If + present, present (If you heat ice, it melts).', '**First**: If + present, **will** + verb (If it rains, I will stay).', '**Second**: If + past, **would** + verb (If I were rich, I would travel) — **were** for all persons.', '**Third**: If + **had + V3**, **would have + V3** (If he had studied, he would have passed).']],
+      ['Sentence structure', ['Simple (one clause), compound (joined by **and, but, or**), complex (with **because, although, when, which**).', 'Never use two past forms together: "did not **went**" is wrong → "did not **go**".', 'After modal verbs (can, must, should) use the **base form** of the verb.']],
+    ],
+    tb: [['Conditionals', [['Type', 'If-clause', 'Main clause'], ['First', '**Present simple**', '**will + V1**'], ['Second', '**Past simple**', '**would + V1**'], ['Third', '**had + V3**', '**would have + V3**']]]],
+    dg: [{ t: 'Choosing the tense', k: 'flow', n: ['Is there a time marker? (since/for/yesterday)', 'Finished time → simple past', 'Up to now → present perfect', 'Earlier of two past actions → past perfect'] }],
+    mn: [['"Since a Point, For a Period"', 'since 2020, for two years']],
+    tr: ['"If I **was** you" is wrong in formal English — use **were**.', 'Present perfect never goes with **yesterday / ago**.', 'After **did** use the base form (did go, not did went).'],
+    ol: ['"for" goes with a **period** of time.', 'Third conditional — **had + V3 … would have + V3**.', 'Correct: She **has lived** here since 2019.', 'Correct: He **didn\'t go** yesterday.', 'If I **were** a bird…', 'After "must" use the **base form**.'],
+  },
+  e_agree: {
+    ov: '**Subject–verb agreement**: a singular subject takes a singular verb. The traps are the words that **look** plural or singular.',
+    s: [
+      ['Rules', ['**Each, every, either, neither, everyone, somebody** take a **singular** verb.', 'With **either…or / neither…nor**, the verb agrees with the **nearer** subject.', '**As well as, along with, together with, with** do not change the subject: "The teacher, along with the students, **is** here."', 'A **collective noun** (team, family, jury) is usually singular when it acts as one unit.']],
+      ['Tricky nouns', ['Always singular: **news, mathematics, physics, economics** (as subjects).', 'Always plural: **scissors, trousers, spectacles, cattle, police, people**.', '**The number of** + plural noun → **singular** verb; **a number of** → **plural** verb.', 'Titles and amounts are singular: "Ten kilometres **is** a long walk."']],
+    ],
+    tb: [['Number of', [['Phrase', 'Verb'], ['**The number of** students', '**is**'], ['**A number of** students', '**are**']]]],
+    dg: [{ t: 'Find the real subject', k: 'flow', n: ['Cross out phrases: as well as / along with / of the…', 'Find the true subject', 'Singular subject → singular verb'] }],
+    mn: [['"THE number is one, A number is many"', 'The number of … is; a number of … are']],
+    tr: ['"The **news are** good" is wrong — news is singular.', '"Neither the boys nor the girl **is**" — the verb follows **girl**.', '"**The police has**" is wrong — police is plural.'],
+    ol: ['Each of the students **is** ready.', 'Mathematics **is** my favourite.', 'The cattle **are** grazing.', 'A number of books **are** missing.', 'Neither he nor I **am** late.', 'Bread and butter **is** my breakfast (one dish).'],
+  },
+  e_prep: {
+    ov: '**Articles** (a, an, the) and **prepositions** — the small words that MDCAT uses for error spotting.',
+    s: [
+      ['Articles', ['**A** before a consonant **sound**, **an** before a vowel **sound**: **an** hour, **an** MBBS student, **a** university, **a** one-rupee coin.', '**The** for something specific or unique: the Sun, the Indus, the Quran, the Himalayas, superlatives (the best).', 'No article before most proper names, languages, meals and subjects in general: "He studies **biology**."']],
+      ['Prepositions', ['**At** a point (at 5 pm, at the door), **on** days and dates (on Monday), **in** months, years, places (in June, in Lahore).', 'Fixed pairs: **interested in**, **good at**, **afraid of**, **married to**, **different from**, **prefer to**, **senior to**, **superior to**.', '**Between** two, **among** more than two; **beside** = next to, **besides** = in addition to.', '**Since/for** with time, **by** for deadlines, **until** for duration.']],
+    ],
+    tb: [['Fixed prepositions', [['Word', 'Preposition'], ['Interested', '**in**'], ['Afraid', '**of**'], ['Married', '**to**'], ['Different', '**from**'], ['Superior / senior', '**to**'], ['Good', '**at**']]]],
+    dg: [{ t: 'At, on, in for time', k: 'tree', root: 'Time prepositions', kids: [['at', ['clock time', 'night', 'the weekend']], ['on', ['days', 'dates']], ['in', ['months', 'years', 'seasons']]] }],
+    mn: [['"Sound decides, not spelling"', 'an hour, a university — the sound decides a/an']],
+    tr: ['"**an university**" is wrong — "university" starts with a **y** sound.', '"Superior **than**" is wrong — superior **to**.', '"Married **with**" is wrong — married **to**.'],
+    ol: ['**An** honest man.', '**A** European country.', 'Different **from**.', 'Senior **to** him.', 'Divide **between** two, **among** many.', '**The** Sun rises in **the** east.'],
+  },
+  e_punct: {
+    ov: '**Punctuation and spelling**: commas, apostrophes, capital letters and the words most often misspelled.',
+    s: [
+      ['Punctuation', ['**Apostrophe**: possession (the doctor\'s bag, the doctors\' bags) and contractions; **its** = possessive, **it\'s** = it is.', '**Comma** after an introductory clause and before a conjunction joining two full sentences.', '**Semicolon** joins two closely related full sentences; **colon** introduces a list or explanation.', 'Capital letters: first word, names, days, months, languages, titles.']],
+      ['Spelling', ['Correct: **accommodation, necessary, separate, occurrence, receive, definitely, embarrass, committee, privilege, rhythm**.', '**i before e except after c** (receive, ceiling) — with exceptions (seize, weird).', 'Doubling: begin → **beginning**, occur → **occurred** (stress on the last syllable).']],
+    ],
+    tb: [['Its / it\'s', [['Form', 'Means'], ['**its**', 'Belonging to it'], ['**it\'s**', 'It is / it has']]]],
+    dg: [{ t: 'Commonly misspelled', k: 'bars', items: [['accommodate', 2, 'cc + mm'], ['necessary', 1.5, '1 c, ss'], ['separate', 1.2, '-par-'], ['occurrence', 2, 'cc + rr']] }],
+    mn: [['"One Collar, Two Sleeves"', 'neCeSSary: one C, two S']],
+    tr: ['"The dog wagged **it\'s** tail" is wrong — **its**.', '**Seperate** is wrong — **separate**.', 'Don\'t join two sentences with only a comma (comma splice).'],
+    ol: ['Correct spelling — **accommodation**.', '**Its** = possessive.', 'Semicolon joins two **full sentences**.', 'Correct — **receive**.', 'The **students\'** hostel (plural possessive).', 'Correct — **definitely**.'],
+  },
+  e_correct: {
+    ov: '**Choose the correct sentence**: check each option for the common errors — agreement, tense, article, preposition, pronoun and word order.',
+    s: [
+      ['A checklist', ['1. **Subject–verb agreement**.', '2. **Tense** and time markers.', '3. **Articles and prepositions**.', '4. **Pronoun case**: "between you and **me**" (not I); "He is taller than **I** (am)".', '5. **Parallel structure**: "She likes reading, writing and **swimming**" (not "to swim").', '6. **Modifiers** next to what they describe.', '7. **Double negatives** and **redundancy** (return back, repeat again, more better).']],
+      ['Common errors', ['"One of the boys **are**" → **is**.', '"He is **more cleverer**" → cleverer.', '"I **am knowing** him" → I **know** him (stative verbs avoid -ing).', '"Despite **of** the rain" → despite the rain.', '"Each of them **have**" → has.']],
+    ],
+    tb: [['Redundancies', [['Wrong', 'Right'], ['Return back', '**Return**'], ['Repeat again', '**Repeat**'], ['More better', '**Better**'], ['Despite of', '**Despite**']]]],
+    dg: [{ t: 'The checklist', k: 'flow', n: ['Agreement', 'Tense', 'Articles & prepositions', 'Pronoun case', 'Parallel structure & redundancy'] }],
+    mn: [['"ATAP-P"', 'Agreement, Tense, Articles, Pronouns, Parallelism']],
+    tr: ['"Between you and **I**" is wrong — **me** after a preposition.', 'Stative verbs (know, love, believe) are rarely used in **-ing**.', 'Two comparatives ("more better") are always wrong.'],
+    ol: ['Between you and **me**.', 'One of the boys **is** absent.', 'I **know** him well.', 'Despite **the** rain.', 'She is taller than **I**.', 'He **returned** (not returned back).'],
+  },
+  l_crit: {
+    ov: '**Critical thinking**: find the **assumption**, what **strengthens** or **weakens** an argument, and the best **conclusion**.',
+    s: [
+      ['Reading an argument', ['Split it into **premises** (reasons) and the **conclusion** (the claim). Words like **therefore, so, hence** point to the conclusion.', 'An **assumption** is an unstated premise the argument needs — negate it and the argument collapses (the **negation test**).', '**Strengthen**: add evidence that closes the gap; **weaken**: show another cause or a gap.']],
+      ['Answering', ['Choose answers **within the scope** of the passage — no outside knowledge.', 'Beware of **extreme words** (always, never, all) in the options.', 'For "must be true", choose what follows **directly** from the facts.']],
+    ],
+    tb: [['Question types', [['Type', 'Look for'], ['Assumption', '**Unstated** link — negation test'], ['Strengthen', 'Evidence that **supports**'], ['Weaken', '**Another cause** or gap'], ['Conclusion', 'What **must** follow']]]],
+    dg: [{ t: 'Structure of an argument', k: 'flow', n: ['Premise(s)', 'Hidden assumption', 'Conclusion'] }],
+    mn: [['"Negate to locate"', 'Negate an option; if the argument falls apart, it was the assumption']],
+    tr: ['An answer that is **true** but **irrelevant** is wrong.', 'Extreme options (always, never) are usually wrong.'],
+    ol: ['Conclusion signals — **therefore, hence, so**.', 'Assumption check — **negation test**.', 'Use only what the **passage** gives.', 'Weaken = show **another cause**.', '"Must be true" follows **directly**.', 'Premises are the **reasons**.'],
+  },
+  l_series: {
+    ov: '**Letter and symbol series**: find the rule — a fixed jump, alternating jumps, or a repeating block.',
+    s: [
+      ['Letters', ['Use positions: **A1 … Z26**; learn **EJOTY** (5, 10, 15, 20, 25).', 'Opposite letters add to **27**: A–Z, B–Y, M–N.', 'Check the differences: +2, +3, +4… or alternating (+1, +3).', 'Two series can be **interleaved** — look at odd and even places separately.']],
+      ['Symbols and numbers', ['Number series: differences, squares (1, 4, 9, 16), cubes (1, 8, 27), primes (2, 3, 5, 7, 11), ×2 + 1 patterns.', 'Symbol series rotate or move a shape by a fixed step — follow **one** element at a time.']],
+    ],
+    tb: [['Letter positions', [['Letters', 'Positions'], ['E J O T Y', '**5 10 15 20 25**'], ['A + Z', '1 + 26 = **27**'], ['M, N', '**13, 14**']]]],
+    dg: [{ t: 'Solving a series', k: 'flow', n: ['Write the positions / numbers', 'Take the differences', 'Look at odd and even places', 'Check squares, cubes, primes'] }],
+    mn: [['"EJOTY"', 'Letters at positions 5, 10, 15, 20, 25']],
+    tr: ['Two interleaved series look random until you **split** them.', 'Remember the alphabet wraps (Z → A) in some questions.'],
+    ol: ['Opposite of D — **W** (4 + 23 = 27).', 'Position of T — **20**.', 'Next in 2, 6, 12, 20, 30 — **42**.', 'Next in A, C, F, J, O — **U**.', 'Squares series: 1, 4, 9, 16, **25**.', 'Primes: 2, 3, 5, 7, **11**.'],
+  },
+  l_deduct: {
+    ov: '**Logical deductions** (syllogisms): from two statements, decide which conclusions **must** follow. Draw **Venn diagrams**.',
+    s: [
+      ['Rules', ['Treat the statements as **true**, even if they sound odd.', '"All A are B" + "All B are C" → **All A are C**.', '"Some A are B" → **Some B are A** (reversible); "All A are B" → only **Some B are A**.', 'Two **particular** ("some") statements give **no** definite conclusion.', 'Two **negative** statements give no definite conclusion.']],
+      ['Either–or', ['If two conclusions are opposite and neither follows alone, answer **"either I or II"** when together they cover all possibilities.']],
+    ],
+    tb: [['Conversions', [['Statement', 'Valid conversion'], ['All A are B', '**Some B are A**'], ['Some A are B', '**Some B are A**'], ['No A is B', '**No B is A**'], ['Some A are not B', '**No conversion**']]]],
+    dg: [{ t: 'All A are B, all B are C', k: 'tree', root: 'C (largest set)', kids: [['B inside C', ['A inside B']]] }],
+    mn: [['"Some + Some = Nothing sure"', 'Two "some" premises never give a definite conclusion']],
+    tr: ['"All A are B" does **not** mean "All B are A".', 'Never use real-world knowledge — only the statements.'],
+    ol: ['All A are B → **Some B are A**.', 'No A is B → **No B is A**.', 'Two particular premises → **no conclusion**.', 'Draw a **Venn diagram**.', 'Some A are not B → **no conversion**.', 'Treat statements as **true**.'],
+  },
+  l_prob: {
+    ov: '**Logical problems**: seating arrangements, blood relations, directions and ranking — draw a quick diagram first.',
+    s: [
+      ['Types', ['**Seating**: draw the line or circle; fix the definite clues first, then the relative ones.', '**Blood relations**: draw a family tree (+ male, − female); work from the speaker.', '**Directions**: draw N–S–E–W; right turn from north faces **east**; use **Pythagoras** for the shortest distance.', '**Ranking**: total = position from top + position from bottom − **1**.']],
+    ],
+    tb: [['Turns', [['Facing', 'Turn right →'], ['North', '**East**'], ['East', '**South**'], ['South', '**West**'], ['West', '**North**']]]],
+    dg: [{ t: 'Directions', k: 'cycle', c: 'Right turns', n: ['North', 'East', 'South', 'West'] }],
+    mn: [['"Never Eat Soggy Waffles"', 'North, East, South, West — clockwise']],
+    tr: ['In a circle facing the **centre**, left and right are swapped compared with facing outward.', 'In ranking, don\'t forget the **−1**.'],
+    ol: ['Facing north, turn right → **east**.', '10th from top and 11th from bottom → **20** students.', '3 km north then 4 km east → **5 km** away.', 'Mother\'s brother — **maternal uncle**.', 'Fix **definite** clues first.', 'Shortest distance — **Pythagoras**.'],
+  },
+  l_action: {
+    ov: '**Course of action**: given a problem, pick the actions that are **practical**, **sensible** and solve or reduce it.',
+    s: [
+      ['What follows', ['A good course of action **solves, reduces or improves** the problem.', 'It must be **practical** and within the power of the people concerned.', 'Extreme actions (ban everything, sack everyone) usually do **not** follow.', 'Short-term relief plus long-term prevention are both valid.']],
+    ],
+    tb: [['Follows or not', [['Action', 'Usually'], ['Investigate the cause', '**Follows**'], ['Provide immediate relief', '**Follows**'], ['Ban / close everything', '**Does not follow**'], ['Unrelated action', '**Does not follow**']]]],
+    dg: [{ t: 'Testing an action', k: 'flow', n: ['Does it address the problem?', 'Is it practical?', 'Is it proportionate (not extreme)?', 'Then it follows'] }],
+    mn: [['"Fix, don\'t Flatten"', 'Choose actions that fix the problem, not extreme ones that flatten everything']],
+    tr: ['An action that is **desirable** but **unrelated** to the problem does not follow.'],
+    ol: ['Extreme actions **do not** follow.', 'Investigating the cause **follows**.', 'Relief for victims **follows**.', 'Action must be **practical**.', 'Long-term prevention **follows**.', 'Unrelated actions **do not** follow.'],
+  },
+  l_cause: {
+    ov: '**Cause and effect**: decide whether one statement **causes** the other, or both are effects of a **common cause**, or they are **independent**.',
+    s: [
+      ['Method', ['Ask: does **A lead to B**? The cause comes **first** in time.', 'Both could be **effects of a common cause** (heavy rain → floods and school closure).', '**Independent causes**: two unrelated events.', 'Words like **because, due to, as a result** mark cause and effect.']],
+    ],
+    tb: [['Answer patterns', [['Relationship', 'Answer'], ['A causes B', '**A is the cause**'], ['B causes A', '**B is the cause**'], ['Both from one cause', '**Common cause**'], ['Unrelated', '**Independent**']]]],
+    dg: [{ t: 'Common cause', k: 'tree', root: 'Heavy rainfall', kids: [['Effect 1', ['Flooding in the city']], ['Effect 2', ['Schools closed']]] }],
+    mn: [['"Cause comes first"', 'The cause always happens before the effect']],
+    tr: ['Two events happening together does not prove one **caused** the other.'],
+    ol: ['The cause comes **first**.', '"Due to" marks a **cause**.', 'Two effects of one event — **common cause**.', 'Unrelated events — **independent**.', 'Correlation is **not** causation.', 'Look for **as a result**.'],
+  },
+});
+
+// Road to MBBS premium notes — Physics (FSc / MDCAT syllabus).
+var NOTES4 = typeof NOTES4 !== 'undefined' ? NOTES4 : {};
+Object.assign(NOTES4, {
+  p_vec: {
+    ov: '**Vectors** have size and direction. MDCAT tests resolving, adding, the **dot and cross products**, and the two **conditions of equilibrium**.',
+    s: [
+      ['Vectors', ['**Scalars**: size only (mass, speed, work, energy). **Vectors**: size + direction (displacement, velocity, force, torque).', 'Resolving: Fx = **F cos θ**, Fy = **F sin θ**; magnitude = √(Fx² + Fy²), angle tan θ = Fy/Fx.', 'Two vectors of equal size at angle θ: resultant = 2F cos(θ/2); at **120°** the resultant equals each one.']],
+      ['Products', ['**Dot (scalar) product**: A·B = AB **cos θ** — gives a scalar (work = **F·d**, power = F·v).', '**Cross (vector) product**: |A×B| = AB **sin θ**, direction by the **right-hand rule** (torque = **r × F**).', 'A·B = 0 when vectors are **perpendicular**; A×B = 0 when they are **parallel**.', 'A×B = −(B×A) — the cross product is **not commutative**.']],
+      ['Equilibrium', ['**First condition**: ΣF = 0 (no linear acceleration).', '**Second condition**: Στ = 0 (no angular acceleration).', '**Torque** τ = rF sin θ, unit **N m**.']],
+    ],
+    tb: [['Dot vs cross', [['', 'Dot (A·B)', 'Cross (A×B)'], ['Result', '**Scalar**', '**Vector**'], ['Formula', 'AB cos θ', 'AB sin θ'], ['Zero when', '**Perpendicular**', '**Parallel**'], ['Example', 'Work', 'Torque']]]],
+    dg: [{ t: 'Resolving a force', k: 'tree', root: 'Force F at angle θ', kids: [['x-component', ['F cos θ']], ['y-component', ['F sin θ']]] }],
+    mn: [['"Dot = Cos, Cross = Sin"', 'The dot product uses cos θ, the cross product sin θ']],
+    tr: ['Work is a **scalar** even though force and displacement are vectors.', 'Torque is a **vector**, unit N m — not joule.', 'A×B is **anti-commutative**.'],
+    ol: ['A·B = 0 means the vectors are **perpendicular**.', 'Torque — **r × F**.', 'Second condition of equilibrium — **Στ = 0**.', 'Two equal forces at 120° — resultant **equal to each**.', 'Work — a **dot product**.', 'x-component — **F cos θ**.'],
+  },
+  p_force: {
+    ov: 'Motion and **Newton\'s laws**: equations of motion, **projectiles**, **momentum** and collisions.',
+    s: [
+      ['Equations of motion', ['**v = u + at**, **s = ut + ½at²**, **v² = u² + 2as**.', 'Area under a **v–t graph** = displacement; its slope = acceleration.', 'Free fall: a = **g = 9.8 m s⁻²**.']],
+      ['Newton\'s laws and momentum', ['First law (**inertia**); second law **F = ma = Δp/Δt**; third law: equal and opposite reactions on **different bodies**.', 'Momentum **p = mv**; **impulse** = FΔt = Δp.', '**Conservation of momentum** in every collision without external force.', '**Elastic** collisions conserve KE too; **inelastic** do not.', 'Equal masses in a 1-D elastic collision **exchange velocities**.']],
+      ['Projectiles', ['Horizontal velocity stays constant; vertical motion is free fall.', 'Time of flight T = **2u sin θ / g**; max height H = **u² sin² θ / 2g**; range R = **u² sin 2θ / g**.', 'Maximum range at **45°**; angles θ and (90° − θ) give the **same range**.', 'At the top the velocity is horizontal (u cos θ), acceleration still **g**.']],
+    ],
+    tb: [['Projectile formulas', [['Quantity', 'Formula'], ['Time of flight', '**2u sinθ / g**'], ['Max height', '**u² sin²θ / 2g**'], ['Range', '**u² sin2θ / g**'], ['Max range', '**u²/g at 45°**']]]],
+    dg: [{ t: 'Range vs launch angle', k: 'graph', x: 'Angle (°)', y: 'Range', pts: [[0, 0], [15, 5], [30, 8.66], [45, 10], [60, 8.66], [75, 5], [90, 0]], mark: [[45, 'Max range at 45°']] }],
+    mn: [['"Vu At, S ut ½at², V² u² 2as"', 'The three equations of motion, in order']],
+    tr: ['Action and reaction act on **different** bodies, so they never cancel.', 'At the top of a projectile acceleration is **g**, not zero.', 'In an inelastic collision **momentum** is still conserved.'],
+    ol: ['Area under a v–t graph — **displacement**.', 'Maximum range angle — **45°**.', 'Impulse = change in **momentum**.', 'F = **Δp/Δt**.', 'Angles 30° and 60° give the **same range**.', 'Equal masses, elastic collision — they **swap velocities**.'],
+  },
+  p_work: {
+    ov: '**Work, energy and power**: W = Fd cos θ, kinetic and potential energy, and **conservation of energy**.',
+    s: [
+      ['Work and energy', ['**W = Fd cos θ** (joule); no work if force is **perpendicular** to motion.', 'KE = **½mv²**; PE = **mgh**; **work–energy theorem**: net work = change in KE.', 'Doubling speed makes KE **four times**.', 'Work done against gravity is **path independent** (gravity is a **conservative** force); friction is **non-conservative**.']],
+      ['Power and efficiency', ['**Power = W/t = Fv**; unit watt; **1 hp = 746 W**.', '**Efficiency** = useful output ÷ input × 100%.', '1 kWh = **3.6 × 10⁶ J**.', 'Escape velocity from Earth ≈ **11.2 km s⁻¹**.']],
+    ],
+    tb: [['Energy formulas', [['Quantity', 'Formula'], ['Kinetic energy', '**½mv²**'], ['Potential energy', '**mgh**'], ['Work', '**Fd cos θ**'], ['Power', '**Fv**']]]],
+    dg: [{ t: 'Free fall: energy trades places', k: 'tree', root: 'Total energy constant', kids: [['At the top', ['All PE', 'KE = 0']], ['Halfway', ['½ PE', '½ KE']], ['At the bottom', ['All KE', 'PE = 0']]] }],
+    mn: [['"Double speed, quadruple KE"', 'KE ∝ v²']],
+    tr: ['Carrying a load horizontally at constant height does **no work** against gravity.', '1 kWh is energy, not power.', 'Friction is **non-conservative**.'],
+    ol: ['1 horsepower — **746 W**.', 'Speed doubled, KE becomes **4×**.', 'Power = force × **velocity**.', 'Work done by gravity is **path independent**.', 'Net work = change in **KE**.', '1 kWh — **3.6 × 10⁶ J**.'],
+  },
+  p_rot: {
+    ov: '**Circular motion** needs a **centripetal force**; rotation has its own versions of mass, force and momentum.',
+    s: [
+      ['Circular motion', ['Angular displacement in **radians**: s = rθ; v = **rω**; a = rα.', 'Centripetal acceleration **v²/r = rω²**, directed to the centre; force **F = mv²/r**.', 'ω = 2π/T = **2πf**.', 'Banking of roads: tan θ = v²/rg.']],
+      ['Rotation', ['**Moment of inertia** I = Σmr² — depends on mass and **its distribution**.', 'Ring/hoop I = **mr²**; disc/cylinder **½mr²**; solid sphere **(2/5)mr²**.', '**Angular momentum** L = Iω, **conserved** if no external torque (a diver tucking in spins faster).', 'Rotational KE = **½Iω²**; torque τ = Iα.']],
+      ['Gravitation and satellites', ['F = **Gm1m2/r²**; G = 6.67 × 10⁻¹¹ N m² kg⁻².', 'Orbital speed v = **√(GM/r)**; geostationary orbit about **36 000 km** high, period **24 h**.', 'Astronauts feel **weightless** because they are in free fall.', 'Artificial gravity by **spinning** the craft.']],
+    ],
+    tb: [['Moment of inertia', [['Body', 'I'], ['Ring', '**mr²**'], ['Disc', '**½mr²**'], ['Solid sphere', '**⅖mr²**'], ['Rod (centre)', '**ml²/12**']]]],
+    dg: [{ t: 'Linear vs rotational', k: 'tree', root: 'Motion', kids: [['Linear', ['mass m', 'force F', 'momentum mv', 'KE ½mv²']], ['Rotational', ['inertia I', 'torque τ', 'L = Iω', 'KE ½Iω²']]] }],
+    mn: [['"Ring Rolls slowest"', 'A ring has the most I (mr²), so it rolls down a slope slowest']],
+    tr: ['Centripetal force points **towards** the centre, not outward.', 'Weightlessness in orbit is **free fall**, not zero gravity.', 'Moment of inertia depends on the **axis**.'],
+    ol: ['v = **rω**.', 'Centripetal acceleration — **v²/r**.', 'Moment of inertia of a disc — **½mr²**.', 'Angular momentum — **Iω**, conserved without torque.', 'Geostationary period — **24 hours**.', 'Orbital speed — **√(GM/r)**.'],
+  },
+  p_fluid: {
+    ov: '**Fluid dynamics**: viscosity, **Stokes\' law**, the **equation of continuity** and **Bernoulli\'s equation**.',
+    s: [
+      ['Viscosity and drag', ['**Viscosity** is a fluid\'s internal friction (honey > water).', '**Stokes\' law**: drag on a sphere F = **6πηrv**.', 'A falling sphere reaches **terminal velocity** when drag + upthrust = weight; v_t ∝ **r²**.', '**Streamline (laminar)** flow vs **turbulent** flow.']],
+      ['Continuity and Bernoulli', ['**Equation of continuity**: A1v1 = A2v2 — fluid speeds up where the pipe narrows.', '**Bernoulli**: P + ½ρv² + ρgh = constant — **faster flow, lower pressure**.', 'Uses: **aeroplane lift**, venturi meter, spray guns, carburettor, the swing of a ball.', '**Torricelli\'s theorem**: speed of efflux = **√(2gh)**.', 'Blood flow: a narrowed artery raises speed and lowers pressure.']],
+    ],
+    tb: [['Laws of fluids', [['Law', 'Statement'], ['Continuity', '**A1v1 = A2v2**'], ['Bernoulli', '**P + ½ρv² + ρgh = const**'], ['Torricelli', '**v = √(2gh)**'], ['Stokes', '**F = 6πηrv**']]]],
+    dg: [{ t: 'Falling sphere reaches terminal velocity', k: 'graph', x: 'Time', y: 'Speed', pts: [[0, 0], [1, 5], [2, 7.5], [3, 8.8], [4, 9.4], [6, 9.8], [8, 9.9]], mark: [[8, 'Terminal velocity']] }],
+    mn: [['"Fast air, low pressure"', 'Bernoulli: where the fluid moves faster, the pressure drops']],
+    tr: ['In a narrow pipe the speed **rises** and the pressure **falls**.', 'Terminal velocity grows with **r²**, not r.', 'Bernoulli applies to **streamline** flow.'],
+    ol: ['Stokes\' drag — **6πηrv**.', 'Continuity — **A1v1 = A2v2**.', 'Efflux speed — **√(2gh)**.', 'Lift on a wing — **Bernoulli**.', 'Constant speed of a falling body — **terminal velocity**.', 'Internal friction of a fluid — **viscosity**.'],
+  },
+  p_wave: {
+    ov: '**Waves** carry energy: transverse and longitudinal waves, **v = fλ**, sound, **stationary waves** and the **Doppler effect**.',
+    s: [
+      ['Wave basics', ['**v = fλ**; period T = 1/f.', '**Transverse** (light, waves on a string) can be **polarized**; **longitudinal** (sound) cannot.', 'Speed of sound in air about **340 m s⁻¹** at room temperature; faster in solids; **Newton–Laplace**: v = √(γP/ρ); v rises with temperature (about **0.61 m s⁻¹ per °C**).', 'Sound cannot travel in a **vacuum**.']],
+      ['Superposition', ['**Interference**: constructive (path difference nλ), destructive ((n+½)λ).', '**Beats**: two close frequencies → beat frequency = **|f1 − f2|**.', '**Stationary waves** have **nodes** (no motion) and **antinodes**; node-to-node = **λ/2**.', 'String fixed at both ends: f = **nv/2L** (all harmonics).', 'Pipe **open at both ends**: all harmonics (nv/2L); **closed at one end**: **odd harmonics only** (nv/4L).']],
+      ['Doppler and SHM', ['**Doppler effect**: source approaching → **higher** observed frequency; receding → lower (police sirens, radar, **blood-flow** scans).', 'SHM: acceleration ∝ −displacement; **simple pendulum** T = **2π√(l/g)**; spring T = **2π√(m/k)**.', '**Resonance**: driving frequency = natural frequency → large amplitude.']],
+    ],
+    tb: [['Pipes and strings', [['System', 'Harmonics', 'Fundamental'], ['String (both ends fixed)', 'All', '**v/2L**'], ['Open pipe', '**All**', 'v/2L'], ['Closed pipe', '**Odd only**', '**v/4L**']]]],
+    dg: [{ t: 'Simple pendulum: T vs length', k: 'graph', x: 'Length l', y: 'Period T', pts: [[0, 0], [1, 2], [2, 2.83], [3, 3.46], [4, 4], [6, 4.9], [8, 5.66]], mark: [[4, 'T ∝ √l']] }],
+    mn: [['"Closed pipes are Odd"', 'A pipe closed at one end has only odd harmonics']],
+    tr: ['Sound waves **cannot be polarized** (longitudinal).', 'The pendulum period does **not** depend on mass or amplitude (small swings).', 'Distance between two **nodes** is λ/2, not λ.'],
+    ol: ['Wave speed — **v = fλ**.', 'Beat frequency — **f1 − f2**.', 'Pendulum period — **2π√(l/g)**.', 'Closed pipe fundamental — **v/4L**.', 'Approaching source sounds **higher** — Doppler.', 'Sound cannot travel through a **vacuum**.'],
+  },
+  p_thermo: {
+    ov: '**Thermodynamics**: the **laws**, heat engines, **Carnot efficiency** and **entropy**.',
+    s: [
+      ['First law', ['**Q = ΔU + W**: heat given = rise in internal energy + work done by the gas.', '**Isothermal** (T constant, ΔU = 0, Q = W); **adiabatic** (Q = 0, PV^γ = const); **isobaric** (P constant); **isochoric** (V constant, W = 0).', 'Cp − Cv = **R**; γ = Cp/Cv (**5/3 monatomic**, 7/5 diatomic).']],
+      ['Second law and engines', ['Heat cannot flow by itself from cold to hot; no engine is 100% efficient.', '**Carnot efficiency** = **1 − T_cold / T_hot** (temperatures in **kelvin**).', '**Entropy** (disorder) of an isolated system **increases**; ΔS = Q/T.', 'A **refrigerator** moves heat from cold to hot using work.', 'Petrol engine (spark), diesel engine (compression ignition).']],
+    ],
+    tb: [['Processes', [['Process', 'Constant', 'Key fact'], ['Isothermal', '**T**', 'ΔU = 0'], ['Adiabatic', '**Q = 0**', 'PV^γ = const'], ['Isobaric', '**P**', 'W = PΔV'], ['Isochoric', '**V**', 'W = 0']]]],
+    dg: [{ t: 'Carnot cycle', k: 'cycle', c: 'Carnot', n: ['Isothermal expansion (takes heat)', 'Adiabatic expansion', 'Isothermal compression (gives heat)', 'Adiabatic compression'] }],
+    mn: [['"No heat, no Q — AdiabatiQ zero"', 'In an adiabatic process Q = 0']],
+    tr: ['Use **kelvin** in the Carnot formula.', 'In an isothermal process the internal energy change is **zero**.', 'No engine can reach **100%** efficiency.'],
+    ol: ['First law — **Q = ΔU + W**.', 'Carnot efficiency — **1 − T2/T1**.', 'Cp − Cv = **R**.', 'γ for a monatomic gas — **5/3**.', 'Q = 0 — **adiabatic** process.', 'Entropy of the universe always **increases**.'],
+  },
+  p_estat: {
+    ov: '**Electrostatics**: Coulomb\'s law, **electric field and potential**, and **capacitors** — one of the most tested Physics topics.',
+    s: [
+      ['Force and field', ['**Coulomb\'s law**: F = **kq1q2/r²**, k = **9 × 10⁹ N m² C⁻²** = 1/4πε₀.', 'In a medium the force falls by the **relative permittivity εr**.', 'Field **E = F/q**, unit N C⁻¹ (= V m⁻¹); field of a point charge kq/r².', 'Field lines start on + and end on −; they never cross.', '**Gauss\'s law**: flux = Q/ε₀.']],
+      ['Potential', ['**Potential V = W/q**, unit volt; of a point charge **kq/r**.', 'E = −dV/dr; between plates **E = V/d**.', '1 **electron volt** = 1.6 × 10⁻¹⁹ J.', '**Millikan\'s oil drop** found e = **1.6 × 10⁻¹⁹ C** (charge is quantized).']],
+      ['Capacitors', ['**C = Q/V**, unit **farad**; parallel plate C = **ε₀εrA/d**.', 'A **dielectric** raises capacitance by εr.', 'Energy stored = **½CV²** = ½QV.', '**Series**: 1/C = 1/C1 + 1/C2; **parallel**: C = C1 + C2 (opposite to resistors).', 'Time constant of charging **RC**; after one RC the charge reaches about **63%**.']],
+    ],
+    tb: [['Capacitors vs resistors', [['', 'Series', 'Parallel'], ['Capacitors', '**1/C = Σ1/C**', '**C = ΣC**'], ['Resistors', '**R = ΣR**', '**1/R = Σ1/R**']]]],
+    dg: [{ t: 'Charging a capacitor', k: 'graph', x: 'Time (in RC)', y: 'Charge (% of max)', pts: [[0, 0], [0.5, 39], [1, 63], [2, 86], [3, 95], [4, 98], [5, 99]], mark: [[1, '63% after one RC']] }],
+    mn: [['"Capacitors are rebels"', 'Capacitors combine the opposite way to resistors']],
+    tr: ['Capacitors in **series** add like resistors in **parallel**.', 'Field lines **never** cross.', 'Energy in a capacitor is **½CV²**, not CV².'],
+    ol: ['Coulomb constant — **9 × 10⁹ N m² C⁻²**.', 'Parallel-plate capacitance — **ε₀εrA/d**.', 'Charge of an electron — **1.6 × 10⁻¹⁹ C** (Millikan).', 'Field between plates — **V/d**.', 'Energy in a capacitor — **½CV²**.', 'Time constant — **RC**.'],
+  },
+  p_curr: {
+    ov: '**Current electricity**: Ohm\'s law, resistivity, series and parallel, **Kirchhoff\'s laws**, the Wheatstone bridge and power.',
+    s: [
+      ['Current and resistance', ['I = Q/t; **Ohm\'s law** V = IR (at constant temperature).', 'R = **ρL/A**; resistivity ρ depends on the material and **temperature**.', 'Metals: R **rises** with temperature; semiconductors: R **falls**.', 'Conventional current flows + to −; electrons flow the other way.']],
+      ['Circuits', ['Series: R = R1 + R2 (same current); parallel: 1/R = 1/R1 + 1/R2 (same voltage).', '**Kirchhoff\'s current law** (junction rule) — conservation of **charge**; **voltage law** (loop rule) — conservation of **energy**.', '**EMF** E = V + Ir; r = **internal resistance**.', '**Wheatstone bridge** balanced: P/Q = R/S; the **metre bridge** and **potentiometer** use this idea (potentiometer measures EMF with no current drawn).']],
+      ['Power and colour code', ['P = **VI = I²R = V²/R**; energy = Pt.', 'Maximum power is delivered when the load R = **r** (internal resistance).', 'Resistor colour code: **B B R O Y G B V G W** = 0–9; gold **±5%**, silver ±10%.']],
+    ],
+    tb: [['Series vs parallel', [['', 'Series', 'Parallel'], ['Current', '**Same**', 'Divides'], ['Voltage', 'Divides', '**Same**'], ['Total R', '**R1 + R2**', '**1/R = 1/R1 + 1/R2**']]]],
+    dg: [{ t: 'V–I graph of an ohmic conductor', k: 'graph', x: 'Current I', y: 'Voltage V', straight: true, pts: [[0, 0], [1, 2], [2, 4], [3, 6], [4, 8]], mark: [[2, 'Slope = resistance R']] }],
+    mn: [['"BB ROY of Great Britain had a Very Good Wife"', 'Colour code 0–9: Black Brown Red Orange Yellow Green Blue Violet Grey White']],
+    tr: ['Kirchhoff\'s **current** law = conservation of **charge**; **voltage** law = conservation of **energy**.', 'Resistance of a **semiconductor falls** with temperature.', 'A potentiometer measures EMF because it draws **no current** at balance.'],
+    ol: ['R = **ρL/A**.', 'EMF — **E = V + Ir**.', 'Balanced Wheatstone bridge — **P/Q = R/S**.', 'Max power transfer — **R = r**.', 'Power — **I²R**.', 'Gold band — **±5%**.'],
+  },
+  p_emag: {
+    ov: '**Electromagnetism**: the force on a current and on a moving charge, the magnetic field of a solenoid, and how meters work.',
+    s: [
+      ['Forces', ['Force on a current-carrying wire: **F = BIL sin θ** (Fleming\'s **left-hand rule**).', 'Force on a moving charge: **F = qvB sin θ** (Lorentz force) — zero if moving **parallel** to B.', 'A charge moving across B goes in a **circle**: r = **mv/qB**.', '**e/m of the electron** found by J.J. Thomson using crossed fields.', 'Magnetic flux Φ = BA cos θ, unit **weber**; B in **tesla** (= Wb m⁻²).']],
+      ['Fields and devices', ['Field inside a long **solenoid**: B = **μ₀nI** (n turns per metre).', '**Ampère\'s law**: ∮B·dl = μ₀I.', 'Torque on a coil: τ = **BINA cos α** — basis of the motor and **galvanometer**.', 'Galvanometer → **ammeter** with a small **shunt** in parallel; → **voltmeter** with a large resistance in **series**.', '**CRO** (cathode ray oscilloscope) displays waveforms with an electron beam.']],
+    ],
+    tb: [['Converting a galvanometer', [['Into', 'Add', 'How'], ['Ammeter', '**Low-resistance shunt**', '**In parallel**'], ['Voltmeter', '**High resistance**', '**In series**']]]],
+    dg: [{ t: 'Charge in a magnetic field', k: 'flow', n: ['Charge q enters field B with speed v', 'Force qvB acts at right angles to v', 'Speed unchanged, direction keeps turning', 'Circular path, radius mv/qB'] }],
+    mn: [['"FBI on the left"', 'Fleming\'s left hand: **F**orce, **B** field, **I** current (thuMb, First finger, seCond finger)']],
+    tr: ['A magnetic force does **no work** on a moving charge (it is perpendicular to v).', 'An ammeter has **low** resistance; a voltmeter **high**.', 'No force on a charge moving **parallel** to the field.'],
+    ol: ['Force on a charge — **qvB sin θ**.', 'Field in a solenoid — **μ₀nI**.', 'Unit of magnetic flux — **weber**.', 'Radius of a charge\'s circle — **mv/qB**.', 'Ammeter shunt is connected in **parallel**.', 'e/m of the electron — **J.J. Thomson**.'],
+  },
+  p_emi: {
+    ov: '**Electromagnetic induction**: Faraday\'s and Lenz\'s laws, motional EMF, self and mutual inductance, generators and **transformers**.',
+    s: [
+      ['Laws', ['**Faraday**: induced EMF = −N dΦ/dt (rate of change of flux linkage).', '**Lenz**: the induced current **opposes** the change that causes it — conservation of **energy**.', 'Motional EMF of a rod: **ε = BLv**.', 'Eddy currents: induced in metal blocks (used in braking, induction furnaces; reduced by **laminating** cores).']],
+      ['Inductance and devices', ['**Self-inductance** L: ε = −L dI/dt, unit **henry**; energy stored = **½LI²**.', '**Mutual inductance** between two coils (basis of the transformer).', 'AC **generator** turns mechanical energy into electrical; **motor** does the reverse (back EMF).', '**Transformer**: Vs/Vp = **Ns/Np** = Ip/Is; works only with **AC**; **step-up** raises voltage, lowers current.', 'Power is transmitted at **high voltage** to cut I²R losses.']],
+    ],
+    tb: [['Transformer', [['Type', 'Turns', 'Voltage', 'Current'], ['Step-up', '**Ns > Np**', '**Rises**', 'Falls'], ['Step-down', '**Ns < Np**', 'Falls', '**Rises**']]]],
+    dg: [{ t: 'Why transmit at high voltage', k: 'flow', n: ['Power station generates', 'Step-up transformer: high V, low I', 'Lines: small I²R loss', 'Step-down transformer near homes'] }],
+    mn: [['"Lenz says No"', 'The induced current always says **no** to the change']],
+    tr: ['A transformer does **not** work on DC.', 'A step-up transformer **lowers** the current.', 'Lenz\'s law follows from conservation of **energy**.'],
+    ol: ['Motional EMF — **BLv**.', 'Unit of inductance — **henry**.', 'Energy in an inductor — **½LI²**.', 'Transformer ratio — **Vs/Vp = Ns/Np**.', 'Laminated cores reduce **eddy currents**.', 'Induced current opposes the change — **Lenz**.'],
+  },
+  p_ac: {
+    ov: '**Alternating current**: rms values, reactance, **impedance**, resonance and power in AC circuits.',
+    s: [
+      ['AC values', ['V = V₀ sin ωt; Pakistan\'s mains: **220 V, 50 Hz**.', '**rms value** = peak ÷ **√2** (V_rms = 0.707 V₀); meters read rms.', 'Peak-to-peak = 2V₀.']],
+      ['Reactance and impedance', ['Resistor: V and I **in phase**.', 'Inductor: reactance **X_L = ωL = 2πfL**; current **lags** voltage by **90°**.', 'Capacitor: reactance **X_C = 1/ωC**; current **leads** voltage by 90°.', 'RLC impedance **Z = √(R² + (X_L − X_C)²)**.', '**Resonance**: X_L = X_C, f₀ = **1/(2π√(LC))** — impedance minimum, current maximum (series).']],
+      ['Power', ['Average power **P = V_rms I_rms cos φ**; cos φ = **power factor**.', 'A pure inductor or capacitor uses **no average power**.', 'Electromagnetic waves (radio) are made by oscillating LC circuits; **AM and FM** modulation.']],
+    ],
+    tb: [['R, L and C in AC', [['Element', 'Reactance', 'Phase of I'], ['Resistor', 'R', '**In phase**'], ['Inductor', '**2πfL**', '**Lags 90°**'], ['Capacitor', '**1/2πfC**', '**Leads 90°**']]]],
+    dg: [{ t: 'Series resonance', k: 'graph', x: 'Frequency', y: 'Current', pts: [[0, 0.5], [2, 1.2], [4, 3], [5, 9.5], [6, 3], [8, 1.2], [10, 0.6]], mark: [[5, 'f₀ = 1/(2π√LC)']] }],
+    mn: [['"ELI the ICE man"', 'In an inductor (L) voltage E leads current I; in a capacitor (C) current I leads E']],
+    tr: ['Inductive reactance **rises** with frequency; capacitive reactance **falls**.', 'A pure capacitor uses **no** average power.', 'Mains 220 V is the **rms** value (peak ≈ 311 V).'],
+    ol: ['rms = peak ÷ **√2**.', 'Inductive reactance — **2πfL**.', 'Resonant frequency — **1/(2π√LC)**.', 'Power factor — **cos φ**.', 'Current leads voltage in a **capacitor**.', 'Frequency of Pakistan\'s mains — **50 Hz**.'],
+  },
+  p_elec: {
+    ov: '**Electronics**: semiconductors, the **p–n junction**, rectifiers, transistors and **logic gates**.',
+    s: [
+      ['Semiconductors', ['Pure (**intrinsic**) Si and Ge; adding impurities is **doping** (**extrinsic**).', '**n-type**: pentavalent impurity (P, As, Sb) → extra **electrons** (majority).', '**p-type**: trivalent impurity (B, Al, Ga, In) → **holes** (majority).', 'At a **p–n junction** a **depletion region** forms; barrier ≈ **0.7 V** for Si, 0.3 V for Ge.']],
+      ['Diodes and transistors', ['**Forward bias** (p to +): current flows; **reverse bias**: almost none.', '**Half-wave** rectifier uses one diode; **full-wave bridge** uses **four**.', 'LED emits light; photodiode senses light; **Zener** diode regulates voltage in reverse breakdown.', 'Transistor (npn/pnp): emitter, base, collector; I_E = **I_B + I_C**; current gain β = I_C/I_B; used as **amplifier** and **switch**.']],
+      ['Logic gates', ['**AND**: 1 only if all inputs 1; **OR**: 1 if any input 1; **NOT** inverts.', '**NAND** and **NOR** are **universal gates** (any circuit can be built from them).', '**XOR**: 1 when inputs differ.', 'Op-amps: very high gain and input impedance; inverting and non-inverting amplifiers.']],
+    ],
+    tb: [['Truth table (A, B → output)', [['A B', 'AND', 'OR', 'NAND', 'NOR', 'XOR'], ['0 0', '0', '0', '**1**', '**1**', '0'], ['0 1', '0', '1', '1', '0', '**1**'], ['1 0', '0', '1', '1', '0', '**1**'], ['1 1', '**1**', '1', '0', '0', '0']]]],
+    dg: [{ t: 'Diode I–V curve', k: 'graph', x: 'Voltage (V)', y: 'Current', pts: [[-2, -0.05], [-1, -0.03], [0, 0], [0.4, 0.1], [0.6, 0.8], [0.7, 3], [0.8, 8]], mark: [[0.7, 'Knee ≈ 0.7 V (Si)']] }],
+    mn: [['"NAND and NOR rule them all"', 'The two universal gates'], ['"Penta = N, Tri = P"', 'Pentavalent dopants make n-type, trivalent make p-type']],
+    tr: ['In **n-type** material the majority carriers are **electrons**, but the material is still **neutral**.', 'A full-wave **bridge** rectifier needs **four** diodes.', 'I_E = I_B + I_C (the emitter current is largest).'],
+    ol: ['Barrier potential of Si — **0.7 V**.', 'Universal gates — **NAND and NOR**.', 'Dopant for p-type — **boron**.', 'Voltage regulator diode — **Zener**.', 'β = **I_C / I_B**.', 'XOR output is 1 when inputs are **different**.'],
+  },
+  p_modern: {
+    ov: 'The **dawn of modern physics**: relativity, **black-body radiation**, the **photoelectric effect**, Compton scattering and matter waves.',
+    s: [
+      ['Relativity', ['Postulates: laws of physics are the same in all inertial frames; **speed of light is constant**.', '**Time dilation** (moving clocks run slow), **length contraction**, mass increase.', '**E = mc²** — mass–energy equivalence.']],
+      ['Quantum ideas', ['**Black-body radiation**: Planck\'s quanta **E = hf**; **Wien\'s law** λ_max T = constant (hotter → shorter peak λ).', '**Photoelectric effect** (explained by **Einstein**): KE_max = **hf − φ** (work function).', 'No electrons below the **threshold frequency**, however bright the light; **intensity** changes the **number** of electrons, **frequency** changes their **energy**.', '**Compton effect**: X-rays scattered by electrons gain wavelength — photons have **momentum** (p = h/λ).', '**Pair production** needs a photon of at least **1.02 MeV**; annihilation makes two gamma photons.']],
+      ['Matter waves', ['**de Broglie**: λ = **h/p = h/mv**.', 'Confirmed by **electron diffraction** (Davisson–Germer); used in the **electron microscope**.', '**Uncertainty principle**: Δx Δp ≥ h/2π.']],
+    ],
+    tb: [['Photoelectric effect', [['Raise…', 'Effect'], ['**Intensity**', 'More electrons (**current up**)'], ['**Frequency**', 'Faster electrons (**KE up**)'], ['Below threshold', '**No emission** at all']]]],
+    dg: [{ t: 'KE of photoelectrons vs frequency', k: 'graph', x: 'Frequency f', y: 'Max KE', straight: true, pts: [[0, 0], [4, 0], [6, 2], [8, 4], [10, 6]], mark: [[4, 'Threshold f₀'], [8, 'Slope = h']] }],
+    mn: [['"Intensity = How Many, Frequency = How Fast"', 'Brighter light frees more electrons; higher frequency frees faster ones']],
+    tr: ['Brighter light below threshold still gives **no** photoelectrons.', 'The KE–frequency graph has slope **h** for every metal.', 'Pair production needs at least **1.02 MeV**.'],
+    ol: ['Photon energy — **E = hf**.', 'Photoelectric equation — **hf = φ + KE_max**.', 'de Broglie wavelength — **h/mv**.', 'Pair production threshold — **1.02 MeV**.', 'Photoelectric effect explained by — **Einstein**.', 'Hotter body, peak wavelength **shorter** — Wien.'],
+  },
+  p_atom: {
+    ov: '**Atomic spectra**: Bohr\'s hydrogen atom, the **spectral series**, **X-rays** and **lasers**.',
+    s: [
+      ['Bohr model', ['Electrons orbit in allowed levels with angular momentum **nh/2π**.', 'Energy of hydrogen levels **E_n = −13.6/n² eV**; ionization energy of H = **13.6 eV**.', 'Radius r_n = **0.053 n² nm**.', 'Light is emitted when an electron jumps down: hf = E_upper − E_lower.']],
+      ['Spectral series of hydrogen', ['**Lyman** (to n = 1) — **ultraviolet**.', '**Balmer** (to n = 2) — **visible**.', '**Paschen** (to n = 3), **Brackett** (n = 4), **Pfund** (n = 5) — **infrared**.', '1/λ = R_H (1/n₁² − 1/n₂²), Rydberg constant R_H = **1.097 × 10⁷ m⁻¹**.']],
+      ['X-rays and lasers', ['**X-rays**: fast electrons hit a heavy metal target; continuous spectrum + characteristic lines. Used in imaging and **CT scans**.', '**Laser**: Light Amplification by **Stimulated Emission** of Radiation — needs **population inversion** and a **metastable** state.', 'Laser light is **monochromatic**, **coherent** and **collimated**; used in eye surgery, cutting, fibre optics.']],
+    ],
+    tb: [['Hydrogen series', [['Series', 'Ends on', 'Region'], ['Lyman', '**n = 1**', '**Ultraviolet**'], ['Balmer', '**n = 2**', '**Visible**'], ['Paschen', 'n = 3', 'Infrared'], ['Brackett', 'n = 4', 'Infrared'], ['Pfund', 'n = 5', 'Infrared']]]],
+    dg: [{ t: 'Energy levels of hydrogen (eV)', k: 'bars', items: [['n = 1', 13.6, '−13.6'], ['n = 2', 3.4, '−3.4'], ['n = 3', 1.51, '−1.51'], ['n = 4', 0.85, '−0.85'], ['n = 5', 0.54, '−0.54']] }],
+    mn: [['"Lazy Boys Prefer Bed Pillows"', 'Lyman, Balmer, Paschen, Brackett, Pfund — n = 1, 2, 3, 4, 5']],
+    tr: ['The **Balmer** series is the visible one, not Lyman.', 'Energies are **negative** — the electron is bound.', 'Lasers need **stimulated**, not spontaneous, emission.'],
+    ol: ['Ionization energy of hydrogen — **13.6 eV**.', 'Visible hydrogen series — **Balmer**.', 'Ultraviolet series — **Lyman**.', 'Laser needs **population inversion**.', 'Bohr radius — **0.053 nm**.', 'Rydberg constant — **1.097 × 10⁷ m⁻¹**.'],
+  },
+  p_nuc: {
+    ov: '**Nuclear physics**: the nucleus, **radioactivity**, **half-life**, binding energy, **fission and fusion**, and radiation in medicine.',
+    s: [
+      ['The nucleus', ['Nucleus = protons + neutrons (**nucleons**); mass number A, atomic number Z.', '**Isotopes**: same Z, different A.', '**Mass defect** → **binding energy** (E = Δmc²); **1 u = 931 MeV**.', 'Binding energy per nucleon peaks at **iron-56** (most stable).']],
+      ['Radioactivity', ['**Alpha** (helium nucleus): A − 4, Z − 2; most ionizing, least penetrating (stopped by paper).', '**Beta (β⁻)**: an electron; Z + 1, A unchanged; stopped by a few mm of aluminium.', '**Gamma**: high-energy photon; no change in A or Z; most penetrating (needs **lead/concrete**).', '**Half-life**: time for half the nuclei to decay; after n half-lives **(½)ⁿ** remains. Decay is **random** and first order.']],
+      ['Energy and uses', ['**Fission**: U-235 + neutron → lighter nuclei + 2–3 neutrons + energy (~200 MeV); **chain reaction** in reactors (moderator slows neutrons, control rods absorb them).', '**Fusion**: light nuclei join (the **Sun**: hydrogen → helium); needs very high temperature.', 'Uses: **cobalt-60** radiotherapy, **iodine-131** for thyroid, **technetium-99m** imaging, **carbon-14 dating**.', 'Detectors: **GM counter**, Wilson cloud chamber, solid-state detectors. Dose unit: **sievert**.']],
+    ],
+    tb: [['α, β, γ', [['', 'Alpha', 'Beta', 'Gamma'], ['Nature', '**He nucleus**', '**Electron**', '**Photon**'], ['Ionizing', '**Most**', 'Middle', 'Least'], ['Penetrating', 'Least (paper)', 'Al sheet', '**Most (lead)**'], ['Change', 'A−4, Z−2', 'Z+1', 'None']]]],
+    dg: [{ t: 'Radioactive decay (half-lives)', k: 'graph', x: 'Half-lives', y: 'Nuclei left (%)', pts: [[0, 100], [1, 50], [2, 25], [3, 12.5], [4, 6.25], [5, 3.1]], mark: [[1, '50% after one half-life']] }],
+    mn: [['"Paper, Aluminium, Lead"', 'What stops α, β and γ']],
+    tr: ['**Gamma** emission changes neither A nor Z.', 'Alpha is the **most ionizing** but the **least penetrating**.', 'Iron-56 has the **highest binding energy per nucleon**.'],
+    ol: ['1 u = **931 MeV**.', 'Fraction left after 3 half-lives — **1/8**.', 'Most stable nucleus — **iron-56**.', 'Energy of the Sun — **fusion**.', 'Thyroid treatment isotope — **iodine-131**.', 'Beta decay raises Z by **1**.'],
+  },
+});
+
 /* Quick-revision notes (key points per topic) and formula sheets for Road to MBBS. Short, exam-focused, FSc level. */
 const NOTES = {
   // ---------- Biology ----------
@@ -3327,7 +4194,7 @@ const GEN = (() => {
   return G;
 })();
 
-EXAM.genCount = {"p_vec":5,"p_force":601,"p_work":530,"p_rot":60,"p_fluid":48,"p_wave":828,"p_thermo":8,"p_estat":308,"p_curr":842,"p_emi":48,"p_ac":5,"p_modern":5,"p_nuc":100,"p_atom":4,"c_fund":244,"c_gas":249,"c_eq":132,"c_kin":42,"c_atom":52,"l_series":843,"l_prob":1919,"c_thermo":1617,"c_elec":21,"e_punct":1081,"e_vocab":105,"e_tense":1262,"e_prep":78,"e_agree":1303,"e_correct":761,"l_deduct":1487,"l_crit":42,"b_inher":1540,"b_evo":32,"b_mol":1467,"b_repro":108,"b_cell":84,"b_circ":105,"b_resp":57,"b_energy":8,"p_emag":262,"p_elec":82};
+EXAM.genCount = {"p_vec":5,"p_force":582,"p_work":532,"p_rot":60,"p_fluid":48,"p_wave":823,"p_thermo":8,"p_estat":293,"p_curr":850,"p_emi":48,"p_ac":5,"p_modern":5,"p_nuc":100,"p_atom":4,"c_fund":240,"c_gas":239,"c_eq":132,"c_kin":42,"c_atom":52,"l_series":835,"l_prob":1889,"c_thermo":1593,"c_elec":21,"e_punct":1071,"e_vocab":105,"e_tense":1263,"e_prep":78,"e_agree":1287,"e_correct":776,"l_deduct":1516,"l_crit":42,"b_inher":1577,"b_evo":32,"b_mol":1451,"b_repro":108,"b_cell":84,"b_circ":105,"b_resp":57,"b_energy":8,"p_emag":263,"p_elec":82};
 'use strict';
 /* =====================================================================
    The exam engine — Road to MBBS first, Road to CSS next, from the same file.
@@ -3374,7 +4241,7 @@ function loadCfg() {
   return fetch(EXAM.packUrl + '?t=' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(p => {
     // this app's answers from the team (pack.qa_apps[key]) and the questions several students reported as wrong (pack.qhide[key])
     const mine = o => ((p && p[o]) || {})[EXAM.key] || [];
-    CFG = Object.assign({}, (p && p.config) || {}, { qa: ((p && p.qa) || []).concat(mine('qa_apps')), qhide: mine('qhide') });
+    CFG = Object.assign({}, (p && p.config) || {}, { qa: ((p && p.qa) || []).concat(mine('qa_apps')), qhide: mine('qhide'), stats: (p && p.stats) || {} });
     if (CFG.qhide.some(id => !HIDE[id])) { CFG.qhide.forEach(id => { HIDE[id] = 1; }); indexBank(); }
     try { localStorage.setItem(CFG_KEY, JSON.stringify(CFG)); } catch (e) { }
     if (S.pay && (CFG.blockTids || []).includes(S.pay.tid)) render();
@@ -3924,6 +4791,8 @@ function instCheck() {
     '<p class="mute">Changing phones? Enter the same Transaction ID on the Plans page and it opens again (on up to 2 phones).</p>' +
     '<button class="btn big gold" data-act="install">Install the app</button><button class="btn ghost" data-act="close">Later</button>');
 }
+window.examAnswered = () => totalQ();
+window.examPaid = () => paidMB();
 window.addEventListener('appinstalled', () => { track('installed'); toast('Installed — open it from your home screen'); if (cur()[0] === 'home' && !$id('modal')) render(); });
 
 /* ---------- passes ---------- */
@@ -4508,6 +5377,382 @@ window.gateToast = m => toast(m);
 ACT.appRefresh = () => {
   saveNow(); const b = document.querySelector('header .rf'); if (b) b.classList.add('spin');
   if (window.appRefresh) window.appRefresh(); else location.reload();
+};
+
+/* =====================================================================
+   Road to MBBS 4 — premium notes, the sidebar and 20 new tools.
+   The owner: "Road to MBBS users need well crafted notes of the subjects... built inside, kept premium. The notes will
+   have everything, from graphs to summaries to hide and practice everything... it should have the side bar and other
+   premium things as well. Any 20 well researched features that are a crucial need for them."
+   What MDCAT students and their teachers keep asking for (prep sites, app stores, study guides): a long chapter
+   condensed into 2–3 pages of high-yield notes, topics ranked by what past papers repeat, key points highlighted,
+   finding weak topics, flashcards, score prediction, parent progress reports, offline use.
+   The 20:
+    1 Premium Notes (64 topics: summary, sections, tables, diagrams)   11 Revise-today queue (1-3-7 day spacing)
+    2 Asked-in-real-papers badge on every topic (real counts)          12 Focus timer (25/5) with a study log
+    3 Cover & Recall: key words hidden, tap to reveal                   13 Study calendar (12-week heat map)
+    4 Diagram Lab with a hide-the-labels quiz                           14 Weak-topic fixer (notes + 10 MCQs)
+    5 Last-night sheets: every one-liner of a subject on one page       15 Score predictor from your real papers
+    6 Mnemonic bank                                                     16 Target-score planner, subject by subject
+    7 Trap alerts: the mistakes MCQs are built on                       17 Progress report for family (share)
+    8 Highlights and your own notes in every topic                      18 Panic Mode: the last 14 days
+    9 Read aloud (the phone's own voice)                                19 Quick reference: constants, units, elements
+   10 Notes progress per topic and subject                              20 The sidebar: everything one tap away
+   Notes live in apps/<exam>/notes4/*.js as NOTES4[topic] = {ov, s:[[head,[points]]], tb, dg, mn, tr, ol};
+   **double stars** mark the key words (gold, and hidden in Cover & Recall).
+   ===================================================================== */
+const N4 = typeof NOTES4 !== 'undefined' ? NOTES4 : {};
+(function addFeatures4() {
+  const add = [
+    ['notes4', 'Premium Notes', '64 topics: summaries, diagrams, tables, mnemonics and traps', 2],
+    ['ol4', 'Last-night Sheets', 'Every one-liner of a subject on one page', 2],
+    ['read4', 'Read Aloud & Highlights', 'Listen to any topic; highlight and keep your own notes', 2],
+    ['recall4', 'Cover & Recall', 'Key words hidden in the notes — tap to test yourself', 3],
+    ['diag4', 'Diagram Lab', 'Every diagram, with a hide-the-labels quiz', 3],
+    ['trap4', 'Trap Alerts & Mnemonics', 'The mistakes MCQs are built on, and how to remember', 3],
+    ['predict4', 'Score Predictor & Target Planner', 'Your likely score, and the marks to find per subject', 3],
+    ['panic4', 'Panic Mode', 'The last 14 days, day by day', 3]];
+  const at = EXAM.features.findIndex(f => f[3] >= 3);
+  add.forEach(a => { if (!EXAM.features.some(f => f[0] === a[0])) { const i = EXAM.features.findIndex(f => f[3] > a[3]); EXAM.features.splice(i < 0 ? EXAM.features.length : i, 0, a); FEAT[a[0]] = a; } });
+  if (EXAM.features[0] && EXAM.features[0][0] === 'free') EXAM.features[0][1] = 'Daily practice, quick notes & formula sheets';
+  void at;
+})();
+const N4_FREE = ['b_cell', 'c_eq', 'p_estat'];             // whole topics open to everyone, as a taste
+const n4open = t => has('notes4') || N4_FREE.includes(t);
+const kw4 = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b class="k4">$1</b>');
+const plain4 = s => String(s).replace(/\*\*/g, '');
+const S4 = () => { S.n4 = S.n4 || {}; return S.n4; };    // topic → {read, rev:[due days], hl:[], note}
+
+/* ---------- 2. real-paper counts ---------- */
+function freq4(t) { if (!PP) return null; const f = topicFreq(); return f[t] ? f[t].n : 0; }
+function stars4(t) {
+  if (!PP) return '';
+  const f = topicFreq(), mx = Math.max(1, ...Object.values(f).map(x => x.n)), n = f[t] ? f[t].n : 0, k = Math.max(1, Math.round(5 * n / mx));
+  return '<span class="st4" title="Asked ' + n + ' times in real papers">' + '★'.repeat(k) + '<i>' + '★'.repeat(5 - k) + '</i></span>';
+}
+
+/* ---------- diagrams: flow, cycle, tree, graph, bars ---------- */
+const D4C = { line: '#2dd4bf', box: 'rgba(45,212,191,.12)', ink: '#e8f4f2', mute: '#93aaa7', gold: '#d9b45f' };
+function wrap4(s, n) { const w = String(s).split(' '), out = []; let c = ''; w.forEach(x => { if ((c + ' ' + x).trim().length > n && c) { out.push(c); c = x; } else c = (c + ' ' + x).trim(); }); if (c) out.push(c); return out.slice(0, 3); }
+function txt4(x, y, s, o) {
+  o = o || {}; const lines = wrap4(s, o.w || 18), lh = o.lh || 15, y0 = y - (lines.length - 1) * lh / 2;
+  return lines.map((l, i) => '<text x="' + x + '" y="' + (y0 + i * lh) + '" text-anchor="middle" dominant-baseline="middle" font-size="' + (o.fs || 12.5) + '" fill="' + (o.c || D4C.ink) + '" font-weight="' + (o.b ? 700 : 500) + '"' + (o.cls ? ' class="' + o.cls + '"' : '') + '>' + esc(l) + '</text>').join('');
+}
+const arrow4 = '<defs><marker id="ah4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="' + D4C.line + '"/></marker></defs>';
+function diagram4(d, hide) {
+  const lab = (s, i) => hide ? '?' + (i + 1) : s, W = 340;
+  if (d.k === 'flow') {
+    const n = d.n.length, bh = 44, gap = 22, H = n * bh + (n - 1) * gap + 16;
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" class="d4">' + arrow4 + d.n.map((s, i) => { const y = 8 + i * (bh + gap);
+      return '<rect x="40" y="' + y + '" width="' + (W - 80) + '" height="' + bh + '" rx="12" fill="' + D4C.box + '" stroke="' + D4C.line + '"/>' + txt4(W / 2, y + bh / 2, lab(s, i), { w: 34, cls: 'dl4' }) +
+        (i < n - 1 ? '<line x1="' + W / 2 + '" y1="' + (y + bh) + '" x2="' + W / 2 + '" y2="' + (y + bh + gap - 2) + '" stroke="' + D4C.line + '" stroke-width="2" marker-end="url(#ah4)"/>' : ''); }).join('') + '</svg>';
+  }
+  if (d.k === 'cycle') {
+    const n = d.n.length, R = 112, cx = W / 2, cy = 150, H = 300, pos = d.n.map((_, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; return [cx + R * Math.cos(a), cy + R * Math.sin(a)]; });
+    const arcs = pos.map((p, i) => { const q = pos[(i + 1) % n], a1 = Math.atan2(p[1] - cy, p[0] - cx) + .32, a2 = Math.atan2(q[1] - cy, q[0] - cx) - .32;
+      const r = R - 4, x1 = cx + r * Math.cos(a1), y1 = cy + r * Math.sin(a1), x2 = cx + r * Math.cos(a2), y2 = cy + r * Math.sin(a2);
+      return '<path d="M' + x1.toFixed(1) + ',' + y1.toFixed(1) + ' A' + r + ',' + r + ' 0 0 1 ' + x2.toFixed(1) + ',' + y2.toFixed(1) + '" fill="none" stroke="' + D4C.line + '" stroke-width="2" marker-end="url(#ah4)"/>'; }).join('');
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" class="d4">' + arrow4 + arcs + (d.c ? txt4(cx, cy, d.c, { b: 1, c: D4C.gold, w: 14 }) : '') +
+      pos.map((p, i) => '<rect x="' + (p[0] - 56) + '" y="' + (p[1] - 21) + '" width="112" height="42" rx="12" fill="#0b2a2a" stroke="' + D4C.line + '"/>' + txt4(p[0], p[1], lab(d.n[i], i), { w: 15, fs: 11.5, cls: 'dl4' })).join('') + '</svg>';
+  }
+  if (d.k === 'tree') {
+    const kids = d.kids, n = kids.length, H = 70 + Math.max(...kids.map(k => (k[1] || []).length)) * 30 + 70, cw = W / n;
+    let k = 0;
+    const node = (x, y, s, w, root) => { const i = k++; return '<rect x="' + (x - w / 2) + '" y="' + (y - 17) + '" width="' + w + '" height="34" rx="10" fill="' + (root ? 'rgba(217,180,95,.16)' : D4C.box) + '" stroke="' + (root ? D4C.gold : D4C.line) + '"/>' + txt4(x, y, lab(s, i), { w: Math.floor(w / 7.2), fs: 11, cls: 'dl4' }); };
+    let out = node(W / 2, 24, d.root, 190, 1);
+    kids.forEach((kd, i) => { const x = cw * i + cw / 2;
+      out += '<line x1="' + W / 2 + '" y1="41" x2="' + x + '" y2="78" stroke="' + D4C.line + '"/>' + node(x, 95, kd[0], cw - 8);
+      (kd[1] || []).forEach((leaf, j) => { out += txt4(x, 135 + j * 30, '• ' + (hide ? '?' : leaf), { w: Math.floor(cw / 6.6), fs: 10.5, c: D4C.mute }); }); });
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" class="d4">' + out + '</svg>';
+  }
+  if (d.k === 'graph') {
+    const H = 230, L = 46, B = 190, R = W - 14, T = 18, xs = d.pts.map(p => p[0]), ys = d.pts.map(p => p[1]);
+    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(0, ...ys), y1 = Math.max(...ys) || 1;
+    const X = v => L + (v - x0) / ((x1 - x0) || 1) * (R - L), Y = v => B - (v - y0) / ((y1 - y0) || 1) * (B - T);
+    const P = d.pts.map(p => [X(p[0]), Y(p[1])]);
+    let path = 'M' + P[0][0].toFixed(1) + ',' + P[0][1].toFixed(1);
+    for (let i = 1; i < P.length; i++) { const a = P[i - 1], b = P[i], mx = (a[0] + b[0]) / 2; path += d.straight ? ' L' + b[0].toFixed(1) + ',' + b[1].toFixed(1) : ' C' + mx.toFixed(1) + ',' + a[1].toFixed(1) + ' ' + mx.toFixed(1) + ',' + b[1].toFixed(1) + ' ' + b[0].toFixed(1) + ',' + b[1].toFixed(1); }
+    const marks = (d.mark || []).map(m => { const i = d.pts.findIndex(p => p[0] === m[0]); if (i < 0) return ''; return '<circle cx="' + P[i][0] + '" cy="' + P[i][1] + '" r="4.5" fill="' + D4C.gold + '"/>' + txt4(P[i][0], P[i][1] - 16, hide ? '?' : m[1], { fs: 10.5, c: D4C.gold, w: 22, cls: 'dl4' }); }).join('');
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" class="d4"><line x1="' + L + '" y1="' + B + '" x2="' + R + '" y2="' + B + '" stroke="' + D4C.mute + '"/><line x1="' + L + '" y1="' + B + '" x2="' + L + '" y2="' + T + '" stroke="' + D4C.mute + '"/>' +
+      '<path d="' + path + '" fill="none" stroke="' + D4C.line + '" stroke-width="3" stroke-linecap="round"/>' + marks +
+      txt4((L + R) / 2, B + 22, d.x, { fs: 11, c: D4C.mute, w: 40 }) + '<text x="14" y="' + ((T + B) / 2) + '" transform="rotate(-90 14 ' + ((T + B) / 2) + ')" text-anchor="middle" font-size="11" fill="' + D4C.mute + '">' + esc(d.y) + '</text></svg>';
+  }
+  if (d.k === 'bars') {
+    const n = d.items.length, H = 34 + n * 30, mx = Math.max(...d.items.map(x => x[1])) || 1;
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" class="d4">' + d.items.map((x, i) => { const y = 12 + i * 30, w = (W - 150) * x[1] / mx;
+      return txt4(58, y + 11, hide ? '?' + (i + 1) : x[0], { fs: 11, w: 14, cls: 'dl4' }) + '<rect x="112" y="' + y + '" width="' + Math.max(2, w) + '" height="20" rx="6" fill="' + D4C.line + '" opacity="' + (0.45 + 0.55 * x[1] / mx) + '"/><text x="' + (118 + w) + '" y="' + (y + 14) + '" font-size="11" fill="' + D4C.ink + '">' + esc(String(x[2] || x[1])) + '</text>'; }).join('') + '</svg>';
+  }
+  return '';
+}
+
+/* ---------- 1/3/8/9/10. the notes ---------- */
+function n4progress(t) { const r = S4()[t]; return r && r.read ? 1 : 0; }
+function n4subj(s) { const ts = SUBJ[s].topics.map(x => x[0]).filter(t => N4[t]); return { done: ts.filter(n4progress).length, all: ts.length }; }
+function due4() { const d = pkDay(), out = []; Object.entries(S4()).forEach(([t, r]) => { if (r.rev && r.rev.length && r.rev[0] <= d && TOPIC[t]) out.push(t); }); return out; }
+V.n4 = () => {
+  if (!PP) loadPast();
+  const due = due4();
+  return { title: 'Premium Notes', tab: 'learn', html:
+    '<div class="phero n4h"><small class="k">PREMIUM NOTES · ' + Object.keys(N4).length + ' TOPICS</small><h2>The whole syllabus, the way toppers revise it</h2><p class="mute">Each topic in 2–3 pages: the summary, the key points in gold, tables, diagrams, mnemonics, the traps MCQs are built on, and how often real papers asked it.</p>' +
+    '<div class="row g">' + (has('ol4') ? '<button class="btn sm" data-go="ol4">📄 Last-night sheets</button>' : '') + (has('diag4') ? '<button class="btn sm" data-go="diag4">🧬 Diagram Lab</button>' : '') + (has('trap4') ? '<button class="btn sm" data-go="mn4">🧠 Mnemonics & traps</button>' : '') + '</div></div>' +
+    (!has('notes4') ? '<div class="callout tip">★ <span><b>' + N4_FREE.length + ' topics are open as a taste</b> (' + N4_FREE.map(t => esc(TOPIC[t].n)).join(', ') + '). Every other topic shows its summary and first section — the full notes open with ' + tierName(featTier('notes4')) + '.</span></div>' : '') +
+    (due.length ? '<div class="card due4"><b>🔁 Revise today</b><small>' + due.length + ' topic' + (due.length > 1 ? 's' : '') + ' due — revising on day 1, 3 and 7 is how notes stick</small>' + due.slice(0, 6).map(t => '<div class="trow tap" data-go="n4t" data-arg="' + t + '"><div><b>' + esc(TOPIC[t].n) + '</b></div><span class="chev">›</span></div>').join('') + '</div>' : '') +
+    EXAM.subjects.map(s => { const p = n4subj(s.id);
+      return '<div class="card"><h3><span class="dot" style="background:' + s.c + '"></span>' + esc(s.n) + '<small class="mute" style="margin-left:auto">' + p.done + '/' + p.all + ' read</small></h3>' + bar(pct(p.done, p.all || 1)) +
+        s.topics.filter(([t]) => N4[t]).map(([t, n]) => '<div class="trow tap" data-go="n4t" data-arg="' + t + '"><div><b>' + (n4progress(t) ? '✓ ' : '') + esc(n) + (n4open(t) ? '' : ' <span class="lk">★</span>') + '</b><small>' + (freq4(t) != null ? 'Asked ' + freq4(t) + '× in real papers ' : '') + stars4(t) + '</small></div><span class="chev">›</span></div>').join('') + '</div>'; }).join('') };
+};
+V.n4t = p => {
+  const t = p.k, n = N4[t], T = TOPIC[t]; if (!n || !T) return V.n4();
+  if (!PP) loadPast();
+  const open = n4open(t), r = S4()[t] || {}, hl = r.hl || [], cover = !!S.cover4 && has('recall4');
+  let pid = 0;
+  const pt = s => { const id = pid++; return '<li class="' + (hl.includes(id) ? 'hl4' : '') + '" data-act="hl4" data-arg="' + t + ':' + id + '">' + kw4(s) + '</li>'; };
+  const sec = (h, pts) => '<div class="card n4s"><h3>' + esc(h) + '</h3><ul class="n4l">' + pts.map(pt).join('') + '</ul></div>';
+  const secs = n.s || [], shown = open ? secs : secs.slice(0, 1);
+  const tables = open ? (n.tb || []).map(([h, rows]) => '<div class="card"><h3>' + esc(h) + '</h3><div class="tbw4"><table class="tb4">' + rows.map((rw, i) => '<tr>' + rw.map(c => i ? '<td>' + kw4(c) + '</td>' : '<th>' + esc(c) + '</th>').join('') + '</tr>').join('') + '</table></div></div>').join('') : '';
+  const dgs = (n.dg || []).map((d, i) => '<div class="card dg4"><h3>' + esc(d.t || 'Diagram') + '</h3><div class="' + (open ? '' : 'blur4') + '">' + diagram4(d) + '</div>' + (d.cap ? '<small class="mute">' + kw4(d.cap) + '</small>' : '') + '</div>').join('');
+  const locked = open ? '' : '<div class="card center lock4"><div style="font-size:2rem">🔒</div><h3>' + (secs.length - 1) + ' more sections, ' + (n.tb || []).length + ' tables, mnemonics and the trap alerts</h3><p class="mute">The full notes for all ' + Object.keys(N4).length + ' topics open with ' + tierName(featTier('notes4')) + ' — about Rs ' + Math.max(1, Math.round(planFor('notes4').p / (planFor('notes4').d || 365))) + ' a day.</p><button class="btn gold big" data-act="choosePlan" data-arg="' + planFor('notes4').id + '">Open every topic</button></div>';
+  const mn = open && n.mn && n.mn.length ? '<div class="card mn4"><h3>🧠 Remember it</h3>' + (has('trap4') ? n.mn.map(([a, b]) => '<div class="mnr4"><b>' + esc(a) + '</b><small>' + kw4(b) + '</small></div>').join('') : '<p class="mute">' + n.mn.length + ' mnemonics for this topic' + lock('trap4') + '</p>') + '</div>' : '';
+  const tr = open && n.tr && n.tr.length ? '<div class="card tr4"><h3>⚠️ Trap alerts</h3>' + (has('trap4') ? '<ul class="n4l">' + n.tr.map(x => '<li>' + kw4(x) + '</li>').join('') + '</ul>' : '<p class="mute">' + n.tr.length + ' mistakes MCQs are built on in this topic' + lock('trap4') + '</p>') + '</div>' : '';
+  const ol = open && n.ol && n.ol.length ? '<div class="card ol4"><h3>⚡ One-liners</h3><ol>' + n.ol.map(x => '<li>' + kw4(x) + '</li>').join('') + '</ol></div>' : '';
+  const f = freq4(t);
+  return { title: T.n, tab: 'learn', html:
+    '<div class="card n4top" style="border-color:' + SUBJ[T.s].c + '66"><small>' + esc(SUBJ[T.s].n) + (f != null ? ' · asked <b>' + f + '×</b> in real papers ' + stars4(t) : '') + '</small><p class="ov4">' + kw4(n.ov || '') + '</p>' +
+    '<div class="row g tools4">' + (has('read4') ? '<button class="btn sm soft" data-act="say4" data-arg="' + t + '">🔊 Read aloud</button>' : '') +
+    '<button class="btn sm soft' + (cover ? ' on4' : '') + '" data-act="cover4">' + (cover ? '👁 Show the key words' : '🫣 Cover & Recall') + lock('recall4') + '</button>' +
+    '<button class="btn sm soft" data-act="topic" data-arg="' + t + '">✍️ 10 MCQs</button></div></div>' +
+    '<div class="n4body' + (cover ? ' cover4' : '') + '">' + shown.map(([h, pts]) => sec(h, pts)).join('') + dgs + tables + mn + tr + ol + '</div>' + locked +
+    (open ? '<div class="card"><h3>📝 My notes</h3><textarea id="n4note" class="inp" rows="3" placeholder="Your own points for this topic…">' + esc(r.note || '') + '</textarea><button class="btn sm" data-act="note4" data-arg="' + t + '">Save</button></div>' +
+      '<button class="btn gold big" data-act="read4" data-arg="' + t + '">' + (r.read ? '✓ Read — revise again' : '✓ Done reading — remind me to revise') + '</button>' : '') +
+    '<button class="btn big" data-act="chapter" data-arg="' + t + '">Chapter test: 25 MCQs, 25 min' + lock('chapter') + '</button>',
+    after() { document.querySelectorAll('.cover4 .k4').forEach(el => { el.onclick = e => { e.stopPropagation(); el.classList.toggle('rv4'); fxTap4(); }; }); } };
+};
+function fxTap4() { try { if (typeof SFX !== 'undefined' && S.fx && S.fx.snd !== false) SFX.tap(); } catch (e) { } }
+ACT.cover4 = () => { if (need('recall4')) return; S.cover4 = !S.cover4; save(); render(); };
+ACT.hl4 = a => { if (!has('read4')) return; const [t, id] = String(a).split(':'), r = S4()[t] = S4()[t] || {}; r.hl = r.hl || []; const i = +id, k = r.hl.indexOf(i); if (k >= 0) r.hl.splice(k, 1); else r.hl.push(i); save(); const li = document.querySelector('[data-arg="' + a + '"]'); if (li) li.classList.toggle('hl4'); };
+ACT.note4 = t => { const r = S4()[t] = S4()[t] || {}; r.note = ($id('n4note').value || '').slice(0, 2000); save(); toast('Saved'); };
+ACT.read4 = t => { const r = S4()[t] = S4()[t] || {}, d = Date.now(); r.read = d; r.rev = [1, 3, 7].map(k => pkDay(d + k * 864e5)); save(); toast('Marked read — revise on day 1, 3 and 7'); if (typeof celebrate === 'function') try { celebrate(); } catch (e) { } back(); };
+// a revision opened clears the first due date
+const _n4t = V.n4t;
+V.n4t = p => { const r = S4()[p.k]; if (r && r.rev && r.rev.length && r.rev[0] <= pkDay()) { r.rev.shift(); save(); } return _n4t(p); };
+ACT.say4 = t => {
+  if (!('speechSynthesis' in window)) { toast('This phone cannot read aloud'); return; }
+  if (speechSynthesis.speaking) { speechSynthesis.cancel(); toast('Stopped'); return; }
+  const n = N4[t]; const text = [TOPIC[t].n, plain4(n.ov || '')].concat(...(n.s || []).map(([h, p]) => [h].concat(p.map(plain4)))).join('. ');
+  const u = new SpeechSynthesisUtterance(text); u.lang = 'en-GB'; u.rate = 0.95; speechSynthesis.speak(u); toast('Reading… tap again to stop');
+};
+
+/* ---------- 4. Diagram Lab ---------- */
+V.diag4 = p => {
+  if (need('diag4')) return V.n4();
+  const all = []; Object.entries(N4).forEach(([t, n]) => (n.dg || []).forEach((d, i) => all.push([t, i, d])));
+  const quiz = !!p.q;
+  return { title: 'Diagram Lab', tab: 'learn', html: '<p class="intro">' + all.length + ' diagrams from the notes. ' + (quiz ? 'Labels are hidden — say each one, then tap the diagram to check.' : 'Turn on the quiz to hide every label and test yourself.') + '</p>' +
+    '<button class="btn ' + (quiz ? '' : 'gold ') + 'big" data-act="dq4" data-arg="' + (quiz ? 0 : 1) + '">' + (quiz ? 'Show the labels' : '🧠 Hide the labels — quiz me') + '</button>' +
+    all.map(([t, i, d]) => '<div class="card dg4 tap" data-act="dflip4" data-arg="' + t + ':' + i + '"><small class="mute">' + esc(TOPIC[t] ? TOPIC[t].n : t) + '</small><h3>' + esc(d.t || '') + '</h3><div id="dg_' + t + '_' + i + '">' + diagram4(d, quiz) + '</div></div>').join('') };
+};
+ACT.dq4 = v => { stack[stack.length - 1][1] = { q: +v }; render(); };
+ACT.dflip4 = a => { const [t, i] = String(a).split(':'), d = (N4[t].dg || [])[+i], el = $id('dg_' + t + '_' + i); if (!d || !el) return; el.dataset.on = el.dataset.on === '1' ? '0' : '1'; el.innerHTML = diagram4(d, el.dataset.on !== '1' && (cur()[1] || {}).q); fxTap4(); };
+
+/* ---------- 5. last-night sheets, 6/7. mnemonics and traps ---------- */
+V.ol4 = p => {
+  if (need('ol4')) return V.n4();
+  const s = p.s || 'bio';
+  return { title: 'Last-night sheets', tab: 'learn', html: '<div class="seg">' + EXAM.subjects.map(x => '<button class="' + (x.id === s ? 'on' : '') + '" data-act="ols4" data-arg="' + x.id + '">' + esc(x.n.split(' ')[0]) + '</button>').join('') + '</div>' +
+    SUBJ[s].topics.filter(([t]) => N4[t] && (N4[t].ol || []).length).map(([t, n]) => '<div class="card ol4"><h3>' + esc(n) + '</h3><ol>' + N4[t].ol.map(x => '<li>' + kw4(x) + '</li>').join('') + '</ol></div>').join('') };
+};
+ACT.ols4 = s => { stack[stack.length - 1][1] = { s }; render(); };
+V.mn4 = () => {
+  if (need('trap4')) return V.n4();
+  const mns = [], trs = []; Object.entries(N4).forEach(([t, n]) => { (n.mn || []).forEach(m => mns.push([t, m])); (n.tr || []).forEach(x => trs.push([t, x])); });
+  return { title: 'Mnemonics & traps', tab: 'learn', html: '<div class="card mn4"><h3>🧠 ' + mns.length + ' mnemonics</h3>' + mns.map(([t, m]) => '<div class="mnr4"><b>' + esc(m[0]) + '</b><small>' + kw4(m[1]) + ' · ' + esc(TOPIC[t] ? TOPIC[t].n : '') + '</small></div>').join('') + '</div>' +
+    '<div class="card tr4"><h3>⚠️ ' + trs.length + ' trap alerts</h3><ul class="n4l">' + trs.map(([t, x]) => '<li>' + kw4(x) + ' <small class="mute">· ' + esc(TOPIC[t] ? TOPIC[t].n : '') + '</small></li>').join('') + '</ul></div>' };
+};
+
+/* ---------- 12. focus timer, 13. study calendar ---------- */
+const FOCUS4 = { on: 0, end: 0, mode: 'study', len: 25 };
+V.focus4 = () => {
+  const left = FOCUS4.on ? Math.max(0, FOCUS4.end - Date.now()) : FOCUS4.len * 60e3, mm = Math.floor(left / 60e3), ss = Math.floor(left % 60e3 / 1e3);
+  const today4 = (S.study || {})[pkDay()] || 0;
+  return { title: 'Focus timer', tab: 'learn', html: '<div class="card center focus4"><small class="k">' + (FOCUS4.mode === 'study' ? 'FOCUS' : 'BREAK') + '</small><div class="clock4" id="fc4">' + String(mm).padStart(2, '0') + ':' + String(ss).padStart(2, '0') + '</div>' +
+    '<div class="seg">' + [25, 45, 60].map(m => '<button class="' + (FOCUS4.len === m ? 'on' : '') + '" data-act="flen4" data-arg="' + m + '">' + m + ' min</button>').join('') + '</div>' +
+    '<button class="btn gold big" data-act="fgo4">' + (FOCUS4.on ? 'Stop' : '▶ Start') + '</button><p class="mute">Phone face down. One topic. When it rings, take 5 minutes off.</p></div>' +
+    '<div class="card"><div class="kpis"><div><b>' + today4 + '</b><small>minutes today</small></div><div><b>' + Object.values(S.study || {}).reduce((a, b) => a + b, 0) + '</b><small>minutes in all</small></div><div><b>' + streak() + '</b><small>day streak</small></div></div></div>',
+    after() { clearInterval(render.tick); if (FOCUS4.on) render.tick = setInterval(() => { const el = $id('fc4'); const l = Math.max(0, FOCUS4.end - Date.now()); if (el) el.textContent = String(Math.floor(l / 60e3)).padStart(2, '0') + ':' + String(Math.floor(l % 60e3 / 1e3)).padStart(2, '0'); if (!l) focusDone4(); }, 500); } };
+};
+function focusDone4() {
+  if (!FOCUS4.on) return; FOCUS4.on = 0; clearInterval(render.tick);
+  if (FOCUS4.mode === 'study') { S.study = S.study || {}; S.study[pkDay()] = (S.study[pkDay()] || 0) + FOCUS4.len; save(); toast('🎉 ' + FOCUS4.len + ' focused minutes — take 5 off'); try { SFX.ok(); } catch (e) { } FOCUS4.mode = 'break'; FOCUS4.len = 5; }
+  else { FOCUS4.mode = 'study'; FOCUS4.len = 25; toast('Break over — back to it'); }
+  if (cur()[0] === 'focus4') render();
+}
+ACT.flen4 = m => { if (FOCUS4.on) return; FOCUS4.len = +m; FOCUS4.mode = 'study'; render(); };
+ACT.fgo4 = () => { if (FOCUS4.on) { FOCUS4.on = 0; render(); return; } FOCUS4.on = 1; FOCUS4.end = Date.now() + FOCUS4.len * 60e3; render(); };
+V.cal4 = () => {
+  const days = []; for (let k = 83; k >= 0; k--) days.push(pkDay(Date.now() - k * 864e5));
+  const v = d => ((S.days[d] || {}).q || 0) + ((S.study || {})[d] || 0) / 2, mx = Math.max(1, ...days.map(v));
+  const active = days.filter(d => v(d) > 0).length;
+  return { title: 'Study calendar', tab: 'learn', html: '<div class="card"><h3>Last 12 weeks</h3><div class="heat4">' + days.map(d => { const x = v(d); return '<i title="' + d + '" style="opacity:' + (x ? (0.25 + 0.75 * x / mx).toFixed(2) : 1) + '" class="' + (x ? 'on' : '') + '"></i>'; }).join('') + '</div>' +
+    '<div class="kpis"><div><b>' + active + '</b><small>days studied</small></div><div><b>' + streak() + '</b><small>current streak</small></div><div><b>' + fmt(totalQ()) + '</b><small>questions</small></div></div><p class="mute">Toppers are rarely the smartest — they are the most consistent. Fill the squares.</p></div>' };
+};
+
+/* ---------- 14. weak-topic fixer, 15. score predictor, 16. target planner ---------- */
+V.fix4 = () => {
+  const w = weakTopics(5);
+  return { title: 'Weak-topic fixer', tab: 'learn', html: '<p class="intro">Your weakest topics from your own answers. For each: read the notes, then 10 MCQs.</p>' + (w.length ? w.map(t => { const x = S.stats[t];
+    return '<div class="card"><div class="row sp"><b>' + esc(TOPIC[t].n) + '</b><small>' + pct(x.c, x.n) + '% right</small></div>' + bar(pct(x.c, x.n)) + '<div class="row g"><button class="btn sm" data-go="n4t" data-arg="' + t + '">📘 Notes</button><button class="btn sm gold" data-act="topic" data-arg="' + t + '">✍️ 10 MCQs</button></div></div>'; }).join('')
+    : '<div class="card"><p>Answer a few questions in each subject first — then your weak topics show here.</p></div>') };
+};
+function predict4() {
+  const ps = S.mocks.filter(m => m.n >= 40).slice(0, 3);
+  if (!ps.length) return null;
+  const p = ps.reduce((a, m) => a + m.sc / m.n, 0) / ps.length, sd = ps.length > 1 ? Math.sqrt(ps.reduce((a, m) => a + (m.sc / m.n - p) ** 2, 0) / ps.length) : 0.05;
+  const est = Math.round(EXAM.total * p), spread = Math.max(4, Math.round(EXAM.total * sd));
+  return { est, lo: Math.max(0, est - spread), hi: Math.min(EXAM.total, est + spread), n: ps.length };
+}
+V.predict4 = () => {
+  if (need('predict4')) return V.home();
+  const pr = predict4(), tgt = +(S.target4 || 150);
+  const plan = EXAM.format.map(([s, n]) => { const st = subjStat(s), acc = st.n ? st.c / st.n : 0, now = Math.round(n * acc), want = Math.round(n * tgt / EXAM.total); return [s, n, now, want]; });
+  return { title: 'Score predictor', tab: 'learn', html:
+    (pr ? '<div class="card center pred4"><small class="k">YOUR LIKELY MDCAT SCORE</small><div class="big4">' + pr.est + '<small>/' + EXAM.total + '</small></div><p class="mute">Likely between <b>' + pr.lo + ' and ' + pr.hi + '</b>, from your last ' + pr.n + ' full paper' + (pr.n > 1 ? 's' : '') + '. An estimate from your own papers — the more you take, the sharper it gets.</p></div>'
+      : '<div class="card"><p>Take a full paper (40+ questions) in the Exam Hall or a Grand Test — your likely score appears here.</p><button class="btn gold" data-go="tests">Go to exams</button></div>') +
+    '<div class="card"><h3>🎯 Your target</h3><div class="row sp"><input id="tg4" type="number" class="inp" min="60" max="180" value="' + tgt + '" style="max-width:110px"><button class="btn sm" data-act="tgt4">Plan it</button></div>' +
+    '<table class="tb4"><tr><th>Subject</th><th>Now*</th><th>Need</th><th>Find</th></tr>' + plan.map(([s, n, now, want]) => '<tr><td>' + esc(SUBJ[s].n) + '</td><td>' + now + '/' + n + '</td><td>' + want + '</td><td class="' + (want > now ? 'n' : 'y') + '">' + (want > now ? '+' + (want - now) : '✓') + '</td></tr>').join('') + '</table>' +
+    '<small class="mute">*At your current accuracy in each subject. The biggest “Find” is where your next hour goes.</small></div>' };
+};
+ACT.tgt4 = () => { S.target4 = Math.max(60, Math.min(EXAM.total, +($id('tg4').value || 150))); save(); render(); };
+
+/* ---------- 17. progress for family ---------- */
+ACT.family4 = () => {
+  const r = readiness(), pr = predict4();
+  const t = 'Assalam o Alaikum! My MDCAT progress on ' + EXAM.name + ': ' + fmt(totalQ()) + ' questions practised, ' + streak() + '-day streak, readiness ' + r + '%' + (pr ? ', likely score about ' + pr.est + '/' + EXAM.total : '') +
+    (daysTo() ? ', ' + daysTo() + ' days to the test' : '') + '. ' + EXAM.url;
+  if (navigator.share) navigator.share({ text: t }).catch(() => { }); else location.href = 'https://wa.me/?text=' + encodeURIComponent(t);
+  track('family4');
+};
+
+/* ---------- 18. Panic Mode ---------- */
+const panic4Left = () => { const d = daysTo(); return d != null && d >= 0 && d <= 14 ? d : -1; };
+function panic4Plan(days) {
+  const out = [];
+  for (let k = days; k >= 0; k--) {
+    let t;
+    if (k === 0) t = ['Light breakfast, reach early, admit card and CNIC', 'Read your formula sheet once in the morning', 'Biology first if you are fastest there; never leave a question blank — there is no negative marking'];
+    else if (k === 1) t = ['Only your Mistake Vault and one-liners', 'Documents ready tonight', 'Sleep by 10 pm'];
+    else if (k <= 3) t = ['Last-night sheets: Biology, then Chemistry', 'One 60-MCQ mixed paper with the clock', 'Formula sheet twice'];
+    else if (k % 2 === 0) t = ['A full 180-MCQ paper in the Exam Hall', 'Score X-Ray: fix the top 3 weak topics', 'Re-test the Mistake Vault'];
+    else t = ['High-yield set: 60 MCQs', 'Notes of your two weakest topics (Cover & Recall)', 'A real past paper section of 30'];
+    out.push([k, t]);
+  }
+  return out;
+}
+V.panic4 = () => {
+  const d = panic4Left(), full = has('panic4');
+  if (d < 0) return { title: 'Panic Mode', tab: 'learn', html: '<div class="card"><p>Panic Mode opens 14 days before your MDCAT. Set your test date in Settings.</p><button class="btn" data-go="settings">Settings</button></div>' };
+  const plan = panic4Plan(d), dayRow = x => '<div class="card"><small class="k">' + (x[0] === 0 ? 'TEST DAY' : x[0] + (x[0] === 1 ? ' DAY LEFT' : ' DAYS LEFT')) + '</small><ul class="incl">' + x[1].map(s => '<li>' + esc(s) + '</li>').join('') + '</ul></div>';
+  return { title: 'Panic Mode', tab: 'learn', html: '<div class="phero pnh4"><small class="k">' + d + (d === 1 ? ' DAY' : ' DAYS') + ' TO MDCAT</small><h2>Calm. Focused. Every mark counts.</h2><p class="mute">One day at a time — the plan below is built for the days you have left.</p></div>' + dayRow(plan[0]) +
+    (full ? plan.slice(1).map(dayRow).join('') : '<div class="card center"><p><b>' + (plan.length - 1) + ' more days</b> of your final plan are in ' + tierName(featTier('panic4')) + '.</p><button class="btn gold big" data-act="choosePlan" data-arg="' + planFor('panic4').id + '">Open the full Panic Mode</button></div>') };
+};
+
+/* ---------- 19. quick reference ---------- */
+const REF4 = {
+  'Physics constants': [['Speed of light c', '3.0 × 10⁸ m s⁻¹'], ['Planck constant h', '6.63 × 10⁻³⁴ J s'], ['Electron charge e', '1.6 × 10⁻¹⁹ C'], ['Electron mass mₑ', '9.11 × 10⁻³¹ kg'],
+    ['Proton mass mₚ', '1.67 × 10⁻²⁷ kg'], ['Coulomb constant k', '9.0 × 10⁹ N m² C⁻²'], ['Permittivity ε₀', '8.85 × 10⁻¹² C² N⁻¹ m⁻²'], ['Gravitational G', '6.67 × 10⁻¹¹ N m² kg⁻²'],
+    ['g (Earth)', '9.8 m s⁻²'], ['Avogadro Nₐ', '6.02 × 10²³ mol⁻¹'], ['Boltzmann k', '1.38 × 10⁻²³ J K⁻¹'], ['1 eV', '1.6 × 10⁻¹⁹ J'], ['1 atm', '1.013 × 10⁵ Pa = 760 mm Hg']],
+  'SI prefixes': [['tera T', '10¹²'], ['giga G', '10⁹'], ['mega M', '10⁶'], ['kilo k', '10³'], ['centi c', '10⁻²'], ['milli m', '10⁻³'], ['micro µ', '10⁻⁶'], ['nano n', '10⁻⁹'], ['pico p', '10⁻¹²']],
+  'Chemistry numbers': [['R (gas constant)', '8.314 J K⁻¹ mol⁻¹ = 0.0821 dm³ atm K⁻¹ mol⁻¹'], ['Molar volume at STP', '22.414 dm³'], ['STP', '273 K and 1 atm'], ['Faraday F', '96 500 C mol⁻¹'],
+    ['Kw at 25 °C', '1.0 × 10⁻¹⁴'], ['pH + pOH', '14 at 25 °C'], ['Absolute zero', '0 K = −273 °C']],
+  'Biology numbers': [['Normal body temperature', '37 °C'], ['Blood pH', '7.35–7.45'], ['Resting heart rate', 'about 72 beats a minute'], ['Blood pressure', 'about 120/80 mm Hg'],
+    ['Cardiac cycle', 'about 0.8 s at 72 beats a minute'], ['Human chromosomes', '46 (23 pairs)'], ['RBC life span', 'about 120 days'], ['Fasting blood glucose', 'about 70–100 mg/dL']],
+};
+const ELEM4 = 'H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr'.split(' ');
+const POS4 = [[1, 1], [1, 18], [2, 1], [2, 2], [2, 13], [2, 14], [2, 15], [2, 16], [2, 17], [2, 18], [3, 1], [3, 2], [3, 13], [3, 14], [3, 15], [3, 16], [3, 17], [3, 18]].concat(Array.from({ length: 18 }, (_, i) => [4, i + 1]));
+V.ref4 = () => ({ title: 'Quick reference', tab: 'learn', html: Object.entries(REF4).map(([h, rows]) => '<div class="card"><h3>' + esc(h) + '</h3><table class="tb4">' + rows.map(r => '<tr><td>' + esc(r[0]) + '</td><td><b>' + esc(r[1]) + '</b></td></tr>').join('') + '</table></div>').join('') +
+  '<div class="card"><h3>The first 36 elements</h3><div class="pt4">' + ELEM4.map((e, i) => '<i style="grid-row:' + POS4[i][0] + ';grid-column:' + POS4[i][1] + '"><small>' + (i + 1) + '</small>' + e + '</i>').join('') + '</div><small class="mute">Rows are periods, columns are groups 1–18. Sc–Zn are the first transition series.</small></div>' });
+
+/* ---------- 20. the sidebar ---------- */
+function sideItems4() {
+  const due = due4().length, pd = panic4Left();
+  return [
+    ['🏠', 'Home', 'data-act="side4" data-arg="t:home"'], ['✍️', 'Practice', 'data-act="side4" data-arg="t:practice"'], ['⏱', 'Exams', 'data-act="side4" data-arg="t:tests"'],
+    ['📘', 'Premium Notes' + (has('notes4') ? '' : ' ★'), 'data-act="side4" data-arg="g:n4"', 'gold'],
+    due ? ['🔁', 'Revise today (' + due + ')', 'data-act="side4" data-arg="g:n4"'] : null,
+    pd >= 0 ? ['🚨', 'Panic Mode · ' + pd + ' days', 'data-act="side4" data-arg="g:panic4"', 'red'] : null,
+    ['📄', 'Last-night sheets' + lock('ol4'), 'data-act="side4" data-arg="g:ol4"'], ['🧬', 'Diagram Lab' + lock('diag4'), 'data-act="side4" data-arg="g:diag4"'],
+    ['🧠', 'Mnemonics & traps' + lock('trap4'), 'data-act="side4" data-arg="g:mn4"'], ['📜', 'Real past papers', 'data-act="side4" data-arg="g:past"'],
+    ['🃏', 'Flashcards', 'data-act="side4" data-arg="a:cards"'], ['🗂', 'Mistake Vault', 'data-act="side4" data-arg="g:vault"'], ['🩹', 'Weak-topic fixer', 'data-act="side4" data-arg="g:fix4"'],
+    ['🔮', 'Score predictor' + lock('predict4'), 'data-act="side4" data-arg="g:predict4"'], ['⏲', 'Focus timer', 'data-act="side4" data-arg="g:focus4"'],
+    ['📅', 'Study calendar', 'data-act="side4" data-arg="g:cal4"'], ['📐', 'Quick reference', 'data-act="side4" data-arg="g:ref4"'], ['∑', 'Formula sheets', 'data-act="side4" data-arg="g:formulas"'],
+    ['📗', 'MDCAT guide', 'data-act="side4" data-arg="g:guide"'], ['👨‍👩‍👧', 'Share progress with family', 'data-act="side4" data-arg="a:family4"'],
+    ['⚙', 'Settings', 'data-act="side4" data-arg="g:settings"']].filter(Boolean);
+}
+function side4() {
+  const t = tierNow(), r = readiness();
+  return '<div class="sb4bg" data-act="sideClose4"></div><aside class="sb4"><div class="sbh4"><div class="ring4" style="--p:' + r + '"><b>' + r + '%</b></div><div><b>' + esc(S.name || 'Doctor-to-be') + '</b><small>' + (t ? '★ ' + esc(tierName(t)) : 'Free plan') + ' · 🔥 ' + streak() + ' days</small></div></div>' +
+    (t < 4 ? '<button class="btn gold sbup4" data-act="side4" data-arg="g:passes">' + (t ? '⬆ Upgrade — open everything' : '★ Unlock the full app') + '</button>' : '') +
+    '<nav>' + sideItems4().map(([i, n, a, c]) => '<a class="' + (c || '') + '" ' + a + '><span>' + i + '</span>' + n + '</a>').join('') + '</nav></aside>';
+}
+ACT.side4 = a => {
+  document.body.classList.remove('sbon4'); const [k, v] = String(a || '').split(':');
+  setTimeout(() => { if (k === 't') tab(v); else if (k === 'g') go(v); else if (k === 'a' && ACT[v]) ACT[v](); }, 120);
+};
+ACT.sideOpen4 = () => { let el = $id('side4'); if (!el) { el = document.createElement('div'); el.id = 'side4'; document.body.appendChild(el); } el.innerHTML = side4(); requestAnimationFrame(() => document.body.classList.add('sbon4')); fxTap4(); };
+ACT.sideClose4 = () => document.body.classList.remove('sbon4');
+const _draw4 = draw;
+draw = r => {
+  _draw4(r);
+  const hl = document.querySelector('header .hl');
+  if (hl && stack.length <= 1 && S.onboard && !hl.querySelector('.mb4')) hl.insertAdjacentHTML('afterbegin', '<button class="ib mb4" data-act="sideOpen4" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>');
+};
+
+/* ---------- Home and Learn: the new things where students look ---------- */
+const _home4 = V.home;
+V.home = () => {
+  const r = _home4(); if (!r || !r.html) return r;
+  const d = panic4Left(), due = due4().length;
+  const top = (d >= 0 ? '<div class="card pn4 tap" data-go="panic4"><small class="k">🚨 ' + (d === 0 ? 'TODAY IS YOUR MDCAT' : d + (d === 1 ? ' DAY' : ' DAYS') + ' LEFT · PANIC MODE') + '</small><b>' + esc(panic4Plan(d)[0][1][0]) + '</b><small>Your day-by-day final plan is ready</small></div>' : '') +
+    '<div class="card n4card tap" data-go="n4"><div class="row sp"><div><small class="k">PREMIUM NOTES' + (has('notes4') ? '' : ' · ★ ' + esc(tierName(featTier('notes4')))) + '</small><b>' + Object.keys(N4).length + ' topics, the way toppers revise</b><small>' + (due ? '🔁 ' + due + ' due for revision today' : 'Summaries, diagrams, mnemonics, traps — and how often real papers asked each') + '</small></div><span class="chev">›</span></div></div>';
+  const i = r.html.indexOf('<div class="card');
+  r.html = i >= 0 ? r.html.slice(0, i) + top + r.html.slice(i) : top + r.html;
+  return r;
+};
+const _learn4 = V.learn;
+V.learn = () => {
+  const r = _learn4();
+  r.html = row('📘 Premium Notes' + lock('notes4'), Object.keys(N4).length + ' topics · summaries, diagrams, tables, mnemonics, traps', 'data-go="n4"') +
+    row('🩹 Weak-topic fixer', 'Your weakest topics: notes, then 10 MCQs', 'data-go="fix4"') +
+    row('🔮 Score predictor & target planner' + lock('predict4'), 'Your likely score, and the marks to find per subject', 'data-go="predict4"') +
+    row('⏲ Focus timer', 'Pomodoro 25/5 with a study log', 'data-go="focus4"') + row('📅 Study calendar', '12 weeks of your consistency', 'data-go="cal4"') +
+    row('📐 Quick reference', 'Constants, units, prefixes, the first 36 elements', 'data-go="ref4"') + r.html;
+  return r;
+};
+
+/* ---------- selling: pay from the same phone (IBAN), savings, real numbers ---------- */
+const IBAN4 = () => (PAY().iban || EXAM.iban || 'PK19TMFB0000000044090957');
+ACT.copyIban4 = () => { const s = IBAN4(); try { navigator.clipboard.writeText(s).then(() => toast('IBAN copied'), () => { prompt('Copy the IBAN', s); }); } catch (e) { prompt('Copy the IBAN', s); } track('iban_copy'); };
+ACT.qrSave4 = () => { const a = document.createElement('a'); a.href = PAY().qr || EXAM.qr || ''; a.download = 'Road-to-MBBS-pay-QR.png'; document.body.appendChild(a); a.click(); a.remove(); toast('QR saved — Scan QR → gallery in your wallet'); };
+function ibanBox4(sel) {
+  return '<div class="card ibx4"><h3>📱 Paying from this same phone?</h3><p class="mute">You can’t scan your own screen — send to the account instead:</p>' +
+    '<div class="ibrow4"><span class="mono">' + esc(IBAN4().replace(/(.{4})/g, '$1 ').trim()) + '</span><button class="btn sm gold" data-act="copyIban4">Copy IBAN</button></div><small>Easypaisa · Telenor Microfinance Bank</small>' +
+    '<ol class="steps"><li>Easypaisa, JazzCash, SadaPay, NayaPay or any bank app → <b>Send money → Bank account / IBAN (Raast)</b>.</li><li>Paste the IBAN and send exactly <b>Rs ' + fmt(sel.p) + '</b>.</li><li>Paste the <b>Transaction ID</b> below.</li></ol>' +
+    '<button class="btn soft" data-act="qrSave4">⬇ Or save the QR — then “scan from gallery”</button></div>';
+}
+const _passes4 = V.passes;
+V.passes = () => {
+  const r = _passes4(); if (!r || !r.html) return r;
+  const plans = EXAM.plans, sel = plans.find(p => p.id === S.payPlan) || plans[0];
+  let h = r.html;
+  const q = h.indexOf('<div class="card"><h3>Your Transaction ID</h3>') >= 0 ? h.indexOf('<div class="card"><h3>Your Transaction ID</h3>') : h.indexOf('<div class="card"><h3>3. Enter your Transaction ID</h3>');
+  if (q > 0) h = h.slice(0, q) + ibanBox4(sel) + h.slice(q);
+  // anchoring: true arithmetic against the plan below
+  const pro = plans.find(p => p.tier === 2), max = plans.find(p => p.tier === 3), life = plans.find(p => p.tier === 4);
+  if (pro && max && max.d) { const m = Math.round(max.d / 30), save = pro.p * m - max.p; if (save > 0) h = h.replace(new RegExp('(data-arg="' + max.id + '"[\\s\\S]*?<small class="tl2">[\\s\\S]*?</small>)'), '$1<small class="save4">Save Rs ' + fmt(save) + ' against ' + m + ' months of Pro</small>'); }
+  if (life) h = h.replace(new RegExp('(data-arg="' + life.id + '"[\\s\\S]*?<small class="tl2">[\\s\\S]*?</small>)'), '$1<small class="save4">Pay once — for MDCAT 2027 and any retake</small>');
+  const st = (CFG.stats || {}).mbbs || {};
+  if (+st.all > 0) { const i = h.indexOf('<div class="pcards">'); if (i > 0) h = h.slice(0, i) + '<div class="proof4">👥 <b>' + fmt(st.all) + ' students</b> are preparing on a Road to MBBS plan' + (+st.week ? ' · <b>' + st.week + '</b> joined this week' : '') + '</div>' + h.slice(i); }
+  r.html = h;
+  return r;
 };
 
 /* Start the app (after engine.js and v3.js are loaded), then load the real past papers in the background. */
