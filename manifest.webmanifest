@@ -13,6 +13,12 @@
  "categories": [
   "education"
  ],
+ "related_applications": [
+  {
+   "platform": "webapp",
+   "url": "https://roadtokakul.github.io/manifest.webmanifest"
+  }
+ ],
  "icons": [
   {
    "src": "icon-192.png",
