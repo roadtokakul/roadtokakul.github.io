@@ -14,5 +14,11 @@
    "type": "image/svg+xml",
    "purpose": "any"
   }
+ ],
+ "related_applications": [
+  {
+   "platform": "webapp",
+   "url": "https://roadtokakul.github.io/mbbs/manifest.webmanifest"
+  }
  ]
 }

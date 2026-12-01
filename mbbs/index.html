@@ -221,6 +221,11 @@ header .ib.rf.spin svg{animation:rfspin .8s linear infinite}@keyframes rfspin{to
 .sw i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .22s cubic-bezier(.3,1.4,.5,1)}
 .sw.on{background:linear-gradient(135deg,var(--gold2),var(--gold))}.sw.on i{transform:translateX(18px)}
 .bn button.on svg{filter:drop-shadow(0 0 6px rgba(244,214,133,.45))}
+
+/* the Install card */
+.instc{border:1px solid rgba(63,191,116,.45);background:linear-gradient(160deg,rgba(63,191,116,.12),var(--card2) 70%)}
+.instc.must{border-color:rgba(217,180,95,.7);background:linear-gradient(160deg,rgba(217,180,95,.16),var(--card2) 70%);box-shadow:0 0 0 1px rgba(217,180,95,.2),0 10px 30px rgba(217,180,95,.12)}
+.instc small{display:block;color:var(--fg2);margin:4px 0 0}.instc .row.g{display:flex;gap:8px;margin-top:12px}
 </style></head><body><div id="app"></div>
 <noscript><p style="padding:20px">Road to MBBS needs JavaScript switched on.</p></noscript>
 <script>window.GATE = { name: "Road to MBBS", accent: '#d9b45f', icon: 'icon.svg', sw: true,
@@ -3322,7 +3327,7 @@ const GEN = (() => {
   return G;
 })();
 
-EXAM.genCount = {"p_vec":5,"p_force":593,"p_work":530,"p_rot":60,"p_fluid":48,"p_wave":854,"p_thermo":8,"p_estat":301,"p_curr":846,"p_emi":48,"p_ac":5,"p_modern":5,"p_nuc":100,"p_atom":4,"c_fund":244,"c_gas":245,"c_eq":131,"c_kin":42,"c_atom":52,"l_series":835,"l_prob":1903,"c_thermo":1596,"c_elec":21,"e_punct":1088,"e_vocab":105,"e_tense":1249,"e_prep":78,"e_agree":1294,"e_correct":765,"l_deduct":1497,"l_crit":42,"b_inher":1527,"b_evo":32,"b_mol":1485,"b_repro":108,"b_cell":84,"b_circ":105,"b_resp":57,"b_energy":8,"p_emag":263,"p_elec":82};
+EXAM.genCount = {"p_vec":5,"p_force":601,"p_work":530,"p_rot":60,"p_fluid":48,"p_wave":828,"p_thermo":8,"p_estat":308,"p_curr":842,"p_emi":48,"p_ac":5,"p_modern":5,"p_nuc":100,"p_atom":4,"c_fund":244,"c_gas":249,"c_eq":132,"c_kin":42,"c_atom":52,"l_series":843,"l_prob":1919,"c_thermo":1617,"c_elec":21,"e_punct":1081,"e_vocab":105,"e_tense":1262,"e_prep":78,"e_agree":1303,"e_correct":761,"l_deduct":1487,"l_crit":42,"b_inher":1540,"b_evo":32,"b_mol":1467,"b_repro":108,"b_cell":84,"b_circ":105,"b_resp":57,"b_energy":8,"p_emag":262,"p_elec":82};
 'use strict';
 /* =====================================================================
    The exam engine — Road to MBBS first, Road to CSS next, from the same file.
@@ -3538,6 +3543,7 @@ function render() {
   if (!S.onboard) { draw(V.welcome()); return; }
   const [v, p] = cur(); const r = (V[v] || V.home)(p || {});
   draw(r);
+  if (v === 'home' && typeof instCheck === 'function') setTimeout(instCheck, 1200);   // paid but not installed
 }
 function draw(r) {
   const app = $id('app');
@@ -3881,8 +3887,44 @@ ACT.share = () => { const t = EXAM.shareText + ' ' + EXAM.url; if (navigator.sha
 // install as an app (Android Chrome offers it; the app also works offline)
 let INSTALL = null;
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); INSTALL = e; if (cur()[0] === 'home') render(); });
-const installCard = () => INSTALL && howOpened() !== 'installed' ? '<div class="card row sp tap" data-act="install"><div><b>Install ' + esc(EXAM.name) + '</b><small>On your home screen, works offline</small></div><span class="btn sm">Install</span></div>' : '';
-ACT.install = () => { if (!INSTALL) return; INSTALL.prompt(); INSTALL.userChoice.then(() => { INSTALL = null; render(); }).catch(() => { }); track('install'); };
+// The owner: "tell them to install it, and if they haven't, notify them so they just tap Install - so once they pay,
+// they never lose everything". An Install card at the top of Home while the app runs in a browser tab (stronger once
+// they have paid or sent a payment), and for those a full sheet on Home every 12 hours until it is installed.
+const installedMB = () => howOpened() === 'installed';
+let elsewhereMB = false;                       // installed on this phone, but this is the browser tab
+try {
+  if (!installedMB() && navigator.getInstalledRelatedApps) navigator.getInstalledRelatedApps().then(a => {
+    if (a && a.length) { elsewhereMB = true; if (cur()[0] === 'home' && !$id('modal')) render(); }
+  }).catch(() => { });
+} catch (e) { }
+const paidMB = () => payActive() || !!S.payWait;
+const installCard = () => {
+  if (installedMB()) return '';
+  if (elsewhereMB) return '<div class="card instc ok"><b>' + esc(EXAM.name) + ' is installed on this phone</b><small>This is the browser. Open the app from your home screen — your progress and pass are kept there.</small></div>';
+  if ((S.instHide || 0) > Date.now()) return '';
+  const paid = paidMB();
+  return '<div class="card instc' + (paid ? ' must' : '') + '"><b>' + (paid ? 'Install the app to keep your pass safe' : 'Install ' + esc(EXAM.name) + ' — one tap') + '</b><small>' +
+    (paid ? 'Your pass and progress live on this phone. Installed, they stay safe — the browser can lose them.' : 'On your home screen like any app, works offline, keeps your progress.') +
+    '</small><div class="row g"><button class="btn sm gold" data-act="install">Install</button><button class="btn sm ghost" data-act="instLater">Not now</button></div></div>';
+};
+ACT.install = () => {
+  closeModal(); track('install');
+  const p = INSTALL || window.gatePrompt;
+  if (p) { p.prompt(); p.userChoice.then(c => { INSTALL = window.gatePrompt = null; if (c && c.outcome === 'accepted') toast('Installing — open it from your home screen'); render(); }).catch(() => { }); return; }
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent || '');
+  const steps = ios ? ['Tap <b>Share</b> (the square with an arrow).', 'Choose <b>Add to Home Screen</b>, then <b>Add</b>.'] : ['Tap <b>⋮</b> at the top right of Chrome.', 'Tap <b>Install app</b> (or <b>Add to Home screen</b>).'];
+  modal('<h3>Install ' + esc(EXAM.name) + '</h3><ol class="steps">' + steps.map(x => '<li>' + x + '</li>').join('') + '</ol><button class="btn big gold" data-act="close">OK</button>');
+};
+ACT.instLater = () => { S.instHide = Date.now() + (paidMB() ? 12 : 24) * 3600e3; save(); render(); };
+function instCheck() {
+  if (cur()[0] !== 'home' || !paidMB() || installedMB() || elsewhereMB || $id('modal') || Date.now() - (S.instSheet || 0) < 12 * 3600e3) return;
+  S.instSheet = Date.now(); save();
+  modal('<div style="text-align:center"><div style="font-size:2.4rem">📲</div><h3>Install now — never lose your pass</h3></div>' +
+    '<p>Your pass and progress are kept on this phone. In a browser they can be lost: clearing the browser, or opening the link again from Instagram or Facebook, starts empty.</p>' +
+    '<p class="mute">Changing phones? Enter the same Transaction ID on the Plans page and it opens again (on up to 2 phones).</p>' +
+    '<button class="btn big gold" data-act="install">Install the app</button><button class="btn ghost" data-act="close">Later</button>');
+}
+window.addEventListener('appinstalled', () => { track('installed'); toast('Installed — open it from your home screen'); if (cur()[0] === 'home' && !$id('modal')) render(); });
 
 /* ---------- passes ---------- */
 V.passes = () => {
@@ -4306,7 +4348,7 @@ V.home = () => {
   const subs = '<div class="tiles">' + EXAM.subjects.map(s => { const st = subjStat(s.id); return '<div class="tile" data-go="subject" data-arg="' + s.id + '"><span class="dot" style="background:' + s.c + '"></span><b>' + esc(s.n) + '</b><small>' + (st.n ? pct(st.c, st.n) + '% · ' + st.n + ' done' : fmt(subjCount(s.id)) + '+ questions') + '</small></div>'; }).join('') + '</div>';
   const nt = nextTier(), up = t < 4 && (payActive() || !trialLeft()) ? '<div class="card upsell tap" data-act="choosePlan" data-arg="' + (EXAM.plans.find(p => p.tier === Math.max(1, nt)) || EXAM.plans[0]).id + '"><small class="k">' + (t ? 'YOU ARE ON ' + tierName(t).toUpperCase() : 'UPGRADE') + '</small><b>' + tierName(Math.max(1, nt)) + ' adds:</b><ul class="ticks sm">' + EXAM.features.filter(f => f[3] === Math.max(1, nt)).slice(0, 3).map(f => '<li>' + esc(f[1]) + '</li>').join('') + '</ul></div>' : '';
   const mist = S.mist.length ? row('🗂 Mistake Vault', S.mist.length + ' saved · ' + mistDue().length + ' due for re-test', 'data-go="vault"') : '';
-  return { title: EXAM.name, tab: 'home', html: hi + waitCard() + trial + resume + hero + start + tiles + taste + planCard + subs + up + mist + installCard() + '<p class="fine c">' + esc(EXAM.disclaimer) + '</p>' };
+  return { title: EXAM.name, tab: 'home', html: hi + waitCard() + installCard() + trial + resume + hero + start + tiles + taste + planCard + subs + up + mist + '<p class="fine c">' + esc(EXAM.disclaimer) + '</p>' };
 };
 
 /* ---------- plans: ✓ and ✗, like Claude's plans ---------- */

@@ -2,7 +2,7 @@
    2.9: the phone can wake it while the app is closed - a push from the Road to Kakul team (sent by the studio) or
    Chrome's periodic refresh for installed apps. It then looks for what is new (a team message or new messages in the
    Community chat, a new answer from the team, news), shows one notification, and a tap opens that place. */
-const CACHE = 'rtk-3.9.0-mx1kj1x7';
+const CACHE = 'rtk-3.10.0-mx50hswa';
 const META = 'rtk-meta';                 // what the app last showed: kept across versions
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'privacy.html', 'fonts/inter.woff2', 'fonts/barlowc-600.woff2', 'fonts/barlowc-700.woff2'];
 self.addEventListener('install', e => {
@@ -43,6 +43,11 @@ function decide(m, chat, pack) {
     const last = msgs[msgs.length - 1];
     return { title: 'Community chat', body: (msgs.length === 1 ? '' : msgs.length + ' new messages · ') + (last.n || 'Aspirant') + ': ' + String(last.m).slice(0, 110), go: 'chat', tag: 'rtk-chat', told: last.t };
   }
+  // 3.10: a phone where the app is not installed is reminded to install it (paid: daily, else every three days)
+  if (m.noinst && Date.now() - (m.instTold || 0) > (m.paid ? 20 : 68) * 3600e3) {
+    return m.paid ? { title: 'Keep your pass safe', body: 'Install Road to Kakul in one tap so your pass and progress stay on your phone.', go: 'install', tag: 'rtk-install', inst: true }
+      : { title: 'Install Road to Kakul', body: 'One tap installs it: opens like an app, works offline and keeps your progress.', go: 'install', tag: 'rtk-install', inst: true };
+  }
   return null;
 }
 async function check(push) {
@@ -65,6 +70,7 @@ async function check(push) {
   if (n.told) m.told = Math.max(m.told || 0, n.told);
   if (n.qa) m.qa = n.qa;
   if (n.news) m.news = n.news;
+  if (n.inst) m.instTold = Date.now();
   await saveMeta(m);                     // told once: never the same thing twice
   return self.registration.showNotification(n.title, { body: n.body, icon: 'icon-192.png', badge: 'icon-192.png', tag: n.tag, renotify: true, data: { go: n.go } });
 }
