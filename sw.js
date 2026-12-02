@@ -2,7 +2,7 @@
    2.9: the phone can wake it while the app is closed - a push from the Road to Kakul team (sent by the studio) or
    Chrome's periodic refresh for installed apps. It then looks for what is new (a team message or new messages in the
    Community chat, a new answer from the team, news), shows one notification, and a tap opens that place. */
-const CACHE = 'rtk-3.11.0-mx54pr2c';
+const CACHE = 'rtk-3.12.0-mx5q2gtc';
 const META = 'rtk-meta';                 // what the app last showed: kept across versions
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'privacy.html', 'fonts/inter.woff2', 'fonts/barlowc-600.woff2', 'fonts/barlowc-700.woff2'];
 self.addEventListener('install', e => {
@@ -34,6 +34,16 @@ function decide(m, chat, pack) {
   const msgs = ((chat && chat.ok && chat.msgs) || []).filter(x => x && x.m && x.t > since && !mine.includes(x.c) && !(m.hidden || []).includes(x.t));
   const team = msgs.filter(x => x.u === 'team').pop();
   if (team) return { title: 'Road to Kakul team', body: String(team.m).slice(0, 180), go: 'chat', tag: 'rtk-team', told: team.t };
+  // 3.12: keep the aspirant - a note a day or two before the pass ends, about what they keep (not about paying), and one
+  // "your progress is saved" note after it ends
+  const now = Date.now(), until = m.until || 0;
+  if (until > now && until - now < 2 * 864e5 && now - (m.renewTold || 0) > 20 * 3600e3) {
+    const h = Math.max(1, Math.round((until - now) / 3600e3));
+    return { title: h < 24 ? 'Your pass ends today' : 'Your pass ends tomorrow', body: 'Your plan, mocks, streak and progress stay with you. Renew in one tap and keep going.', go: 'pay', tag: 'rtk-renew', renew: true };
+  }
+  if (until && until <= now && now - until < 10 * 864e5 && m.winFor !== until) {
+    return { title: 'Your progress is saved', body: 'Everything you practised is still here. Pick up where you left off — passes start at Rs 99.', go: 'pay', tag: 'rtk-renew', win: until };
+  }
   const qa = ((pack && pack.qa) || []).filter(x => x && x.q && x.a);
   if (qa.length && m.qa !== undefined && qa[0].q !== m.qa) return { title: 'New answer from the team', body: String(qa[0].q).slice(0, 160), go: 'ask', tag: 'rtk-qa', qa: qa[0].q };
   const course = m.course || '';         // the same news the app shows: for everyone, or for this aspirant's course
@@ -71,6 +81,8 @@ async function check(push) {
   if (n.qa) m.qa = n.qa;
   if (n.news) m.news = n.news;
   if (n.inst) m.instTold = Date.now();
+  if (n.renew) m.renewTold = Date.now();
+  if (n.win) m.winFor = n.win;
   await saveMeta(m);                     // told once: never the same thing twice
   return self.registration.showNotification(n.title, { body: n.body, icon: 'icon-192.png', badge: 'icon-192.png', tag: n.tag, renotify: true, data: { go: n.go } });
 }
