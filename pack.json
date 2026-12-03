@@ -1,5 +1,5 @@
 {
- "version": "2026-12-03.194632",
+ "version": "2026-12-03.203928",
  "news": [
   {
    "t": "Apply only on official websites — joinpakarmy.gov.pk, joinpaknavy.gov.pk, joinpaf.gov.pk",
@@ -186,5 +186,15 @@
    "sub": "From the Road to Kakul team · listen once",
    "d": "2026-11-25"
   }
+ },
+ "alerts": {
+  "srk": [
+   {
+    "t": "Psychological Assessment: for the post of Provincial Management Services (In-Service)(Adv No. 04/2026 S.No. 1)",
+    "by": "KPPSC",
+    "url": "https://www.kppsc.gov.pk/public/assets/schedule/files/PMS_Psychological_Assessment_Schedule_04_2026.pdf",
+    "at": "2026-12-04"
+   }
+  ]
  }
 }
