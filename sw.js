@@ -2,7 +2,7 @@
    2.9: the phone can wake it while the app is closed - a push from the Road to Kakul team (sent by the studio) or
    Chrome's periodic refresh for installed apps. It then looks for what is new (a team message or new messages in the
    Community chat, a new answer from the team, news), shows one notification, and a tap opens that place. */
-const CACHE = 'rtk-3.15.0-mx7dokmo';
+const CACHE = 'rtk-3.16.0-mxf8exhu';
 const META = 'rtk-meta';                 // what the app last showed: kept across versions
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'privacy.html', 'fonts/inter.woff2', 'fonts/barlowc-600.woff2', 'fonts/barlowc-700.woff2'];
 self.addEventListener('install', e => {
@@ -42,7 +42,7 @@ function decide(m, chat, pack) {
     return { title: h < 24 ? 'Your pass ends today' : 'Your pass ends tomorrow', body: 'Your plan, mocks, streak and progress stay with you. Renew in one tap and keep going.', go: 'pay', tag: 'rtk-renew', renew: true };
   }
   if (until && until <= now && now - until < 10 * 864e5 && m.winFor !== until) {
-    return { title: 'Your progress is saved', body: 'Everything you practised is still here. Pick up where you left off — passes start at Rs 99.', go: 'pay', tag: 'rtk-renew', win: until };
+    return { title: 'Your progress is saved', body: 'Everything you practised is still here. Pick up where you left off — passes start at Rs 999 a month.', go: 'pay', tag: 'rtk-renew', win: until };
   }
   const qa = ((pack && pack.qa) || []).filter(x => x && x.q && x.a);
   if (qa.length && m.qa !== undefined && qa[0].q !== m.qa) return { title: 'New answer from the team', body: String(qa[0].q).slice(0, 160), go: 'ask', tag: 'rtk-qa', qa: qa[0].q };

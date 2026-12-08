@@ -109,9 +109,9 @@
   "api": "https://rtk-backend.roadtokakul.workers.dev",
   "vip": {
    "id": "vip",
-   "n": "Ultra + Mentor · 6 months",
-   "p": 4999,
-   "d": 180,
+   "n": "Mentor · 6 months",
+   "p": 9999,
+   "d": 183,
    "seats": 3,
    "tag": "VIP"
   }
