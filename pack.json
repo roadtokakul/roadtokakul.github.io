@@ -180,15 +180,7 @@
   ],
   "at": "2026-11-19"
  },
- "voice": {
-  "welcome": {
-   "url": "https://roadtokakul.github.io/voice/welcome-20261125-133805.m4a",
-   "id": "20261125-133805",
-   "title": "A message for you",
-   "sub": "From the Road to Kakul team · listen once",
-   "d": "2026-11-25"
-  }
- },
+ "voice": {},
  "alerts": {
   "srk": [
    {
