@@ -142,7 +142,36 @@
    "url": "https://roadtokakul.github.io/pics/pma-gate.jpg",
    "cap": "One day, you will walk through this gate",
    "c": [
-    "army"
+    "pma_lc",
+    "lcc"
+   ]
+  },
+  {
+   "url": "https://roadtokakul.github.io/pics/tcc-engineering.jpg",
+   "cap": "Engineer first, officer always - the Technical Cadet Course",
+   "c": [
+    "tcc"
+   ]
+  },
+  {
+   "url": "https://roadtokakul.github.io/pics/medical-cadet.jpg",
+   "cap": "A doctor in uniform - one day, that is you",
+   "c": [
+    "mc"
+   ]
+  },
+  {
+   "url": "https://roadtokakul.github.io/pics/navy-academy.jpg",
+   "cap": "One day, the Naval Academy will call you a cadet",
+   "c": [
+    "pn"
+   ]
+  },
+  {
+   "url": "https://roadtokakul.github.io/pics/paf-academy.jpg",
+   "cap": "One day, Risalpur will call you a cadet",
+   "c": [
+    "paf_gdp"
    ]
   }
  ],
