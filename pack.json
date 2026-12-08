@@ -140,7 +140,10 @@
  "pics": [
   {
    "url": "https://roadtokakul.github.io/pics/pma-gate.jpg",
-   "cap": "One day, you will walk through this gate"
+   "cap": "One day, you will walk through this gate",
+   "c": [
+    "army"
+   ]
   }
  ],
  "issb_sched": {
