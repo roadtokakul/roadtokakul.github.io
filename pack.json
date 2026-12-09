@@ -173,6 +173,48 @@
    "c": [
     "paf_gdp"
    ]
+  },
+  {
+   "url": "https://roadtokakul.github.io/pics/kakul-valley.jpg",
+   "cap": "Kakul is waiting for you - one day you will march here",
+   "c": [
+    "pma_lc"
+   ]
+  },
+  {
+   "url": "https://roadtokakul.github.io/pics/lady-cadets.jpg",
+   "cap": "Lady Cadets on parade - your place is in that line",
+   "c": [
+    "lcc"
+   ]
+  },
+  {
+   "url": "https://roadtokakul.github.io/pics/tcc-lab.jpg",
+   "cap": "Engineer first, officer always - the Technical Cadet Course",
+   "c": [
+    "tcc"
+   ]
+  },
+  {
+   "url": "https://roadtokakul.github.io/pics/medical-college.jpg",
+   "cap": "A doctor in uniform - one day, that is you",
+   "c": [
+    "mc"
+   ]
+  },
+  {
+   "url": "https://roadtokakul.github.io/pics/naval-academy-sea.jpg",
+   "cap": "One day, the Naval Academy will call you a cadet",
+   "c": [
+    "pn"
+   ]
+  },
+  {
+   "url": "https://roadtokakul.github.io/pics/paf-engineering.jpg",
+   "cap": "Officers who keep the PAF flying",
+   "c": [
+    "paf"
+   ]
   }
  ],
  "issb_sched": {
