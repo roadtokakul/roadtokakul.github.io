@@ -1,5 +1,5 @@
 {
- "version": "2026-12-11.065330",
+ "version": "2026-12-11.092915",
  "news": [
   {
    "t": "Apply only on official websites — joinpakarmy.gov.pk, joinpaknavy.gov.pk, joinpaf.gov.pk",
@@ -266,6 +266,12 @@
  "voice": {},
  "alerts": {
   "srk": [
+   {
+    "t": "Advertisement 09/26 Closing dt: 28.12.2026",
+    "by": "SPSC",
+    "url": "https://www.spsc.gov.pk/advertisement/2026/adv-09-2026.pdf",
+    "at": "2026-12-11"
+   },
    {
     "t": "Psychological Assessment: for the post of Provincial Management Services (In-Service)(Adv No. 04/2026 S.No. 1)",
     "by": "KPPSC",
