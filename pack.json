@@ -1,5 +1,5 @@
 {
- "version": "2026-12-11.095332",
+ "version": "2026-12-11.120513",
  "news": [
   {
    "t": "Apply only on official websites — joinpakarmy.gov.pk, joinpaknavy.gov.pk, joinpaf.gov.pk",
@@ -279,5 +279,11 @@
     "at": "2026-12-04"
    }
   ]
- }
+ },
+ "adverts": {
+  "rtk": [],
+  "mbbs": [],
+  "srk": []
+ },
+ "adverts_at": "2026-12-11"
 }
