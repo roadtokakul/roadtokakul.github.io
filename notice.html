@@ -89,7 +89,7 @@ table{width:100%;border-collapse:collapse}td{padding:8px 4px;border-top:1px soli
 .it{display:block;color:inherit;text-decoration:none;padding:10px 0;border-top:1px solid var(--ln)}.it:first-child{border-top:0}
 .ft{font-size:11px;color:var(--mu);text-align:center;margin-top:18px;line-height:1.5}`;
 
-  let POOL = null, ITEM = null, ITEMS = [], AT = '', Q = [], at = 0, score = 0, answered = false;
+  let POOL = null, ITEM = null, ITEMS = [], AT = '', Q = [], at = 0, score = 0, answered = false, FIT = true;
 
   function status(x) {
     const d = left(x.last);
@@ -114,8 +114,12 @@ table{width:100%;border-collapse:collapse}td{padding:8px 4px;border-top:1px soli
       '<a class="btn go" href="' + esc(C.home) + '">Practise free in ' + esc(C.name) + '</a>');
   }
 
-  function typical(job) {
-    const T = POOL && POOL.typical;
+  function fits(x) {                                   // does this advert match the exam the site prepares for?
+    return !(POOL && POOL.fits) || new RegExp(POOL.fits, 'i').test([x.t, x.test, x.org].filter(Boolean).join(' '));
+  }
+
+  function typical(job, x) {
+    const T = POOL && POOL.typical && fits(x) ? POOL.typical : null;
     if (job && POOL.courses) {
       const c = POOL.courses[job[6]] || null, edu = job[3];
       const rows = [['Usual grade', job[2] ? 'BPS-' + job[2] : ''], ['Usual education', edu], ['Usual age', job[4] ? job[4] + '–' + job[5] + ' years' : ''],
@@ -143,7 +147,7 @@ table{width:100%;border-collapse:collapse}td{padding:8px 4px;border-top:1px soli
       (x.last ? '' : '<p class="small mu">The last date could not be read from the advert: check it on the advert itself.</p>') +
       (x.url ? '<a class="btn gh" href="' + esc(x.url) + '" target="_blank" rel="noopener">Open the official advert</a>' : '') +
       (x.img ? '<img class="pic" src="' + esc(x.img) + '" alt="The advert" loading="lazy">' : '') + '</div>' +
-      typical(job) +
+      typical(job, x) +
       '<div class="card" id="quiz"></div>' +
       '<div class="card"><h2>What to do now</h2><ol>' + (closed ? '<li>This advert has closed. Keep practising: the next one usually follows within months.</li>' :
         '<li>Read the official advert and check you meet every condition.</li><li>Apply on the official website before the last date' + (x.last ? ' (' + esc(fmt(x.last)) + ')' : '') + '.</li>') +
@@ -158,11 +162,13 @@ table{width:100%;border-collapse:collapse}td{padding:8px 4px;border-top:1px soli
     });
     at = 0; score = 0;
     if (Q.length < 5) { $('quiz').innerHTML = '<h2>Free practice</h2><p class="mu">Practise for this test in the app.</p><a class="btn go" href="' + esc(C.home) + '">Open ' + esc(C.name) + '</a>'; return; }
+    FIT = fits(x);
     intro();
   }
 
   function intro() {
-    $('quiz').innerHTML = '<h2>Free ' + Q.length + '-question quiz</h2><p class="mu">' + Q.length + ' ' + esc(POOL.label || 'questions') + ', picked for this advert. No sign-up.</p><button class="btn go" id="qgo">Start the quiz</button>';
+    const why = FIT || !POOL.other ? ', picked for this advert' : ', ' + POOL.other;
+    $('quiz').innerHTML = '<h2>Free ' + Q.length + '-question quiz</h2><p class="mu">' + Q.length + ' ' + esc(POOL.label || 'questions') + esc(why) + '. No sign-up.</p><button class="btn go" id="qgo">Start the quiz</button>';
     $('qgo').onclick = () => { at = 0; score = 0; ask(); };
   }
 
