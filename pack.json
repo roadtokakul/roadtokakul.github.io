@@ -1,5 +1,5 @@
 {
- "version": "2026-12-14.101106",
+ "version": "2026-12-14.124043",
  "news": [
   {
    "t": "Apply only on official websites — joinpakarmy.gov.pk, joinpaknavy.gov.pk, joinpaf.gov.pk",
@@ -282,7 +282,26 @@
  },
  "adverts": {
   "rtk": [],
-  "mbbs": [],
+  "mbbs": [
+   {
+    "id": 1,
+    "t": "Post R.N. BSc Nursing (Two-Year Degree Programme)",
+    "org": "University of Health Sciences Lahore",
+    "posts": "550",
+    "last": "2027-01-15",
+    "img": "https://roadtokakul.github.io/ads/mbbs_1_1797251881.jpg",
+    "url": "https://www.uhs.edu.pk/downloads/postrnadmissions2026.jpg"
+   },
+   {
+    "id": 2,
+    "t": "Lady Health Visitor (LHV) Course (2-Year Diploma)",
+    "org": "University of Health Sciences Lahore",
+    "posts": "",
+    "last": "2026-12-31",
+    "img": "https://roadtokakul.github.io/ads/mbbs_2_1797251990.jpg",
+    "url": "https://www.uhs.edu.pk/downloads/lhvadmissions2026.jpg"
+   }
+  ],
   "srk": []
  },
  "adverts_at": "2026-12-14"
