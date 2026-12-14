@@ -1,0 +1,220 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cut"><title>Open adverts and free quizzes · Road to Kakul</title><meta name="description" content="Open adverts for PMA, Navy, PAF and AFNS courses: what each advert says, the last date, and a free 10-question practice quiz. Road to Kakul is an independent study app, not an official site."><meta name="theme-color" content="#34c172"><link rel="icon" href="icon-192.png"></head><body><div class="w" id="nt"></div><script>window.NOTICE={"pool":"notice-pool.json","app":"rtk","name":"Road to Kakul","home":"https://roadtokakul.github.io/","pack":"https://roadtokakul.github.io/pack.json","accent":"#34c172","topic":"PMA, Navy, PAF and AFNS courses","icon":"icon-192.png"};</script><script>/* Notice pages (Dec 2026) - one file shared by Road to Kakul, Road to MBBS and Road to Sarkari Naukri (copy it to the
+   other two repos when it changes, like board.js). notice.html?id=<n> explains one advert the studio found on an
+   official site and gives a free 10-question quiz for it; notice.html alone lists the open ones.
+   Configured by window.NOTICE = { app, name, home, pack, pool, label, accent }.
+   - The advert's facts come from the live pack (adverts.<app>, written by the studio from the advert itself). Only
+     what is printed on the advert is shown as the advert's; the rest is labelled "typical - check your advert".
+   - The quiz comes from notice-pool.json, made by the site's build from the site's own real questions (no question is
+     written for the page). The same notice always gets the same 10 questions, so friends can compare scores.
+   - The page never claims to be official: the apps are independent study apps. */
+(function () {
+  const C = window.NOTICE || {};
+  const PKT = 5 * 3600e3, DAY = 864e5;
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const today = () => new Date(Date.now() + PKT).toISOString().slice(0, 10);
+  const left = s => s ? Math.round((Date.parse(s) - Date.parse(today())) / DAY) : null;
+  const fmt = s => { try { return new Date(s + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }); } catch (e) { return s; } };
+  const $ = id => document.getElementById(id);
+  const params = new URLSearchParams(location.search);
+  const want = String(params.get('id') || params.get('n') || '').replace(/[^0-9]/g, '');
+
+  /* seeded random: the same notice always gets the same questions */
+  function rng(seed) { let h = 1779033703 ^ seed.length; for (let i = 0; i < seed.length; i++) { h = Math.imul(h ^ seed.charCodeAt(i), 3432918353); h = h << 13 | h >>> 19; }
+    let a = h >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  function shuffle(list, r) { const a = list.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+  const STOP = new Set('the and for of in to a an at on with from by or post posts bs bps grade scale basic pay various different vacant vacancies vacancy jobs job advert advertisement no consolidated recruitment department departments government govt pakistan punjab sindh khyber pakhtunkhwa balochistan federal public service commission 2024 2025 2026 2027 2028 male female only under'.split(' '));
+  const words = s => String(s || '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').split(/\s+/).filter(w => w.length > 2 && !STOP.has(w) && !/^\d+$/.test(w));
+  const ALIAS = [[/federal public service/, 'fpsc'], [/punjab public service/, 'ppsc'], [/khyber pakhtunkhwa public service/, 'kppsc'],
+    [/sindh public service/, 'spsc'], [/balochistan public service/, 'bpsc'], [/airports? security force/, 'asf'],
+    [/federal investigation agency/, 'fia'], [/anti.?narcotics force/, 'anf'], [/motorway police|highways? (?:&|and) motorway/, 'nhmp'],
+    [/educational testing and evaluation/, 'etea'], [/national testing service/, 'nts']];
+  const BODIES = ['fpsc', 'ppsc', 'kppsc', 'spsc', 'bpsc', 'ajk', 'etea', 'nts', 'pts', 'ots', 'asf', 'fia', 'nhmp', 'anf', 'css', 'uhs', 'nums', 'pmdc', 'mdcat'];
+
+  /* Sarkari: the job the advert is for (most shared words with a job's name), or null */
+  function matchJob(pool, item) {
+    if (!pool.jobs) return null;
+    const w = new Set(words(item.t)); if (!w.size) return null;
+    let best = null, bs = 0;
+    for (const j of pool.jobs) {
+      const jw = words(j[1]); let s = 0; jw.forEach(x => { if (w.has(x)) s++; });
+      const sc = s / Math.max(2, jw.length);
+      if (s >= 2 && sc >= 0.75 && sc > bs) { bs = sc; best = j; }    // most of the job's own words are in the advert
+    }
+    return best;
+  }
+
+  function pick(pool, item, job) {
+    const r = rng(C.app + ':' + item.id), qs = pool.qs || [];
+    if (pool.mix) {                                  // a fixed mix of subjects (Road to Kakul, Road to MBBS)
+      let out = [];
+      pool.mix.forEach(([g, n]) => { out = out.concat(shuffle(qs.filter(q => q[8] === g), r).slice(0, n)); });
+      if (out.length < 10) out = out.concat(shuffle(qs.filter(q => !out.includes(q)), r).slice(0, 10 - out.length));
+      return shuffle(out, r).slice(0, 10);
+    }
+    // Sarkari: the same commission and post first, then the subjects of the job's test
+    let who = ((item.org || '') + ' ' + item.t).toLowerCase();
+    ALIAS.forEach(([re, b]) => { if (re.test(who)) who += ' ' + b; });
+    const body = BODIES.filter(b => new RegExp('\\b' + b + '\\b', 'i').test(who));
+    const tw = new Set(words(item.t)), course = job && pool.courses ? pool.courses[job[6]] : null;
+    const subj = new Set(course ? course[3].map(x => x[2]) : []);
+    const scored = shuffle(qs, r).map(q => {
+      const src = String(q[7] || '').toLowerCase(); let s = 0;
+      body.forEach(b => { if (src.includes(b)) s += 3; });
+      words(src).forEach(x => { if (tw.has(x)) s += 2; });
+      if (subj.has(q[8])) s += 1;
+      return [s, q];
+    }).sort((a, b) => b[0] - a[0]);
+    const out = [], per = {};
+    for (const [, q] of scored) { if ((per[q[8]] || 0) >= 3) continue; per[q[8]] = (per[q[8]] || 0) + 1; out.push(q); if (out.length >= 10) break; }
+    return out;
+  }
+
+  const css = `:root{--ac:${C.accent || '#2a9d5c'};--bg:#0b100d;--card:#131a16;--fg:#eef3ef;--mu:#93a39a;--ln:rgba(255,255,255,.09);--ok:#34c172;--bad:#f0645c;--warn:#f0a93b}
+@media (prefers-color-scheme:light){:root{--bg:#f4f6f5;--card:#fff;--fg:#14201a;--mu:#5d6d64;--ln:rgba(0,0,0,.1)}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:640px;margin:0 auto;padding:14px 14px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0 12px}
+.top a{color:var(--fg);text-decoration:none;font-weight:800}.top small{color:var(--mu);font-size:11px;text-align:right}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:16px;margin:12px 0}
+h1{font-size:22px;line-height:1.25;margin:4px 0 6px}h2{font-size:17px;margin:0 0 10px}.mu{color:var(--mu)}.small{font-size:12px}
+.st{display:inline-block;padding:3px 10px;border-radius:10px;font-weight:800;font-size:12px;color:#fff;background:var(--ok)}.st.ur{background:var(--bad)}.st.cl{background:#777}
+table{width:100%;border-collapse:collapse}td{padding:8px 4px;border-top:1px solid var(--ln);vertical-align:top}td:first-child{color:var(--mu);width:38%;font-size:13px}
+.btn{display:block;width:100%;text-align:center;padding:12px;border-radius:12px;border:0;font:inherit;font-weight:800;cursor:pointer;text-decoration:none;margin-top:10px}
+.go{background:var(--ac);color:#fff}.gh{background:transparent;color:var(--fg);border:1px solid var(--ln)}
+.pic{width:100%;border-radius:12px;margin-top:10px;background:rgba(127,127,127,.15)}
+.q{font-weight:700;margin:4px 0 10px}.o{display:block;width:100%;text-align:left;padding:11px 12px;margin:7px 0;border-radius:12px;border:1px solid var(--ln);background:transparent;color:var(--fg);font:inherit;cursor:pointer}
+.o.y{border-color:var(--ok);background:rgba(52,193,114,.15)}.o.n{border-color:var(--bad);background:rgba(240,100,92,.15)}.o:disabled{cursor:default}
+.bar{height:6px;border-radius:6px;background:var(--ln);overflow:hidden;margin:6px 0 12px}.bar i{display:block;height:100%;background:var(--ac)}
+.exp{font-size:13px;color:var(--mu);margin-top:6px}.src{font-size:11px;color:var(--mu)}.big{font-size:40px;font-weight:900;text-align:center;margin:6px 0}
+.it{display:block;color:inherit;text-decoration:none;padding:10px 0;border-top:1px solid var(--ln)}.it:first-child{border-top:0}
+.ft{font-size:11px;color:var(--mu);text-align:center;margin-top:18px;line-height:1.5}`;
+
+  let POOL = null, ITEM = null, ITEMS = [], AT = '', Q = [], at = 0, score = 0, answered = false;
+
+  function status(x) {
+    const d = left(x.last);
+    if (d == null) return '<span class="st">Open · check the last date on the advert</span>';
+    if (d < 0) return '<span class="st cl">Closed on ' + esc(fmt(x.last)) + '</span>';
+    if (d <= 7) return '<span class="st ur">' + (d === 0 ? 'Last day today' : d + ' day' + (d > 1 ? 's' : '') + ' left') + '</span>';
+    return '<span class="st">Open · ' + d + ' days left</span>';
+  }
+
+  function shell(body) {
+    $('nt').innerHTML = '<div class="top"><a href="' + esc(C.home) + '">' + esc(C.name) + '</a><small>Independent study app<br>not an official site</small></div>' + body +
+      '<div class="ft">' + esc(C.name) + ' is an independent study app. It is not official and is not linked to any government body, commission, ' +
+      'armed force or board. Facts marked "from the advert" are copied from the advert itself; always read the official advert before you apply.</div>';
+  }
+
+  function list() {
+    document.title = 'Open adverts · ' + C.name;
+    const open = ITEMS.filter(x => { const d = left(x.last); return d == null || d >= 0; });
+    shell('<div class="card"><h2>📢 Adverts open now</h2>' + (open.length ? open.map(x => '<a class="it" href="?id=' + esc(x.id) + '"><b>' + esc(x.t) + '</b><br><span class="small mu">' +
+      esc([x.org, x.posts].filter(Boolean).join(' · ')) + '</span><br>' + status(x) + '</a>').join('') : '<p class="mu">No open adverts right now. The list updates a few times a day.</p>') +
+      (AT ? '<p class="small mu">Checked ' + esc(fmt(String(AT).slice(0, 10))) + '</p>' : '') + '</div>' +
+      '<a class="btn go" href="' + esc(C.home) + '">Practise free in ' + esc(C.name) + '</a>');
+  }
+
+  function typical(job) {
+    const T = POOL && POOL.typical;
+    if (job && POOL.courses) {
+      const c = POOL.courses[job[6]] || null, edu = job[3];
+      const rows = [['Usual grade', job[2] ? 'BPS-' + job[2] : ''], ['Usual education', edu], ['Usual age', job[4] ? job[4] + '–' + job[5] + ' years' : ''],
+        ['Usual test', c ? c[0] + (c[1] ? ': ' + c[1] + ' MCQs' + (c[2] ? ' in ' + c[2] + ' minutes' : '') : '') : ''],
+        ['Test subjects', c ? c[3].map(x => x[0] + ' ' + x[1]).join(', ') : '']].filter(r => r[1]);
+      return '<div class="card"><h2>What this job usually looks like</h2><p class="small mu">Typical for ' + esc(job[1]) + ' in ' + esc(C.name) + ' — check your advert, which is always final.</p><table>' +
+        rows.map(r => '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>').join('') + '</table>' +
+        '<a class="btn gh" href="' + esc(C.home) + '?job=' + encodeURIComponent(job[0]) + '">Full guide to this job</a></div>';
+    }
+    if (!T) return '';
+    return '<div class="card"><h2>' + esc(T.t) + '</h2><p class="small mu">Typical — check your advert, which is always final.</p><table>' +
+      T.rows.map(r => '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>').join('') + '</table></div>';
+  }
+
+  function notice(x) {
+    const job = matchJob(POOL || {}, x);
+    document.title = x.t + ' · last date, eligibility and a free quiz · ' + C.name;
+    const meta = document.querySelector('meta[name=description]');
+    if (meta) meta.setAttribute('content', (x.t + (x.org ? ' (' + x.org + ')' : '') + (x.last ? ': last date ' + fmt(x.last) : '') + '. What the advert says, and a free 10-question practice quiz.').slice(0, 300));
+    const F = [['Who', x.org], ['Posts / seats', x.posts], ['Grade', x.bps], ['Qualification', x.edu], ['Age', x.age], ['Domicile', x.dom],
+      ['Applications open', x.opens ? fmt(x.opens) : ''], ['Last date', x.last ? fmt(x.last) : ''], ['Test date', x.test ? fmt(x.test) : ''], ['Fee', x.fee], ['Apply at', x.apply]].filter(r => r[1]);
+    const d = left(x.last), closed = d != null && d < 0;
+    shell('<div class="card">' + status(x) + '<h1>' + esc(x.t) + '</h1>' + (x.src ? '<p class="mu small">Advert published on the ' + esc(x.src) + ' website</p>' : '') + '</div>' +
+      '<div class="card"><h2>From the advert</h2><table>' + F.map(r => '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>').join('') + '</table>' +
+      (x.last ? '' : '<p class="small mu">The last date could not be read from the advert: check it on the advert itself.</p>') +
+      (x.url ? '<a class="btn gh" href="' + esc(x.url) + '" target="_blank" rel="noopener">Open the official advert</a>' : '') +
+      (x.img ? '<img class="pic" src="' + esc(x.img) + '" alt="The advert" loading="lazy">' : '') + '</div>' +
+      typical(job) +
+      '<div class="card" id="quiz"></div>' +
+      '<div class="card"><h2>What to do now</h2><ol>' + (closed ? '<li>This advert has closed. Keep practising: the next one usually follows within months.</li>' :
+        '<li>Read the official advert and check you meet every condition.</li><li>Apply on the official website before the last date' + (x.last ? ' (' + esc(fmt(x.last)) + ')' : '') + '.</li>') +
+        '<li>Start preparing for the test today: a little every day beats cramming.</li></ol>' +
+      '<a class="btn go" href="' + esc(C.home) + (job ? '?job=' + encodeURIComponent(job[0]) : '') + '">Practise free in ' + esc(C.name) + '</a>' +
+      '<button class="btn gh" id="share">Share with a friend</button></div>' +
+      (ITEMS.length > 1 ? '<a class="btn gh" href="?">All open adverts</a>' : ''));
+    $('share').onclick = () => share('Free 10-question quiz for ' + x.t + (x.last ? ' (last date ' + fmt(x.last) + ')' : '') + ':');
+    Q = pick(POOL || {}, x, job).map(q => {             // each question's options in a fixed order for this notice
+      const r = rng(C.app + ':' + x.id + ':' + q[0]), o = shuffle([0, 1, 2, 3], r);
+      return { q: q[0], o: o.map(i => q[1 + i]), a: o.indexOf(q[5]), e: q[6], s: q[7] };
+    });
+    at = 0; score = 0;
+    if (Q.length < 5) { $('quiz').innerHTML = '<h2>Free practice</h2><p class="mu">Practise for this test in the app.</p><a class="btn go" href="' + esc(C.home) + '">Open ' + esc(C.name) + '</a>'; return; }
+    intro();
+  }
+
+  function intro() {
+    $('quiz').innerHTML = '<h2>Free ' + Q.length + '-question quiz</h2><p class="mu">' + Q.length + ' ' + esc(POOL.label || 'questions') + ', picked for this advert. No sign-up.</p><button class="btn go" id="qgo">Start the quiz</button>';
+    $('qgo').onclick = () => { at = 0; score = 0; ask(); };
+  }
+
+  function ask() {
+    const q = Q[at]; answered = false;
+    $('quiz').innerHTML = '<div class="small mu">Question ' + (at + 1) + ' of ' + Q.length + ' · score ' + score + '</div><div class="bar"><i style="width:' + Math.round(at / Q.length * 100) + '%"></i></div>' +
+      '<div class="q">' + esc(q.q) + '</div>' + q.o.map((o, i) => '<button class="o" data-i="' + i + '">' + esc(o) + '</button>').join('') +
+      '<div id="after"></div>';
+    $('quiz').querySelectorAll('.o').forEach(b => b.onclick = () => answer(+b.dataset.i));
+  }
+
+  function answer(i) {
+    if (answered) return; answered = true;
+    const q = Q[at], bs = $('quiz').querySelectorAll('.o');
+    if (i === q.a) score++;
+    bs.forEach((b, k) => { b.disabled = true; if (k === q.a) b.classList.add('y'); else if (k === i) b.classList.add('n'); });
+    $('after').innerHTML = (q.e ? '<div class="exp">' + esc(q.e) + '</div>' : '') + (q.s ? '<div class="src">' + esc(q.s) + '</div>' : '') +
+      '<button class="btn go" id="nx">' + (at + 1 < Q.length ? 'Next' : 'See my score') + '</button>';
+    $('nx').onclick = () => { at++; if (at < Q.length) ask(); else done(); };
+    $('quiz').scrollIntoView({ block: 'nearest' });
+  }
+
+  function done() {
+    const pct = Math.round(score / Q.length * 100);
+    $('quiz').innerHTML = '<h2>Your score</h2><div class="big">' + score + ' / ' + Q.length + '</div><p class="mu" style="text-align:center">' +
+      (pct >= 80 ? 'Strong start. Keep it up every day.' : pct >= 50 ? 'Good base. Daily practice will lift it.' : 'Every topper started here. Practise a little every day.') + '</p>' +
+      '<a class="btn go" href="' + esc(C.home) + '">Practise more free in ' + esc(C.name) + '</a><button class="btn gh" id="again">Try again</button><button class="btn gh" id="dare">Challenge a friend</button>';
+    $('again').onclick = () => { at = 0; score = 0; ask(); };
+    $('dare').onclick = () => share('I got ' + score + '/' + Q.length + ' on the free quiz for ' + ITEM.t + '. Can you beat me?');
+  }
+
+  function share(text) {
+    const url = location.href.split('#')[0];
+    if (navigator.share) { navigator.share({ text, url }).catch(() => { }); return; }
+    location.href = 'https://wa.me/?text=' + encodeURIComponent(text + ' ' + url);
+  }
+
+  function start() {
+    const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+    shell('<div class="card"><p class="mu">Loading…</p></div>');
+    const t = Math.floor(Date.now() / 600e3);
+    Promise.all([
+      fetch(C.pack + '?t=' + t, { cache: 'no-store' }).then(r => r.json()),
+      fetch(C.pool || 'notice-pool.json').then(r => r.json()).catch(() => null)
+    ]).then(([p, pool]) => {
+      POOL = pool || { qs: [] };
+      ITEMS = ((p && p.adverts) || {})[C.app] || []; AT = (p && p.adverts_at) || '';
+      ITEM = want ? ITEMS.find(x => String(x.id) === want) : null;
+      if (ITEM) notice(ITEM); else list();
+    }).catch(() => shell('<div class="card"><p>Could not load the adverts. Check your internet and try again.</p><a class="btn go" href="' + esc(C.home) + '">Open ' + esc(C.name) + '</a></div>'));
+  }
+  window.NOTICE_TEST = { matchJob, pick, words, rng };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script></body></html>
