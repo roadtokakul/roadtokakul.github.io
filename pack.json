@@ -1,5 +1,5 @@
 {
- "version": "2026-12-14.161116",
+ "version": "2026-12-14.182329",
  "news": [
   {
    "t": "Apply only on official websites — joinpakarmy.gov.pk, joinpaknavy.gov.pk, joinpaf.gov.pk",
@@ -290,7 +290,13 @@
     "posts": "550",
     "last": "2027-01-15",
     "img": "https://roadtokakul.github.io/ads/mbbs_1_1797251881.jpg",
-    "url": "https://www.uhs.edu.pk/downloads/postrnadmissions2026.jpg"
+    "url": "https://www.uhs.edu.pk/downloads/postrnadmissions2026.jpg",
+    "opens": "2026-12-16",
+    "test": "2027-01-24",
+    "age": "fifty-five (55) years",
+    "edu": "Diploma in General Nursing with at least 60% marks, duly registered with PNMC",
+    "apply": "https://postrn.uhs.edu.pk",
+    "src": "UHS"
    },
    {
     "id": 2,
@@ -299,7 +305,12 @@
     "posts": "",
     "last": "2026-12-31",
     "img": "https://roadtokakul.github.io/ads/mbbs_2_1797251990.jpg",
-    "url": "https://www.uhs.edu.pk/downloads/lhvadmissions2026.jpg"
+    "url": "https://www.uhs.edu.pk/downloads/lhvadmissions2026.jpg",
+    "opens": "2026-12-16",
+    "age": "Maximum age limit: 35 years",
+    "edu": "HSSC/F.Sc. (Pre-Medical) / Equivalent with minimum 50% marks",
+    "apply": "https://lhv.uhs.edu.pk",
+    "src": "UHS"
    }
   ],
   "srk": []
