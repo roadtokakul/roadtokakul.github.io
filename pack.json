@@ -1,5 +1,5 @@
 {
- "version": "2026-12-16.072457",
+ "version": "2026-12-16.100449",
  "news": [
   {
    "t": "Apply only on official websites — joinpakarmy.gov.pk, joinpaknavy.gov.pk, joinpaf.gov.pk",
@@ -266,6 +266,12 @@
  "voice": {},
  "alerts": {
   "srk": [
+   {
+    "t": "Written Examination Schedule for the post of PMS Officer (Adv#01/2026,S#01)",
+    "by": "KPPSC",
+    "url": "https://www.kppsc.gov.pk/public/assets/schedule/files/20ith_Schedule_Written_Examination_PMS_Officer_01_2026_01_Rescheduled_22102026.pdf",
+    "at": "2026-12-16"
+   },
    {
     "t": "Advertisement 09/26 Closing dt: 28.12.2026",
     "by": "SPSC",
