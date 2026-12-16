@@ -1,5 +1,5 @@
 {
- "version": "2026-12-16.153757",
+ "version": "2026-12-16.155239",
  "news": [
   {
    "t": "Apply only on official websites — joinpakarmy.gov.pk, joinpaknavy.gov.pk, joinpaf.gov.pk",
@@ -332,24 +332,7 @@
     "src": "UHS"
    }
   ],
-  "srk": [
-   {
-    "id": 4,
-    "t": "کانسٹیبل",
-    "org": "محکمہ پولیس خیبر پختونخوا",
-    "posts": "",
-    "last": "2027-01-03",
-    "img": "https://roadtokakul.github.io/ads/srk_4_1797435431.jpg",
-    "url": "https://etea.online/advertisement/914_pc_2026.jpeg",
-    "opens": "2026-12-12",
-    "age": "18 تا 25 سال (18 تا 30 سال: برائے ضم اضلاع)",
-    "edu": "میٹزک",
-    "bps": "BPS-07",
-    "dom": "خیبر پختونخوا (بشمول ضم اضلاع)",
-    "apply": "www.etea.edu.pk",
-    "src": "ETEA"
-   }
-  ]
+  "srk": []
  },
  "adverts_at": "2026-12-16"
 }
