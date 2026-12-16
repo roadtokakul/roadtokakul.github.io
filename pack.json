@@ -1,5 +1,5 @@
 {
- "version": "2026-12-16.132510",
+ "version": "2026-12-16.153757",
  "news": [
   {
    "t": "Apply only on official websites — joinpakarmy.gov.pk, joinpaknavy.gov.pk, joinpaf.gov.pk",
@@ -317,9 +317,39 @@
     "edu": "HSSC/F.Sc. (Pre-Medical) / Equivalent with minimum 50% marks",
     "apply": "https://lhv.uhs.edu.pk",
     "src": "UHS"
+   },
+   {
+    "id": 3,
+    "t": "Admissions Against Vacant MBBS Seats in Private Sector Medical Colleges of Punjab",
+    "org": "University of Health Sciences Lahore",
+    "posts": "",
+    "last": "2026-12-21",
+    "img": "https://roadtokakul.github.io/ads/mbbs_3_1797435196.jpg",
+    "url": "https://www.uhs.edu.pk/downloads/readmissionprivatembbs.jpg",
+    "opens": "2026-12-16",
+    "dom": "Punjab",
+    "apply": "https://privatembbs.uhs.edu.pk",
+    "src": "UHS"
    }
   ],
-  "srk": []
+  "srk": [
+   {
+    "id": 4,
+    "t": "کانسٹیبل",
+    "org": "محکمہ پولیس خیبر پختونخوا",
+    "posts": "",
+    "last": "2027-01-03",
+    "img": "https://roadtokakul.github.io/ads/srk_4_1797435431.jpg",
+    "url": "https://etea.online/advertisement/914_pc_2026.jpeg",
+    "opens": "2026-12-12",
+    "age": "18 تا 25 سال (18 تا 30 سال: برائے ضم اضلاع)",
+    "edu": "میٹزک",
+    "bps": "BPS-07",
+    "dom": "خیبر پختونخوا (بشمول ضم اضلاع)",
+    "apply": "www.etea.edu.pk",
+    "src": "ETEA"
+   }
+  ]
  },
  "adverts_at": "2026-12-16"
 }
