@@ -1,5 +1,5 @@
 {
- "version": "2026-12-16.155250",
+ "version": "2026-12-16.155253",
  "news": [
   {
    "t": "Apply only on official websites — joinpakarmy.gov.pk, joinpaknavy.gov.pk, joinpaf.gov.pk",
@@ -266,6 +266,12 @@
  "voice": {},
  "alerts": {
   "srk": [
+   {
+    "t": "Advertisement Link",
+    "by": "ETEA",
+    "url": "https://etea.online/advertisement/914_pc_2026.jpeg",
+    "at": "2026-12-16"
+   },
    {
     "t": "Written Examination Schedule for the post of PMS Officer (Adv#01/2026,S#01)",
     "by": "KPPSC",
