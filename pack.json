@@ -1,5 +1,5 @@
 {
- "version": "2026-12-17.142537",
+ "version": "2026-12-17.172542",
  "news": [
   {
    "t": "Apply only on official websites — joinpakarmy.gov.pk, joinpaknavy.gov.pk, joinpaf.gov.pk",
@@ -132,9 +132,9 @@
   }
  },
  "stats": {
-  "week": 1415,
+  "week": 1382,
   "pro": 30,
-  "answered": 38010,
+  "answered": 39257,
   "d": "2026-12-17",
   "tiers": {
    "pro": 9,
@@ -142,7 +142,7 @@
    "ultra": 13
   },
   "cadet": 0,
-  "joined_week": 9,
+  "joined_week": 8,
   "mbbs": {
    "all": 2,
    "week": 1
