@@ -2,7 +2,7 @@
    2.9: the phone can wake it while the app is closed - a push from the Road to Kakul team (sent by the studio) or
    Chrome's periodic refresh for installed apps. It then looks for what is new (a team message or new messages in the
    Community chat, a new answer from the team, news), shows one notification, and a tap opens that place. */
-const CACHE = 'rtk-3.36.0-mxrkj50g';
+const CACHE = 'rtk-3.37.0-mxrouy8s';
 const META = 'rtk-meta';                 // what the app last showed: kept across versions
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'privacy.html', 'fonts/inter.woff2', 'fonts/barlowc-600.woff2', 'fonts/barlowc-700.woff2'];
 self.addEventListener('install', e => {
@@ -49,6 +49,11 @@ function decide(m, chat, pack) {
   if (m.wkOn && pk.getUTCDay() === 0 && pk.getUTCHours() >= 18 && pk.getUTCHours() * 60 + pk.getUTCMinutes() < 23 * 60 + 30 && m.wkDone !== wk && m.wkTold !== wk) {
     return { title: 'The weekly test is open now', body: '50 questions in 30 minutes, the same paper for every student. Free. Open until midnight - see where you stand.', go: 'week32', tag: 'rtk-weekly', wk };
   }
+  // 3.37: a streak about to break - practised yesterday, not yet today, from 19:00 Pakistan time, once a day
+  const yday = new Date(now + 5 * 3600e3 - 864e5).toISOString().slice(0, 10);
+  if ((m.streak || 0) >= 2 && m.lastDay === yday && pk.getUTCHours() >= 19 && m.stTold !== wk) {
+    return { title: 'Your ' + m.streak + '-day streak ends at midnight', body: '10 questions keep it alive. It takes about 5 minutes.', go: 'home', tag: 'rtk-streak', st: wk };
+  }
   const qa = ((pack && pack.qa) || []).filter(x => x && x.q && x.a);
   if (qa.length && m.qa !== undefined && qa[0].q !== m.qa) return { title: 'New answer from the team', body: String(qa[0].q).slice(0, 160), go: 'ask', tag: 'rtk-qa', qa: qa[0].q };
   const course = m.course || '';         // the same news the app shows: for everyone, or for this aspirant's course
@@ -89,6 +94,7 @@ async function check(push) {
   if (n.renew) m.renewTold = Date.now();
   if (n.win) m.winFor = n.win;
   if (n.wk) m.wkTold = n.wk;
+  if (n.st) m.stTold = n.st;
   await saveMeta(m);                     // told once: never the same thing twice
   return self.registration.showNotification(n.title, { body: n.body, icon: 'icon-192.png', badge: 'icon-192.png', tag: n.tag, renotify: true, data: { go: n.go } });
 }
