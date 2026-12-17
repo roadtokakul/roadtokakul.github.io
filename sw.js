@@ -2,7 +2,7 @@
    2.9: the phone can wake it while the app is closed - a push from the Road to Kakul team (sent by the studio) or
    Chrome's periodic refresh for installed apps. It then looks for what is new (a team message or new messages in the
    Community chat, a new answer from the team, news), shows one notification, and a tap opens that place. */
-const CACHE = 'rtk-3.37.0-mxrouy8s';
+const CACHE = 'rtk-3.38.0-mxrrtb71';
 const META = 'rtk-meta';                 // what the app last showed: kept across versions
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'privacy.html', 'fonts/inter.woff2', 'fonts/barlowc-600.woff2', 'fonts/barlowc-700.woff2'];
 self.addEventListener('install', e => {
@@ -29,7 +29,12 @@ async function saveMeta(m) {
   try { await (await caches.open(META)).put('meta.json', new Response(JSON.stringify(m), { headers: { 'content-type': 'application/json' } })); } catch (e) { }
 }
 // What to tell the aspirant, most important first: a team message, a new answer, news, new chat messages. null: nothing new.
-function decide(m, chat, pack) {
+function decide(m, chat, pack, paid) {
+  // 3.38: the payment this phone sent for approval is approved - the best news first (told once per Transaction ID)
+  if (paid && paid.pass === 'active' && m.wait && m.opTold !== m.wait.tid) {
+    return m.wait.lib ? { title: 'Your library is open 🎉', body: 'Your payment is confirmed. All twelve summaries are yours - tap to start reading.', go: 'home', tag: 'rtk-open', op: m.wait.tid }
+      : { title: 'Your pass is open 🎉', body: 'Your payment is confirmed and everything is unlocked. Tap to start - make today count.', go: 'home', tag: 'rtk-open', op: m.wait.tid };
+  }
   const since = Math.max(m.seen || 0, m.told || 0), mine = m.mine || [];
   const msgs = ((chat && chat.ok && chat.msgs) || []).filter(x => x && x.m && x.t > since && !mine.includes(x.c) && !(m.hidden || []).includes(x.t));
   const team = msgs.filter(x => x.u === 'team').pop();
@@ -77,7 +82,9 @@ async function check(push) {
   let chat = null, pack = null;
   try { if (m.chat) chat = await (await fetch(m.chat + '?chat=general&since=' + since, { cache: 'no-store' })).json(); } catch (e) { }
   try { if (m.pack) pack = await (await fetch(m.pack + '?t=' + Math.floor(Date.now() / 60e3), { cache: 'no-store' })).json(); } catch (e) { }
-  const n = decide(m, chat, pack);
+  let paid = null;                       // 3.38: a payment waiting for approval - is it approved now?
+  try { if (m.wait && m.wait.tid && m.api && m.opTold !== m.wait.tid) paid = await (await fetch(m.api.replace(/\/+$/, '') + '/pass/check?tid=' + encodeURIComponent(m.wait.tid) + '&dev=' + encodeURIComponent(m.dev || ''), { cache: 'no-store' })).json(); } catch (e) { }
+  const n = decide(m, chat, pack, paid);
   if (!n) {
     if (!push) return null;
     // Chrome wants every push to show something - unless the app is open in front of the aspirant
@@ -95,6 +102,7 @@ async function check(push) {
   if (n.win) m.winFor = n.win;
   if (n.wk) m.wkTold = n.wk;
   if (n.st) m.stTold = n.st;
+  if (n.op) m.opTold = n.op;
   await saveMeta(m);                     // told once: never the same thing twice
   return self.registration.showNotification(n.title, { body: n.body, icon: 'icon-192.png', badge: 'icon-192.png', tag: n.tag, renotify: true, data: { go: n.go } });
 }
