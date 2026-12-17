@@ -2,7 +2,7 @@
    2.9: the phone can wake it while the app is closed - a push from the Road to Kakul team (sent by the studio) or
    Chrome's periodic refresh for installed apps. It then looks for what is new (a team message or new messages in the
    Community chat, a new answer from the team, news), shows one notification, and a tap opens that place. */
-const CACHE = 'rtk-3.35.0-mxrglky0';
+const CACHE = 'rtk-3.36.0-mxrkj50g';
 const META = 'rtk-meta';                 // what the app last showed: kept across versions
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'privacy.html', 'fonts/inter.woff2', 'fonts/barlowc-600.woff2', 'fonts/barlowc-700.woff2'];
 self.addEventListener('install', e => {
@@ -44,6 +44,11 @@ function decide(m, chat, pack) {
   if (until && until <= now && now - until < 10 * 864e5 && m.winFor !== until) {
     return { title: 'Your progress is saved', body: 'Everything you practised is still here. Pick up where you left off — passes start at Rs 999 a month.', go: 'pay', tag: 'rtk-renew', win: until };
   }
+  // 3.36: the free weekly initial test (Sunday 18:00-23:30 Pakistan time) - told once a week, never after this phone sat it
+  const pk = new Date(now + 5 * 3600e3), wk = pk.toISOString().slice(0, 10);
+  if (m.wkOn && pk.getUTCDay() === 0 && pk.getUTCHours() >= 18 && pk.getUTCHours() * 60 + pk.getUTCMinutes() < 23 * 60 + 30 && m.wkDone !== wk && m.wkTold !== wk) {
+    return { title: 'The weekly test is open now', body: '50 questions in 30 minutes, the same paper for every student. Free. Open until midnight - see where you stand.', go: 'week32', tag: 'rtk-weekly', wk };
+  }
   const qa = ((pack && pack.qa) || []).filter(x => x && x.q && x.a);
   if (qa.length && m.qa !== undefined && qa[0].q !== m.qa) return { title: 'New answer from the team', body: String(qa[0].q).slice(0, 160), go: 'ask', tag: 'rtk-qa', qa: qa[0].q };
   const course = m.course || '';         // the same news the app shows: for everyone, or for this aspirant's course
@@ -83,6 +88,7 @@ async function check(push) {
   if (n.inst) m.instTold = Date.now();
   if (n.renew) m.renewTold = Date.now();
   if (n.win) m.winFor = n.win;
+  if (n.wk) m.wkTold = n.wk;
   await saveMeta(m);                     // told once: never the same thing twice
   return self.registration.showNotification(n.title, { body: n.body, icon: 'icon-192.png', badge: 'icon-192.png', tag: n.tag, renotify: true, data: { go: n.go } });
 }
