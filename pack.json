@@ -1,5 +1,5 @@
 {
- "version": "2026-12-17.112526",
+ "version": "2026-12-17.125734",
  "news": [
   {
    "t": "Apply only on official websites — joinpakarmy.gov.pk, joinpaknavy.gov.pk, joinpaf.gov.pk",
@@ -116,6 +116,19 @@
    "d": 183,
    "seats": 3,
    "tag": "VIP"
+  },
+  "sites": {
+   "rtk": {
+    "offer": {
+     "id": "1797512253",
+     "days": 15,
+     "months": [
+      3,
+      6
+     ],
+     "until": "2026-12-19"
+    }
+   }
   }
  },
  "stats": {
