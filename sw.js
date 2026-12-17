@@ -2,7 +2,7 @@
    2.9: the phone can wake it while the app is closed - a push from the Road to Kakul team (sent by the studio) or
    Chrome's periodic refresh for installed apps. It then looks for what is new (a team message or new messages in the
    Community chat, a new answer from the team, news), shows one notification, and a tap opens that place. */
-const CACHE = 'rtk-3.38.0-mxrrtb71';
+const CACHE = 'rtk-3.39.0-mxrtjck4';
 const META = 'rtk-meta';                 // what the app last showed: kept across versions
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'privacy.html', 'fonts/inter.woff2', 'fonts/barlowc-600.woff2', 'fonts/barlowc-700.woff2'];
 self.addEventListener('install', e => {
@@ -29,7 +29,7 @@ async function saveMeta(m) {
   try { await (await caches.open(META)).put('meta.json', new Response(JSON.stringify(m), { headers: { 'content-type': 'application/json' } })); } catch (e) { }
 }
 // What to tell the aspirant, most important first: a team message, a new answer, news, new chat messages. null: nothing new.
-function decide(m, chat, pack, paid) {
+function decide(m, chat, pack, paid, rank) {
   // 3.38: the payment this phone sent for approval is approved - the best news first (told once per Transaction ID)
   if (paid && paid.pass === 'active' && m.wait && m.opTold !== m.wait.tid) {
     return m.wait.lib ? { title: 'Your library is open 🎉', body: 'Your payment is confirmed. All twelve summaries are yours - tap to start reading.', go: 'home', tag: 'rtk-open', op: m.wait.tid }
@@ -59,6 +59,11 @@ function decide(m, chat, pack, paid) {
   if ((m.streak || 0) >= 2 && m.lastDay === yday && pk.getUTCHours() >= 19 && m.stTold !== wk) {
     return { title: 'Your ' + m.streak + '-day streak ends at midnight', body: '10 questions keep it alive. It takes about 5 minutes.', go: 'home', tag: 'rtk-streak', st: wk };
   }
+  // 3.39: Monday - this phone's place in yesterday's weekly test (asked from the backend), told once
+  if (rank && rank.rank && rank.week && rank.week === m.wkLast && m.rkTold !== rank.week) {
+    const me = rank.me || {}, beat = rank.of > 1 ? ' - ahead of ' + rank.pct + '% of students' : '';
+    return { title: 'You placed #' + rank.rank + ' of ' + rank.of + " in Sunday's test", body: 'Your score: ' + me.score + '/' + me.n + beat + '. The next paper opens on Sunday at 6 pm.', go: 'week32', tag: 'rtk-result', rk: rank.week };
+  }
   const qa = ((pack && pack.qa) || []).filter(x => x && x.q && x.a);
   if (qa.length && m.qa !== undefined && qa[0].q !== m.qa) return { title: 'New answer from the team', body: String(qa[0].q).slice(0, 160), go: 'ask', tag: 'rtk-qa', qa: qa[0].q };
   const course = m.course || '';         // the same news the app shows: for everyone, or for this aspirant's course
@@ -84,7 +89,10 @@ async function check(push) {
   try { if (m.pack) pack = await (await fetch(m.pack + '?t=' + Math.floor(Date.now() / 60e3), { cache: 'no-store' })).json(); } catch (e) { }
   let paid = null;                       // 3.38: a payment waiting for approval - is it approved now?
   try { if (m.wait && m.wait.tid && m.api && m.opTold !== m.wait.tid) paid = await (await fetch(m.api.replace(/\/+$/, '') + '/pass/check?tid=' + encodeURIComponent(m.wait.tid) + '&dev=' + encodeURIComponent(m.dev || ''), { cache: 'no-store' })).json(); } catch (e) { }
-  const n = decide(m, chat, pack, paid);
+  let rank = null;                       // 3.39: Monday 09:00-22:00 Pakistan time, after a Sunday test this phone sat
+  const pk = new Date(Date.now() + 5 * 3600e3), sun = new Date(Date.now() + 5 * 3600e3 - 864e5).toISOString().slice(0, 10);
+  try { if (pk.getUTCDay() === 1 && pk.getUTCHours() >= 9 && pk.getUTCHours() < 22 && m.wkLast === sun && m.rkTold !== sun && m.api && m.dev) rank = await (await fetch(m.api.replace(/\/+$/, '') + '/weekly?app=rtk&week=' + sun + '&dev=' + encodeURIComponent(m.dev), { cache: 'no-store' })).json(); } catch (e) { }
+  const n = decide(m, chat, pack, paid, rank);
   if (!n) {
     if (!push) return null;
     // Chrome wants every push to show something - unless the app is open in front of the aspirant
@@ -103,6 +111,7 @@ async function check(push) {
   if (n.wk) m.wkTold = n.wk;
   if (n.st) m.stTold = n.st;
   if (n.op) m.opTold = n.op;
+  if (n.rk) m.rkTold = n.rk;
   await saveMeta(m);                     // told once: never the same thing twice
   return self.registration.showNotification(n.title, { body: n.body, icon: 'icon-192.png', badge: 'icon-192.png', tag: n.tag, renotify: true, data: { go: n.go } });
 }
