@@ -1,5 +1,5 @@
 {
- "version": "2026-12-18.053459",
+ "version": "2026-12-18.054111",
  "news": [
   {
    "t": "Apply only on official websites — joinpakarmy.gov.pk, joinpaknavy.gov.pk, joinpaf.gov.pk",
@@ -280,6 +280,12 @@
  "voice": {},
  "alerts": {
   "srk": [
+   {
+    "t": "E Letters: Written Examination for the post of Provincial Management Service Officer (Advertisement No.01/2026 & Post Serial No. 1)",
+    "by": "KPPSC",
+    "url": "https://www.kppsc.gov.pk/e_letter_pms",
+    "at": "2026-12-18"
+   },
    {
     "t": "Advertisement Link",
     "by": "ETEA",
