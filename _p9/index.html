@@ -918,6 +918,9 @@ small.other{display:block;margin-top:6px}
 .note28{margin:10px 0 4px;padding:10px 12px;border:1px solid var(--gold2);border-radius:12px;font-size:.84rem;line-height:1.5}
 .opt.fo .fig.nvo{width:104px;height:104px}
 .g34w{overflow-x:auto;margin:10px -4px;border-radius:10px;background:#fff}.g34w svg.g34{display:block;width:780px;max-width:none;height:auto}
+
+/* 3.41: one install prompt at a time - the Home card (.inst22) is on screen, so the bottom bar waits */
+body:has(.inst22) #rtk-install{display:none!important}
 </style>
 <meta name="description" content="Free preparation for the Pakistan Army, Navy and PAF: PMA Long Course initial test MCQs, timed mocks, ISSB WAT, SCT, SRT, picture stories and interview practice, physical training plans and academy life guides.">
 <meta name="keywords" content="ISSB preparation, PMA Long Course, initial test MCQs, PAF GD pilot, Pak Navy, ISSB WAT SCT SRT, ISSB interview, Road to Kakul">
@@ -13294,6 +13297,10 @@ margin:14px 0;border-radius:var(--r,18px);overflow:hidden;background:var(--card,
     pay: ['Pay', 'ادائیگی'],
     perDay: ['about Rs {n} a day', 'تقریباً {n} روپے روزانہ'],
     bonus: ['+{d} free days added when it is approved', 'منظوری پر {d} دن مفت شامل ہوں گے'],
+    bonusPick: ['Pick the {p} pass for +{d} free days', '{p} پاس لیں اور {d} دن مفت پائیں'],
+    family: ['Someone else is paying?', 'کوئی اور ادائیگی کر رہا ہے؟'],
+    familyGo: ['Ask family to pay', 'گھر والوں سے کہیں'],
+    or: [' or ', ' یا '],
     ends: ['ends in', 'ختم ہونے میں'],
     paste: ['Paste', 'پیسٹ'],
     tHelp: ['It is on the receipt as Transaction ID, TID or Trx ID.', 'یہ رسید پر Transaction ID، TID یا Trx ID کے نام سے لکھا ہوتا ہے۔'],
@@ -13311,6 +13318,7 @@ margin:14px 0;border-radius:var(--r,18px);overflow:hidden;background:var(--card,
   const onPasses = () => { try { return !!C().onPasses(); } catch (e) { return false; } };
   const touch = () => { try { return matchMedia('(pointer:coarse)').matches || /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent); } catch (e) { return true; } };
   const mode = () => get('pay9_m') || (touch() ? 'phone' : 'other');
+  function offerAny() { try { const o = window.sell9 && window.sell9.offer && window.sell9.offer(); return o && o.end > Date.now() ? o : null; } catch (e) { return null; } }
   function offerFor(p) {
     try { const o = window.sell9 && window.sell9.offer && window.sell9.offer(); if (o && o.fits && o.fits.some(f => f.id === p.id) && o.end > Date.now()) return o; } catch (e) { }
     return null;
@@ -13339,12 +13347,19 @@ margin:14px 0;border-radius:var(--r,18px);overflow:hidden;background:var(--card,
     const o = offerFor(p);
     return '<div class="p9amt"><span><small>' + esc(t('send')) + '</small><b>Rs ' + fmt(p.p) + '</b><em>' + esc(planName(p)) + '</em></span>' +
       '<button type="button" class="p9copy" data-p9="amt">' + esc(t('copyAmt')) + '</button></div>' +
-      (o ? '<div class="p9bonus">🎁 ' + esc(t('bonus', { d: o.days })) + ' · ' + esc(t('ends')) + ' <i data-p9end="' + o.end + '">' + clock(o.end - Date.now()) + '</i></div>' : '');
+      (o ? '<div class="p9bonus">🎁 ' + esc(t('bonus', { d: o.days })) + ' · ' + esc(t('ends')) + ' <i data-p9end="' + o.end + '">' + clock(o.end - Date.now()) + '</i></div>' : nudge());
   }
+  // the owner's offer is on, but not for the pass on screen: say which passes get the days
+  function nudge() {
+    const o = offerAny(); if (!o || !o.fits || !o.fits.length) return '';
+    const names = o.fits.map(planName), list = names.length < 2 ? names[0] : names.slice(0, -1).join(', ') + t('or') + names[names.length - 1];
+    return '<div class="p9bonus">🎁 <a href="#" data-p9="best" data-id="' + esc(o.best ? o.best.id : o.fits[0].id) + '">' + esc(t('bonusPick', { p: list, d: o.days })) + '</a> · <i data-p9end="' + o.end + '">' + clock(o.end - Date.now()) + '</i></div>';
+  }
+  function familyEl() { return Array.from(document.querySelectorAll('main button, main a, #app button, #app a')).find(b => /ask family/i.test(b.textContent || '') && !b.closest('#pay9m')); }
   function method(P, p) {
     let box = document.getElementById('pay9m');
     const both = !!(P.qr && P.ib && P.qr !== P.ib);
-    const key = p.id + '|' + p.p + '|' + both + '|' + (offerFor(p) ? 1 : 0) + '|' + (ur() ? 1 : 0);
+    const key = p.id + '|' + p.p + '|' + both + '|' + (offerFor(p) ? 1 : 0) + '|' + (offerAny() ? 1 : 0) + '|' + (ur() ? 1 : 0);
     if (box && box.getAttribute('data-k') === key && box.isConnected) return box;
     const first = [P.qr, P.ib].filter(Boolean).sort((a, b) => (a.compareDocumentPosition(b) & 4) ? -1 : 1)[0] || P.tidCard;
     if (!first || !first.parentNode) return null;
@@ -13356,7 +13371,8 @@ margin:14px 0;border-radius:var(--r,18px);overflow:hidden;background:var(--card,
     box.innerHTML = (both ? '<h3>' + esc(t('howPay')) + '</h3><div class="p9seg" role="tablist">' +
       '<button type="button" role="tab" data-p9m="phone" class="' + (m === 'phone' ? 'on' : '') + '">📱 ' + esc(t('phone')) + '</button>' +
       '<button type="button" role="tab" data-p9m="other" class="' + (m === 'other' ? 'on' : '') + '">📷 ' + esc(t('other')) + '</button></div>' +
-      '<p class="p9why">' + esc(t(m === 'phone' ? 'phoneWhy' : 'otherWhy')) + '</p>' : '') + amountHtml(p);
+      '<p class="p9why">' + esc(t(m === 'phone' ? 'phoneWhy' : 'otherWhy')) + '</p>' : '') + amountHtml(p) +
+      (both && familyEl() ? '<p class="p9fam">' + esc(t('family')) + ' <a href="#" data-p9="family">' + esc(t('familyGo')) + ' ›</a></p>' : '');
     if (!both) {
       // one way to pay (Sarkari: the IBAN only): the amount goes inside that card, under its heading
       const h = first.querySelector('h3');
@@ -13473,6 +13489,9 @@ margin:14px 0;border-radius:var(--r,18px);overflow:hidden;background:var(--card,
     const k = a.getAttribute('data-p9'), p = pick();
     if (k === 'amt' && p) copyText(String(p.p), a);
     if (k === 'paste') paste();
+    if (k === 'best' || k === 'family') e.preventDefault();
+    if (k === 'family') { const f = familyEl(); if (f) f.click(); }
+    if (k === 'best') { const c = C(), id = a.getAttribute('data-id'); try { if (c.choose) c.choose(id); else { const card = document.querySelector('[data-act="payPlan"][data-arg="' + id + '"],[data-act="plan"][data-arg="' + id + '"]'); if (card) card.click(); } } catch (x) { } }
     if (k === 'go') { const box = document.getElementById('pay9m'); if (box) box.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
   });
   window.addEventListener('scroll', () => { if (lastOn) soon(); }, { passive: true });
@@ -13509,7 +13528,8 @@ margin:14px 0;border-radius:var(--r,18px);overflow:hidden;background:var(--card,
 #pay9bar.on{transform:translate(-50%,0);opacity:1;pointer-events:auto}
 #pay9bar span{display:flex;flex-direction:column;line-height:1.25;min-width:0}#pay9bar b{font-size:15px}#pay9bar small{font-size:12px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #pay9bar button{border:0;border-radius:12px;padding:12px 18px;font:inherit;font-weight:800;font-size:15px;cursor:pointer;background:var(--gold,#c9a24a);color:#111;box-shadow:0 3px 0 rgba(0,0,0,.3)}
-body.pay9 #rtk-install,body.pay9bar .s9pill{display:none!important}
+body.pay9 #rtk-install,body.pay9 .s9pill{display:none!important}
+.p9fam{margin:10px 2px 0;font-size:13px;opacity:.85}.p9fam a,.p9bonus a{color:inherit;font-weight:800;text-decoration:underline}
 @media (prefers-reduced-motion:reduce){#pay9bar{transition:none}}`;
   (document.head || document.documentElement).appendChild(css);
   window.pay9 = { draw, idFrom, hint };
