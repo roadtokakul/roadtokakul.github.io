@@ -1,5 +1,5 @@
 {
- "version": "2026-12-23.190245",
+ "version": "2026-12-23.190939",
  "news": [
   {
    "t": "Apply only on official websites — joinpakarmy.gov.pk, joinpaknavy.gov.pk, joinpaf.gov.pk",
@@ -133,54 +133,10 @@
       6
      ],
      "until": "2026-12-19"
-    },
-    "promo": {
-     "id": "imamali:2026-12-22",
-     "code": "IMAMALI",
-     "pct": 50,
-     "months": [
-      3,
-      6,
-      12
-     ],
-     "start": 1797879600000,
-     "until": 1798052399000,
-     "t": "13 Rajab · the birth of Imam Ali (AS)",
-     "name": "13 Rajab"
     }
    },
-   "mbbs": {
-    "promo": {
-     "id": "imamali:2026-12-22",
-     "code": "IMAMALI",
-     "pct": 50,
-     "months": [
-      3,
-      6,
-      12
-     ],
-     "start": 1797879600000,
-     "until": 1798052399000,
-     "t": "13 Rajab · the birth of Imam Ali (AS)",
-     "name": "13 Rajab"
-    }
-   },
-   "srk": {
-    "promo": {
-     "id": "imamali:2026-12-22",
-     "code": "IMAMALI",
-     "pct": 50,
-     "months": [
-      3,
-      6,
-      12
-     ],
-     "start": 1797879600000,
-     "until": 1798052399000,
-     "t": "13 Rajab · the birth of Imam Ali (AS)",
-     "name": "13 Rajab"
-    }
-   }
+   "mbbs": {},
+   "srk": {}
   }
  },
  "stats": {
