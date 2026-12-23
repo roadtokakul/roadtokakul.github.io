@@ -2,11 +2,20 @@
    2.9: the phone can wake it while the app is closed - a push from the Road to Kakul team (sent by the studio) or
    Chrome's periodic refresh for installed apps. It then looks for what is new (a team message or new messages in the
    Community chat, a new answer from the team, news), shows one notification, and a tap opens that place. */
-const CACHE = 'rtk-3.51.0-my0crlt2';
+const CACHE = 'rtk-3.52.0-my0ekina';
 const META = 'rtk-meta';                 // what the app last showed: kept across versions
-const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'privacy.html', 'fonts/inter.woff2', 'fonts/barlowc-600.woff2', 'fonts/barlowc-700.woff2'];
+const CORE = ['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'privacy.html', 'fonts/inter.woff2', 'fonts/barlowc-600.woff2', 'fonts/barlowc-700.woff2'].concat(["part-q.bin?v=aa86861187"]);
+const KEEP = ["part-q.bin?v=aa86861187","part-u.bin?v=8a22121184","bank40.json?v=ca8962ea10"];              // 3.52: files named by a hash (the parts of src/pro42.js, the extra questions)
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
+  // 3.52: the page was downloaded twice (as ./ and as index.html): once is enough. On an update the new page is asked for
+  // afresh, and the big files that did not change (their address holds a hash) move over instead of being downloaded again.
+  e.waitUntil((async () => {
+    const c = await caches.open(CACHE), old = (await caches.keys()).filter(k => k !== CACHE && k !== META && k.startsWith('rtk-'));
+    for (const k of old) { const o = await caches.open(k); for (const r of await o.keys()) if (/\/fonts\//.test(r.url) || KEEP.some(f => r.url.endsWith('/' + f))) { const x = await o.match(r); if (x) await c.put(r, x); } }
+    const miss = []; for (const f of CORE) if (!(await c.match(f))) miss.push(old.length && f === './' ? new Request(f, { cache: 'no-cache' }) : f);
+    await c.addAll(miss);
+    self.skipWaiting();
+  })());
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== META).map(k => caches.delete(k)))).then(() => self.clients.claim()));
@@ -14,9 +23,13 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
   if (e.request.method !== 'GET' || u.origin !== location.origin) return;   // the question pack and payments go straight to the network
+  if (/[?&]fresh=/.test(u.search)) return;           // the Refresh button wants the internet's copy (it was given the phone's own)
   e.respondWith(caches.open(CACHE).then(async c => {
-    const hit = await c.match(e.request, { ignoreSearch: true });
-    const net = fetch(e.request).then(r => { if (r && r.ok) c.put(e.request, r.clone()); return r; }).catch(() => hit);
+    const root = new URL('./', location).pathname, home = e.request.mode === 'navigate' && (u.pathname === root || u.pathname === root + 'index.html');
+    const v = /[?&]v=/.test(u.search);                 // a file named by its hash: that very one, never an older copy
+    const hit = await c.match(home ? './' : e.request, { ignoreSearch: !v });
+    if (hit && (v || /\/fonts\/(?!jnn)/.test(u.pathname))) return hit;   // the Latin fonts never change; the Urdu one grows with the app's words
+    const net = fetch(e.request).then(r => { if (r && r.ok) c.put(home ? './' : e.request, r.clone()); return r; }).catch(() => hit);
     return hit || net;
   }));
 });
