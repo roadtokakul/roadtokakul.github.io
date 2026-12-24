@@ -1,5 +1,5 @@
 {
- "version": "2026-12-24.073243",
+ "version": "2026-12-24.103824",
  "news": [
   {
    "t": "Apply only on official websites — joinpakarmy.gov.pk, joinpaknavy.gov.pk, joinpaf.gov.pk",
@@ -298,38 +298,56 @@
  },
  "adverts": {
   "rtk": [],
-  "mbbs": [
+  "mbbs": [],
+  "srk": [
    {
-    "id": 1,
-    "t": "Post R.N. BSc Nursing (Two-Year Degree Programme)",
-    "org": "University of Health Sciences Lahore",
-    "posts": "550",
-    "last": "2027-01-15",
-    "img": "https://roadtokakul.github.io/ads/mbbs_1_1797251881.jpg",
-    "url": "https://www.uhs.edu.pk/downloads/postrnadmissions2026.jpg",
-    "opens": "2026-12-16",
-    "test": "2027-01-24",
-    "age": "fifty-five (55) years",
-    "edu": "Diploma in General Nursing with at least 60% marks, duly registered with PNMC",
-    "apply": "https://postrn.uhs.edu.pk",
-    "src": "UHS"
+    "id": 5,
+    "t": "Assistant Engineer (BPS-17)",
+    "org": "Sindh Public Service Commission",
+    "posts": "39",
+    "last": "2026-12-31",
+    "img": "https://roadtokakul.github.io/ads/srk_5_1798108442.jpg",
+    "url": "https://www.spsc.gov.pk/advertisement/2026/adv-10-2026.pdf",
+    "opens": "2026-12-11",
+    "age": "21-30, 21-28",
+    "edu": "Degree at least in 2nd division in civil/electrical and Registration as Professional Engin",
+    "bps": "BPS-17",
+    "fee": "1000/-",
+    "dom": "Sindh",
+    "apply": "www.spsc.gov.pk",
+    "src": "SPSC"
    },
    {
-    "id": 2,
-    "t": "Lady Health Visitor (LHV) Course (2-Year Diploma)",
-    "org": "University of Health Sciences Lahore",
+    "id": 6,
+    "t": "Assistant Engineer",
+    "org": "Sindh Public Service Commission",
+    "posts": "39",
+    "last": "2026-12-31",
+    "img": "https://roadtokakul.github.io/ads/srk_6_1798108469.jpg",
+    "url": "https://spsc.gov.pk/advertisement/2026/adv-10-2026.pdf",
+    "age": "21-30, 21-28",
+    "edu": "Degree in Civil/Electrical Engineering",
+    "bps": "BS-17",
+    "fee": "1000/-",
+    "dom": "Sindh",
+    "apply": "www.spsc.gov.pk",
+    "src": "SPSC"
+   },
+   {
+    "id": 7,
+    "t": "Project Director, CA4I",
+    "org": "Special Branch, Punjab",
     "posts": "",
     "last": "2026-12-31",
-    "img": "https://roadtokakul.github.io/ads/mbbs_2_1797251990.jpg",
-    "url": "https://www.uhs.edu.pk/downloads/lhvadmissions2026.jpg",
-    "opens": "2026-12-16",
-    "age": "Maximum age limit: 35 years",
-    "edu": "HSSC/F.Sc. (Pre-Medical) / Equivalent with minimum 50% marks",
-    "apply": "https://lhv.uhs.edu.pk",
-    "src": "UHS"
+    "img": "https://roadtokakul.github.io/ads/srk_7_1798108651.jpg",
+    "url": "https://punjabpolice.gov.pk/system/files?file=Advertisement%20CA4I.pdf",
+    "age": "35-55",
+    "edu": "Deputy Inspector General (BS-20)/ Senior Superintendent of Police (BS-19) with minimum of ",
+    "bps": "BPS 20 / 19",
+    "apply": "The Office of the Additional Inspector General of Police, Special Branch Punjab,",
+    "src": "Punjab Police"
    }
-  ],
-  "srk": []
+  ]
  },
  "adverts_at": "2026-12-24"
 }
