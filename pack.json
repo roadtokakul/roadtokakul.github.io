@@ -1,5 +1,5 @@
 {
- "version": "2026-12-24.231701",
+ "version": "2026-12-24.232131",
  "news": [
   {
    "t": "Apply only on official websites — joinpakarmy.gov.pk, joinpaknavy.gov.pk, joinpaf.gov.pk",
@@ -330,15 +330,7 @@
  },
  "voice": {},
  "alerts": {
-  "srk": [
-   {
-    "t": "SPSC jobs, advertisement 09/26",
-    "by": "SPSC",
-    "url": "https://www.spsc.gov.pk/advertisement/2026/adv-09-2026.pdf",
-    "at": "2026-12-11",
-    "last": "2026-12-28"
-   }
-  ]
+  "srk": []
  },
  "adverts": {
   "rtk": [],
@@ -427,8 +419,54 @@
     "edu": "Bachelor degree in CS / IT / Cyber Security or equivalent",
     "apply": "http://nab.gov.pk/jobs",
     "src": "NAB"
+   },
+   {
+    "id": 12,
+    "t": "Law Officer, Circle Head Draughtsman, Assistant, Planning Officer, Assistant Director, MIS",
+    "org": "Sindh Public Service Commission",
+    "posts": "62",
+    "last": "2026-12-28",
+    "img": "https://roadtokakul.github.io/ads/srk_12_1798154463.jpg",
+    "url": "https://www.spsc.gov.pk/advertisement/2026/adv-09-2026.pdf",
+    "age": "18-28, 21-28, 25-35",
+    "edu": "Law Graduate, B.E (Civil/Architecture), Graduate, Masters in Agriculture Engineering, Agri",
+    "bps": "BS-16, BS-17, BS-18",
+    "fee": "Rs. 500/-",
+    "dom": "Sindh",
+    "apply": "www.spsc.gov.pk",
+    "src": "SPSC"
+   },
+   {
+    "id": 13,
+    "t": "Intelligence Operator",
+    "org": "سپیشل برانچ پنجاب پولیس",
+    "posts": "61",
+    "last": "",
+    "img": "https://roadtokakul.github.io/ads/srk_13_1798154472.jpg",
+    "url": "https://punjabpolice.gov.pk/system/files?file=Advertisement_8.pdf",
+    "age": "18 تا 25 سال",
+    "edu": "اینٹرمیڈیٹ (سیکنڈری) کسی بھی معتبر تلیمی بورڎ سے",
+    "bps": "BS-07",
+    "fee": "500 روپہ",
+    "dom": "پنجاب",
+    "apply": "www.punjabpolice.gov.pk",
+    "src": "Punjab Police"
+   },
+   {
+    "id": 14,
+    "t": "ADVISOR / Information Technology (MP-I Scale)",
+    "org": "MINISTRY OF RAILWAYS",
+    "posts": "01",
+    "last": "",
+    "img": "https://roadtokakul.github.io/ads/srk_14_1798154479.jpg",
+    "url": "https://www.pakrail.gov.pk/images/careers/Advisor_IT_Recruitment_Package.pdf",
+    "age": "Maximum: 62 Years",
+    "edu": "Ph.D. in Computer Engineering, Information Technology, Computer Science with 07 years prof",
+    "bps": "MP-I Scale",
+    "apply": "njp.gov.pk",
+    "src": "Pakistan Railways"
    }
   ]
  },
- "adverts_at": "2026-12-24"
+ "adverts_at": "2026-12-25"
 }
