@@ -2,10 +2,10 @@
    2.9: the phone can wake it while the app is closed - a push from the Road to Kakul team (sent by the studio) or
    Chrome's periodic refresh for installed apps. It then looks for what is new (a team message or new messages in the
    Community chat, a new answer from the team, news), shows one notification, and a tap opens that place. */
-const CACHE = 'rtk-4.4.0-my1l4o2w';
+const CACHE = 'rtk-4.5.0-my1qwfn8';
 const META = 'rtk-meta';                 // what the app last showed: kept across versions
 const CORE = ['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'privacy.html', 'fonts/inter.woff2', 'fonts/barlowc-600.woff2', 'fonts/barlowc-700.woff2'].concat(["part-q.bin?v=aa86861187"]);
-const KEEP = ["part-q.bin?v=aa86861187","part-u.bin?v=316089088f","bank40.json?v=ca8962ea10"];              // 3.52: files named by a hash (the parts of src/pro42.js, the extra questions)
+const KEEP = ["part-q.bin?v=aa86861187","part-u.bin?v=8df203b3da","bank40.bin?v=ca8962ea10"];              // 3.52: files named by a hash (the parts of src/pro42.js, the extra questions)
 self.addEventListener('install', e => {
   // 3.52: the page was downloaded twice (as ./ and as index.html): once is enough. On an update the new page is asked for
   // afresh, and the big files that did not change (their address holds a hash) move over instead of being downloaded again.
@@ -51,7 +51,8 @@ function decide(m, chat, pack, paid, rank, note) {
   // 3.51: the team's private answer to this phone (told once; the app shows it whole)
   if (note && note.id > (m.ntTold || 0)) return { title: 'The team answered you', body: String(note.text).slice(0, 180), go: 'home', tag: 'rtk-note', nt: note.id };
   const since = Math.max(m.seen || 0, m.told || 0), mine = m.mine || [];
-  const msgs = ((chat && chat.ok && chat.msgs) || []).filter(x => x && x.m && x.t > since && !mine.includes(x.c) && !(m.hidden || []).includes(x.t));
+  const msgs = ((chat && chat.ok && chat.msgs) || []).filter(x => x && x.m && x.t > since && !mine.includes(x.c) && !(m.hidden || []).includes(x.t) && !(m.block || []).includes(x.u) &&
+    !(x.u === 'team' && /^(☀️ Today's mission|🌙 Tonight's challenge|📊 This week|Welcome .{1,120}! 👋)/.test(x.m)));      // 4.5.1: no notification for the old daily posts
   const team = msgs.filter(x => x.u === 'team').pop();
   if (team) return { title: 'Road to Kakul team', body: String(team.m).slice(0, 180), go: 'chat', tag: 'rtk-team', told: team.t };
   // 3.12: keep the aspirant - a note a day or two before the pass ends, about what they keep (not about paying), and one
@@ -59,16 +60,16 @@ function decide(m, chat, pack, paid, rank, note) {
   const now = Date.now(), until = m.until || 0;
   // 3.47: a festive promo code (studio 13.85.0) - once per code while it runs, never to a phone with a long pass left
   const pr = pack && pack.config && pack.config.sites && pack.config.sites.rtk && pack.config.sites.rtk.promo;
-  if (pr && pr.code && pr.pct && (pr.start || 0) <= now && now < pr.until && m.prTold !== pr.id && !(m.paid && !(until && until - now < 14 * 864e5))) {
+  if (!m.play && pr && pr.code && pr.pct && (pr.start || 0) <= now && now < pr.until && m.prTold !== pr.id && !(m.paid && !(until && until - now < 14 * 864e5))) {
     const ms = (pr.months || []).filter(x => x === 3 || x === 6), lens = ms.length ? ms.join(' and ') + ' month' : 'longer';
     const end = pr.until - now < 864e5 ? 'midnight tonight' : 'midnight on ' + new Date(pr.until + 5 * 3600e3 - 1).toUTCString().slice(0, 11).replace(',', '');   // the end of that Pakistan day
     return { title: '🎉 ' + pr.pct + '% off: code ' + pr.code, body: (pr.t ? pr.t + '. ' : '') + pr.pct + '% off the ' + lens + ' passes until ' + end + '. Tap to use it.', go: 'pay', tag: 'rtk-promo', pr: pr.id };
   }
   if (until > now && until - now < 2 * 864e5 && now - (m.renewTold || 0) > 20 * 3600e3) {
     const h = Math.max(1, Math.round((until - now) / 3600e3));
-    return { title: h < 24 ? 'Your pass ends today' : 'Your pass ends tomorrow', body: 'Your plan, mocks, streak and progress stay with you. Renew in one tap and keep going.', go: 'pay', tag: 'rtk-renew', renew: true };
+    return { title: h < 24 ? 'Your pass ends today' : 'Your pass ends tomorrow', body: 'Your plan, mocks, streak and progress stay with you.' + (m.play ? '' : ' Renew in one tap and keep going.'), go: m.play ? 'home' : 'pay', tag: 'rtk-renew', renew: true };
   }
-  if (until && until <= now && now - until < 10 * 864e5 && m.winFor !== until) {
+  if (!m.play && until && until <= now && now - until < 10 * 864e5 && m.winFor !== until) {
     return { title: 'Your progress is saved', body: 'Everything you practised is still here. Pick up where you left off — passes start at Rs 999 a month.', go: 'pay', tag: 'rtk-renew', win: until };
   }
   // 3.36: the free weekly initial test (Sunday 18:00-23:30 Pakistan time) - told once a week, never after this phone sat it

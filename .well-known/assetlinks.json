@@ -1,0 +1,14 @@
+[
+ {
+  "relation": [
+   "delegate_permission/common.handle_all_urls"
+  ],
+  "target": {
+   "namespace": "android_app",
+   "package_name": "com.roadtokakul.app",
+   "sha256_cert_fingerprints": [
+    "3D:70:76:B1:5A:78:DA:21:18:28:92:79:B6:89:2E:25:66:4E:91:54:1E:C4:6A:96:03:3F:B0:23:8B:16:4B:BA"
+   ]
+  }
+ }
+]

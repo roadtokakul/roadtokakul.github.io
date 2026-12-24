@@ -1,4 +1,56 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cut"><title>Open adverts and free quizzes · Road to Kakul</title><meta name="description" content="Open adverts for PMA, Navy, PAF and AFNS courses: what each advert says, the last date, and a free 10-question practice quiz. Road to Kakul is an independent study app, not an official site."><meta name="theme-color" content="#34c172"><link rel="icon" href="icon-192.png"></head><body><div class="w" id="nt"></div><script>window.NOTICE={"pool":"notice-pool.json","app":"rtk","name":"Road to Kakul","home":"https://roadtokakul.github.io/","pack":"https://roadtokakul.github.io/pack.json","accent":"#34c172","topic":"PMA, Navy, PAF and AFNS courses","icon":"icon-192.png"};</script><script>/* Notice pages (Dec 2026) - one file shared by Road to Kakul, Road to MBBS and Road to Sarkari Naukri (copy it to the
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cut"><title>Open adverts and free quizzes · Road to Kakul</title><meta name="description" content="Open adverts for PMA, Navy, PAF and AFNS courses: what each advert says, the last date, and a free 10-question practice quiz. Road to Kakul is an independent study app, not an official site."><meta name="theme-color" content="#34c172"><link rel="icon" href="icon-192.png"></head><body><div class="w" id="nt"></div><script>window.NOTICE={"pool":"notice-pool.json","app":"rtk","name":"Road to Kakul","home":"https://roadtokakul.github.io/","pack":"https://roadtokakul.github.io/pack.json","accent":"#34c172","topic":"PMA, Navy, PAF and AFNS courses","icon":"icon-192.png"};</script><script>/* guard15.js - our own files, opened (one file, identical in Road to Kakul, Road to MBBS and Road to Sarkari Naukri).
+   The published question files are not plain text any more (scripts/guard15.mjs writes them as .bin): get15('bank/x.json?v=..')
+   fetches x.bin instead and gives back the same object. In an open build (tests, working copies) K15 is empty and the
+   plain .json is read. This keeps honest people honest and stops the quick copy; it is not a safe - whatever a phone
+   can show, a patient programmer can copy. */
+var K15 = "6,[QG=3)XND:0&UKA7-#RH>4*YOE;1'";
+function un15(u) { for (var i = 0, n = K15.length; i < u.length; i++) u[i] ^= K15.charCodeAt((i * 7 + 3) % n) ^ (i * 31 & 255); return u; }
+/* zlib for a browser without DecompressionStream (iPhones before iOS 16.4, Chrome before 80) */
+function inf15(s) {
+  var p = 2, hold = 0, bits = 0, out = new Uint8Array(s.length * 4), n = 0;
+  function take(k) { while (bits < k) { hold |= s[p++] << bits; bits += 8; } var v = hold & (1 << k) - 1; hold >>>= k; bits -= k; return v; }
+  function put(b) { if (n === out.length) { var o = new Uint8Array(n * 2); o.set(out); out = o; } out[n++] = b; }
+  function tree(len) {
+    var c = new Uint16Array(16), at = new Uint16Array(17), sy = [], i;
+    for (i = 0; i < len.length; i++) c[len[i]]++; c[0] = 0;
+    for (i = 1; i < 16; i++) at[i + 1] = at[i] + c[i];
+    for (i = 0; i < len.length; i++) if (len[i]) sy[at[len[i]]++] = i;
+    return [c, sy];
+  }
+  function sym(t) { for (var code = 0, first = 0, at = 0, l = 1; l < 16; l++) { code |= take(1); var c = t[0][l]; if (code - c < first) return t[1][at + code - first]; at += c; first = first + c << 1; code <<= 1; } throw new Error('zlib'); }
+  var LB = [3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59, 67, 83, 99, 115, 131, 163, 195, 227, 258], LX = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 0];
+  var DB = [1, 2, 3, 4, 5, 7, 9, 13, 17, 25, 33, 49, 65, 97, 129, 193, 257, 385, 513, 769, 1025, 1537, 2049, 3073, 4097, 6145, 8193, 12289, 16385, 24577], DX = [0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13];
+  for (var last = 0; !last;) {
+    last = take(1); var kind = take(2), i, lt, dt;
+    if (!kind) { bits = 0; hold = 0; var len = s[p] | s[p + 1] << 8; p += 4; for (i = 0; i < len; i++) put(s[p++]); continue; }
+    var ls = [];
+    if (kind === 1) { for (i = 0; i < 288; i++) ls[i] = i < 144 ? 8 : i < 256 ? 9 : i < 280 ? 7 : 8; lt = tree(ls); ls = []; for (i = 0; i < 30; i++) ls[i] = 5; dt = tree(ls); }
+    else {
+      var nl = take(5) + 257, nd = take(5) + 1, nc = take(4) + 4, or = [16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15], cl = [];
+      for (i = 0; i < 19; i++) cl[i] = 0; for (i = 0; i < nc; i++) cl[or[i]] = take(3);
+      var ct = tree(cl);
+      while (ls.length < nl + nd) { var x = sym(ct), r = 0, v = 0; if (x < 16) { ls.push(x); continue; } if (x === 16) { v = ls[ls.length - 1]; r = 3 + take(2); } else r = x === 17 ? 3 + take(3) : 11 + take(7); while (r--) ls.push(v); }
+      lt = tree(ls.slice(0, nl)); dt = tree(ls.slice(nl));
+    }
+    for (;;) {
+      var y = sym(lt); if (y < 256) { put(y); continue; } if (y === 256) break;
+      var ln = LB[y - 257] + take(LX[y - 257]), d = sym(dt), far = DB[d] + take(DX[d]); while (ln--) put(out[n - far]);
+    }
+  }
+  return new TextDecoder().decode(out.subarray(0, n));
+}
+function text15(u) {
+  un15(u);
+  if (typeof DecompressionStream === 'undefined' || typeof Response === 'undefined' || !Blob.prototype.stream) return new Promise(function (ok) { ok(inf15(u)); });
+  return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate'))).text();
+}
+function get15(url, opt) {
+  if (!K15) return fetch(url, opt).then(function (r) { return r.ok ? r.json() : null; });
+  return fetch(url.replace(/\.json(?=$|\?)/, '.bin'), opt).then(function (r) { return r.ok ? r.arrayBuffer() : null; })
+    .then(function (b) { return b ? text15(new Uint8Array(b)).then(JSON.parse) : null; });
+}
+
+/* Notice pages (Dec 2026) - one file shared by Road to Kakul, Road to MBBS and Road to Sarkari Naukri (copy it to the
    other two repos when it changes, like board.js). notice.html?id=<n> explains one advert the studio found on an
    official site and gives a free 10-question quiz for it; notice.html alone lists the open ones.
    Configured by window.NOTICE = { app, name, home, pack, pool, label, accent }.
@@ -212,7 +264,7 @@ table{width:100%;border-collapse:collapse}td{padding:8px 4px;border-top:1px soli
     const t = Math.floor(Date.now() / 600e3);
     Promise.all([
       fetch(C.pack + '?t=' + t, { cache: 'no-store' }).then(r => r.json()),
-      fetch(C.pool || 'notice-pool.json').then(r => r.json()).catch(() => null)
+      (typeof get15 === 'function' ? get15(C.pool || 'notice-pool.json') : fetch(C.pool || 'notice-pool.json').then(r => r.json())).catch(() => null)
     ]).then(([p, pool]) => {
       POOL = pool || { qs: [] };
       ITEMS = ((p && p.adverts) || {})[C.app] || []; AT = (p && p.adverts_at) || '';
