@@ -1,5 +1,5 @@
 {
- "version": "2026-12-24.011103",
+ "version": "2026-12-24.085749",
  "news": [
   {
    "t": "Apply only on official websites — joinpakarmy.gov.pk, joinpaknavy.gov.pk, joinpaf.gov.pk",
@@ -288,70 +288,17 @@
  "alerts": {
   "srk": [
    {
-    "t": "E Letters: Written Examination for the post of Provincial Management Service Officer (Advertisement No.01/2026 & Post Serial No. 1)",
-    "by": "KPPSC",
-    "url": "https://www.kppsc.gov.pk/e_letter_pms",
-    "at": "2026-12-18"
-   },
-   {
-    "t": "Advertisement Link",
-    "by": "ETEA",
-    "url": "https://etea.online/advertisement/914_pc_2026.jpeg",
-    "at": "2026-12-16"
-   },
-   {
-    "t": "Written Examination Schedule for the post of PMS Officer (Adv#01/2026,S#01)",
-    "by": "KPPSC",
-    "url": "https://www.kppsc.gov.pk/public/assets/schedule/files/20ith_Schedule_Written_Examination_PMS_Officer_01_2026_01_Rescheduled_22102026.pdf",
-    "at": "2026-12-16"
-   },
-   {
-    "t": "Advertisement 09/26 Closing dt: 28.12.2026",
+    "t": "SPSC jobs, advertisement 09/26",
     "by": "SPSC",
     "url": "https://www.spsc.gov.pk/advertisement/2026/adv-09-2026.pdf",
-    "at": "2026-12-11"
-   },
-   {
-    "t": "Psychological Assessment: for the post of Provincial Management Services (In-Service)(Adv No. 04/2026 S.No. 1)",
-    "by": "KPPSC",
-    "url": "https://www.kppsc.gov.pk/public/assets/schedule/files/PMS_Psychological_Assessment_Schedule_04_2026.pdf",
-    "at": "2026-12-04"
+    "at": "2026-12-11",
+    "last": "2026-12-28"
    }
   ]
  },
  "adverts": {
   "rtk": [],
-  "mbbs": [
-   {
-    "id": 1,
-    "t": "Post R.N. BSc Nursing (Two-Year Degree Programme)",
-    "org": "University of Health Sciences Lahore",
-    "posts": "550",
-    "last": "2027-01-15",
-    "img": "https://roadtokakul.github.io/ads/mbbs_1_1797251881.jpg",
-    "url": "https://www.uhs.edu.pk/downloads/postrnadmissions2026.jpg",
-    "opens": "2026-12-16",
-    "test": "2027-01-24",
-    "age": "fifty-five (55) years",
-    "edu": "Diploma in General Nursing with at least 60% marks, duly registered with PNMC",
-    "apply": "https://postrn.uhs.edu.pk",
-    "src": "UHS"
-   },
-   {
-    "id": 2,
-    "t": "Lady Health Visitor (LHV) Course (2-Year Diploma)",
-    "org": "University of Health Sciences Lahore",
-    "posts": "",
-    "last": "2026-12-31",
-    "img": "https://roadtokakul.github.io/ads/mbbs_2_1797251990.jpg",
-    "url": "https://www.uhs.edu.pk/downloads/lhvadmissions2026.jpg",
-    "opens": "2026-12-16",
-    "age": "Maximum age limit: 35 years",
-    "edu": "HSSC/F.Sc. (Pre-Medical) / Equivalent with minimum 50% marks",
-    "apply": "https://lhv.uhs.edu.pk",
-    "src": "UHS"
-   }
-  ],
+  "mbbs": [],
   "srk": []
  },
  "adverts_at": "2026-12-24"
