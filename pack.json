@@ -1,5 +1,5 @@
 {
- "version": "2026-12-24.104057",
+ "version": "2026-12-24.133352",
  "news": [
   {
    "t": "Apply only on official websites — joinpakarmy.gov.pk, joinpaknavy.gov.pk, joinpaf.gov.pk",
@@ -318,22 +318,6 @@
     "src": "SPSC"
    },
    {
-    "id": 6,
-    "t": "Assistant Engineer",
-    "org": "Sindh Public Service Commission",
-    "posts": "39",
-    "last": "2026-12-31",
-    "img": "https://roadtokakul.github.io/ads/srk_6_1798108469.jpg",
-    "url": "https://spsc.gov.pk/advertisement/2026/adv-10-2026.pdf",
-    "age": "21-30, 21-28",
-    "edu": "Degree in Civil/Electrical Engineering",
-    "bps": "BS-17",
-    "fee": "1000/-",
-    "dom": "Sindh",
-    "apply": "www.spsc.gov.pk",
-    "src": "SPSC"
-   },
-   {
     "id": 7,
     "t": "Project Director, CA4I",
     "org": "Special Branch, Punjab",
@@ -346,6 +330,59 @@
     "bps": "BPS 20 / 19",
     "apply": "The Office of the Additional Inspector General of Police, Special Branch Punjab,",
     "src": "Punjab Police"
+   },
+   {
+    "id": 8,
+    "t": "Intelligence Operator",
+    "org": "Special Branch Punjab Police",
+    "posts": "61",
+    "last": "",
+    "img": "https://roadtokakul.github.io/ads/srk_8_1798119149.jpg",
+    "url": "https://punjabpolice.gov.pk/system/files?file=Advertisement_9.pdf",
+    "age": "18-25",
+    "edu": "Intermediate",
+    "bps": "BS-07",
+    "fee": "500",
+    "dom": "Punjab",
+    "apply": "www.punjabpolice.gov.pk",
+    "src": "Punjab Police"
+   },
+   {
+    "id": 9,
+    "t": "Terrorism Investigating Officer, Terror Financing Investigating Officer, Cyber Terrorism I",
+    "org": "Khyber Pakhtunkhwa Police Counter Terrorism Department (CTD)",
+    "posts": "138",
+    "last": "",
+    "img": "https://roadtokakul.github.io/ads/srk_9_1798119160.jpg",
+    "url": "https://www.kppolice.gov.pk//jobs/KP CTD09122025141854.pdf",
+    "edu": "16 years of education in relevant field",
+    "bps": "MBS-III, MBS-IV",
+    "dom": "Khyber Pakhtunkhwa",
+    "apply": "https://ctdkppolice.gov.pk",
+    "src": "KP Police"
+   },
+   {
+    "id": 10,
+    "t": "Special Prosecutor for Civil Court / CNS Court",
+    "org": "Anti Narcotics Force",
+    "posts": "",
+    "last": "",
+    "img": "https://roadtokakul.github.io/ads/srk_10_1798119167.jpg",
+    "url": "https://www.anf.gov.pk/images/application.pdf",
+    "src": "ANF"
+   },
+   {
+    "id": 11,
+    "t": "Junior Expert-3 (Network Administrator) & Assistant Supporting Personnel-1",
+    "org": "National Accountability Bureau",
+    "posts": "02",
+    "last": "2026-12-25",
+    "img": "https://roadtokakul.github.io/ads/srk_11_1798119216.jpg",
+    "url": "https://nab.gov.pk/wp-content/uploads/2026/12/Advertisement-Dec-26.pdf",
+    "age": "25 to 35 years",
+    "edu": "Bachelor degree in CS / IT / Cyber Security or equivalent",
+    "apply": "http://nab.gov.pk/jobs",
+    "src": "NAB"
    }
   ]
  },
