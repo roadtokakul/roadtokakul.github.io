@@ -1,5 +1,5 @@
 {
- "version": "2026-12-24.190011",
+ "version": "2026-12-24.190145",
  "news": [
   {
    "t": "Apply only on official websites — joinpakarmy.gov.pk, joinpaknavy.gov.pk, joinpaf.gov.pk",
@@ -133,10 +133,54 @@
       6
      ],
      "until": "2026-12-19"
+    },
+    "promo": {
+     "id": "quaid:2026-12-25",
+     "code": "QUAID",
+     "pct": 40,
+     "months": [
+      3,
+      6,
+      12
+     ],
+     "start": 1798138800000,
+     "until": 1798225199000,
+     "t": "25 December · Quaid-e-Azam Day",
+     "name": "Quaid-e-Azam Day"
     }
    },
-   "mbbs": {},
-   "srk": {}
+   "mbbs": {
+    "promo": {
+     "id": "quaid:2026-12-25",
+     "code": "QUAID",
+     "pct": 40,
+     "months": [
+      3,
+      6,
+      12
+     ],
+     "start": 1798138800000,
+     "until": 1798225199000,
+     "t": "25 December · Quaid-e-Azam Day",
+     "name": "Quaid-e-Azam Day"
+    }
+   },
+   "srk": {
+    "promo": {
+     "id": "quaid:2026-12-25",
+     "code": "QUAID",
+     "pct": 40,
+     "months": [
+      3,
+      6,
+      12
+     ],
+     "start": 1798138800000,
+     "until": 1798225199000,
+     "t": "25 December · Quaid-e-Azam Day",
+     "name": "Quaid-e-Azam Day"
+    }
+   }
   }
  },
  "stats": {
