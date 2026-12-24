@@ -2,10 +2,10 @@
    2.9: the phone can wake it while the app is closed - a push from the Road to Kakul team (sent by the studio) or
    Chrome's periodic refresh for installed apps. It then looks for what is new (a team message or new messages in the
    Community chat, a new answer from the team, news), shows one notification, and a tap opens that place. */
-const CACHE = 'rtk-4.1.0-my12fh9w';
+const CACHE = 'rtk-4.2.0-my13ifoe';
 const META = 'rtk-meta';                 // what the app last showed: kept across versions
 const CORE = ['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'privacy.html', 'fonts/inter.woff2', 'fonts/barlowc-600.woff2', 'fonts/barlowc-700.woff2'].concat(["part-q.bin?v=aa86861187"]);
-const KEEP = ["part-q.bin?v=aa86861187","part-u.bin?v=aa214e7904","bank40.json?v=ca8962ea10"];              // 3.52: files named by a hash (the parts of src/pro42.js, the extra questions)
+const KEEP = ["part-q.bin?v=aa86861187","part-u.bin?v=b0d674870f","bank40.json?v=ca8962ea10"];              // 3.52: files named by a hash (the parts of src/pro42.js, the extra questions)
 self.addEventListener('install', e => {
   // 3.52: the page was downloaded twice (as ./ and as index.html): once is enough. On an update the new page is asked for
   // afresh, and the big files that did not change (their address holds a hash) move over instead of being downloaded again.
@@ -23,7 +23,7 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
   if (e.request.method !== 'GET' || u.origin !== location.origin) return;   // the question pack and payments go straight to the network
-  if (/[?&]fresh=/.test(u.search)) return;           // the Refresh button wants the internet's copy (it was given the phone's own)
+  if (/[?&]fresh=/.test(u.search) || /\/pdf\//.test(u.pathname)) return;           // the Refresh button wants the internet's copy (it was given the phone's own)
   e.respondWith(caches.open(CACHE).then(async c => {
     const root = new URL('./', location).pathname, home = e.request.mode === 'navigate' && (u.pathname === root || u.pathname === root + 'index.html');
     const v = /[?&]v=/.test(u.search);                 // a file named by its hash: that very one, never an older copy
