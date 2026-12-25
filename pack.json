@@ -1,5 +1,5 @@
 {
- "version": "2026-12-25.083939",
+ "version": "2026-12-25.113648",
  "news": [
   {
    "t": "Apply only on official websites — joinpakarmy.gov.pk, joinpaknavy.gov.pk, joinpaf.gov.pk",
@@ -477,6 +477,20 @@
     "age": "Max= 62 Years",
     "edu": "Ph.D. in National Security/Criminology with 05 years professional experience or Master Deg",
     "bps": "MP-II Scale",
+    "apply": "njp.gov.pk",
+    "src": "Pakistan Railways"
+   },
+   {
+    "id": 16,
+    "t": "Project Manager Software, Deputy Director I.T Infrastructure",
+    "org": "Ministry of Railways",
+    "posts": "02",
+    "last": "",
+    "img": "https://roadtokakul.github.io/ads/srk_16_1798198606.jpg",
+    "url": "https://www.pakrail.gov.pk/images/careers/JOB-OPPORTUNITIES-PROJECT-MANAGER-SOFTWARE-IT-AND-DEPUTY-DIRECTOR-IT-INFRASTRUCTURE.pdf",
+    "age": "Max= 62 Years",
+    "edu": "Ph.D. or Masters in Computer Science/Computer Engineering/Software Engineering Data Scienc",
+    "bps": "MP-III Scale",
     "apply": "njp.gov.pk",
     "src": "Pakistan Railways"
    }
