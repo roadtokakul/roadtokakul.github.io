@@ -2,10 +2,10 @@
    2.9: the phone can wake it while the app is closed - a push from the Road to Kakul team (sent by the studio) or
    Chrome's periodic refresh for installed apps. It then looks for what is new (a team message or new messages in the
    Community chat, a new answer from the team, news), shows one notification, and a tap opens that place. */
-const CACHE = 'rtk-5.0.1-my2u9ko9';
+const CACHE = 'rtk-5.1.0-my2v5hlo';
 const META = 'rtk-meta';                 // what the app last showed: kept across versions
 const CORE = ['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'privacy.html', 'fonts/inter.woff2', 'fonts/barlowc-600.woff2', 'fonts/barlowc-700.woff2'].concat(["part-q.bin?v=aa86861187"]);
-const KEEP = ["part-q.bin?v=aa86861187","part-u.bin?v=f61a24eada","bank40.bin?v=ca8962ea10"];              // 3.52: files named by a hash (the parts of src/pro42.js, the extra questions)
+const KEEP = ["part-q.bin?v=aa86861187","part-u.bin?v=d2c3d70628","bank40.bin?v=ca8962ea10"];              // 3.52: files named by a hash (the parts of src/pro42.js, the extra questions)
 self.addEventListener('install', e => {
   // 3.52: the page was downloaded twice (as ./ and as index.html): once is enough. On an update the new page is asked for
   // afresh, and the big files that did not change (their address holds a hash) move over instead of being downloaded again.
@@ -82,6 +82,15 @@ function decide(m, chat, pack, paid, rank, note) {
   if ((m.streak || 0) >= 2 && m.lastDay === yday && pk.getUTCHours() >= 19 && m.stTold !== wk) {
     return { title: 'Your ' + m.streak + '-day streak ends at midnight', body: '10 questions keep it alive. It takes about 5 minutes.', go: 'home', tag: 'rtk-streak', st: wk };
   }
+  // 5.1: the evening after a first day (no streak yet): most students who leave, leave here
+  if (m.lastDay === yday && pk.getUTCHours() >= 19 && m.stTold !== wk) {
+    return { title: '10 questions for today', body: ((m.dn || 0) >= 5 ? 'Yesterday you answered ' + m.dn + '. ' : '') + 'Ten today start a streak. About 5 minutes.', go: 'home', tag: 'rtk-streak', st: wk };
+  }
+  // 5.1: three days or more without practice - one friendly note per absence, never a second
+  const away = m.lastDay ? Math.round((Date.parse(wk) - Date.parse(m.lastDay)) / 864e5) : 0;
+  if (away >= 3 && away <= 21 && pk.getUTCHours() >= 17 && m.cbTold !== m.lastDay) {
+    return { title: 'Your plan is where you left it', body: away + ' days without practice. 10 questions today and you are back on your road.', go: 'home', tag: 'rtk-back', cb: m.lastDay };
+  }
   // 3.39: Monday - this phone's place in yesterday's weekly test (asked from the backend), told once
   if (rank && rank.rank && rank.week && rank.week === m.wkLast && m.rkTold !== rank.week) {
     const me = rank.me || {}, beat = rank.of > 1 ? ' - ahead of ' + rank.pct + '% of students' : '';
@@ -135,12 +144,13 @@ async function check(push) {
   if (n.win) m.winFor = n.win;
   if (n.wk) m.wkTold = n.wk;
   if (n.st) m.stTold = n.st;
+  if (n.cb) m.cbTold = n.cb;
   if (n.op) m.opTold = n.op;
   if (n.rk) m.rkTold = n.rk;
   if (n.pr) m.prTold = n.pr;
   if (n.nt) m.ntTold = n.nt;
   await saveMeta(m);                     // told once: never the same thing twice
-  return self.registration.showNotification(n.title, { body: n.body, icon: 'icon-192.png', badge: 'icon-192.png', tag: n.tag, renotify: true, data: { go: n.go } });
+  return self.registration.showNotification(n.title, { body: n.body, icon: 'icon-192.png', badge: 'icon-192.png', tag: n.tag, renotify: true, data: { go: n.go, tag: n.tag } });
 }
 // a push also brings the newest version of the app, ready for the next open
 self.addEventListener('push', e => { e.waitUntil(Promise.all([self.registration.update().catch(() => { }), check(true)])); });
@@ -150,7 +160,8 @@ self.addEventListener('periodicsync', e => {
 self.addEventListener('notificationclick', e => {
   e.notification.close();
   const go = (e.notification.data && e.notification.data.go) || 'home';
-  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(cs => {
+  const seen = caches.open(META).then(c => c.put('open.json', new Response(JSON.stringify({ at: Date.now(), tag: (e.notification.data && e.notification.data.tag) || 'rtk' })))).catch(() => { });     // 5.1: the app counts "opened from a notification"
+  e.waitUntil(seen.then(() => self.clients.matchAll({ type: 'window', includeUncontrolled: true })).then(cs => {
     const c = cs.find(x => 'focus' in x);
     if (c) { c.postMessage({ rtkGo: go }); return c.focus(); }
     return self.clients.openWindow('./#' + go);
