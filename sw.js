@@ -2,16 +2,16 @@
    2.9: the phone can wake it while the app is closed - a push from the Road to Kakul team (sent by the studio) or
    Chrome's periodic refresh for installed apps. It then looks for what is new (a team message or new messages in the
    Community chat, a new answer from the team, news), shows one notification, and a tap opens that place. */
-const CACHE = 'rtk-4.6.1-my2t0wlt';
+const CACHE = 'rtk-5.0.0-my2tzu2w';
 const META = 'rtk-meta';                 // what the app last showed: kept across versions
 const CORE = ['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'privacy.html', 'fonts/inter.woff2', 'fonts/barlowc-600.woff2', 'fonts/barlowc-700.woff2'].concat(["part-q.bin?v=aa86861187"]);
-const KEEP = ["part-q.bin?v=aa86861187","part-u.bin?v=855a126cfd","bank40.bin?v=ca8962ea10"];              // 3.52: files named by a hash (the parts of src/pro42.js, the extra questions)
+const KEEP = ["part-q.bin?v=aa86861187","part-u.bin?v=ebfc6cfaa4","bank40.bin?v=ca8962ea10"];              // 3.52: files named by a hash (the parts of src/pro42.js, the extra questions)
 self.addEventListener('install', e => {
   // 3.52: the page was downloaded twice (as ./ and as index.html): once is enough. On an update the new page is asked for
   // afresh, and the big files that did not change (their address holds a hash) move over instead of being downloaded again.
   e.waitUntil((async () => {
     const c = await caches.open(CACHE), old = (await caches.keys()).filter(k => k !== CACHE && k !== META && k.startsWith('rtk-'));
-    for (const k of old) { const o = await caches.open(k); for (const r of await o.keys()) if (/\/fonts\//.test(r.url) || KEEP.some(f => r.url.endsWith('/' + f))) { const x = await o.match(r); if (x) await c.put(r, x); } }
+    for (const k of old) { const o = await caches.open(k); for (const r of await o.keys()) if (/\/(fonts|t)\//.test(r.url) || KEEP.some(f => r.url.endsWith('/' + f))) { const x = await o.match(r); if (x) await c.put(r, x); } }
     const miss = []; for (const f of CORE) if (!(await c.match(f))) miss.push(old.length && f === './' ? new Request(f, { cache: 'no-cache' }) : f);
     await c.addAll(miss);
     self.skipWaiting();
