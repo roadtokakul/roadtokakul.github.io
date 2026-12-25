@@ -1,5 +1,5 @@
 {
- "version": "2026-12-25.144000",
+ "version": "2026-12-25.173609",
  "news": [
   {
    "t": "Apply only on official websites — joinpakarmy.gov.pk, joinpaknavy.gov.pk, joinpaf.gov.pk",
@@ -493,6 +493,33 @@
     "bps": "MP-III Scale",
     "apply": "njp.gov.pk",
     "src": "Pakistan Railways"
+   },
+   {
+    "id": 17,
+    "t": "Director/ Business Development, Deputy Director (Financial Analyst)",
+    "org": "Ministry of Railways",
+    "posts": "2",
+    "last": "",
+    "img": "https://roadtokakul.github.io/ads/srk_17_1798220126.jpg",
+    "url": "https://www.pakrail.gov.pk/images/careers/FinalAdvertisement15Oct2026.pdf",
+    "age": "Max. 50 years (for Sr 01), Max. 45 years (for Sr 02)",
+    "edu": "MBA/MS, MS (Finance)/ MSc (Economics)/ ACCA/CA",
+    "bps": "PPS-10, PPS-09",
+    "apply": "https://njp.gov.pk/",
+    "src": "Pakistan Railways"
+   },
+   {
+    "id": 18,
+    "t": "Deputy Director / Assistant Director",
+    "org": "Punjab Education Foundation",
+    "posts": "7",
+    "last": "",
+    "img": "https://roadtokakul.github.io/ads/srk_18_1798220164.jpg",
+    "url": "https://www.pef.edu.pk/pdf/Ad/HR/Jang Job Opportunities.pdf",
+    "age": "40 Years Maximum (Sr. 1-4), 35 Years Maximum (Sr. 5-7)",
+    "edu": "Chartered Accountant/ ACCA/ ACMA OR Relevant Masters/M.Com/ MBA Finance, MS Finance, MS (A",
+    "dom": "Open Merit",
+    "src": "PEF"
    }
   ]
  },
