@@ -1,5 +1,5 @@
 {
- "version": "2026-12-25.021712",
+ "version": "2026-12-25.022153",
  "news": [
   {
    "t": "Apply only on official websites — joinpakarmy.gov.pk, joinpaknavy.gov.pk, joinpaf.gov.pk",
@@ -463,6 +463,20 @@
     "age": "Maximum: 62 Years",
     "edu": "Ph.D. in Computer Engineering, Information Technology, Computer Science with 07 years prof",
     "bps": "MP-I Scale",
+    "apply": "njp.gov.pk",
+    "src": "Pakistan Railways"
+   },
+   {
+    "id": 15,
+    "t": "Director General Co-ordination",
+    "org": "Ministry of Railways",
+    "posts": "01 Post",
+    "last": "",
+    "img": "https://roadtokakul.github.io/ads/srk_15_1798165300.jpg",
+    "url": "https://www.pakrail.gov.pk/images/careers/Advertisement_JD_and_Shortlisting(1).pdf",
+    "age": "Max= 62 Years",
+    "edu": "Ph.D. in National Security/Criminology with 05 years professional experience or Master Deg",
+    "bps": "MP-II Scale",
     "apply": "njp.gov.pk",
     "src": "Pakistan Railways"
    }
