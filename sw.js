@@ -2,10 +2,10 @@
    2.9: the phone can wake it while the app is closed - a push from the Road to Kakul team (sent by the studio) or
    Chrome's periodic refresh for installed apps. It then looks for what is new (a team message or new messages in the
    Community chat, a new answer from the team, news), shows one notification, and a tap opens that place. */
-const CACHE = 'rtk-5.3.0-my34qb2k';
+const CACHE = 'rtk-5.4.0-my4ire5b';
 const META = 'rtk-meta';                 // what the app last showed: kept across versions
-const CORE = ['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'privacy.html', 'fonts/inter.woff2', 'fonts/barlowc-600.woff2', 'fonts/barlowc-700.woff2'].concat(["part-q.bin?v=aa86861187"]);
-const KEEP = ["part-q.bin?v=aa86861187","part-u.bin?v=e1294c4df8","bank40.bin?v=ca8962ea10"];              // 3.52: files named by a hash (the parts of src/pro42.js, the extra questions)
+const CORE = ['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'privacy.html', 'fonts/inter.woff2', 'fonts/barlowc-600.woff2', 'fonts/barlowc-700.woff2'].concat(["part-q.bin?v=aa86861187","part-x.bin?v=c5deee24e9"]);
+const KEEP = ["part-q.bin?v=aa86861187","part-x.bin?v=c5deee24e9","part-u.bin?v=a2c9040473","bank40.bin?v=ca8962ea10"];              // 3.52: files named by a hash (the parts of src/pro42.js, the extra questions)
 self.addEventListener('install', e => {
   // 3.52: the page was downloaded twice (as ./ and as index.html): once is enough. On an update the new page is asked for
   // afresh, and the big files that did not change (their address holds a hash) move over instead of being downloaded again.
