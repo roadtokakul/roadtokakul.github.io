@@ -2,10 +2,10 @@
    2.9: the phone can wake it while the app is closed - a push from the Road to Kakul team (sent by the studio) or
    Chrome's periodic refresh for installed apps. It then looks for what is new (a team message or new messages in the
    Community chat, a new answer from the team, news), shows one notification, and a tap opens that place. */
-const CACHE = 'rtk-5.4.0-my4ire5b';
+const CACHE = 'rtk-5.5.0-my4jiqil';
 const META = 'rtk-meta';                 // what the app last showed: kept across versions
 const CORE = ['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'privacy.html', 'fonts/inter.woff2', 'fonts/barlowc-600.woff2', 'fonts/barlowc-700.woff2'].concat(["part-q.bin?v=aa86861187","part-x.bin?v=c5deee24e9"]);
-const KEEP = ["part-q.bin?v=aa86861187","part-x.bin?v=c5deee24e9","part-u.bin?v=a2c9040473","bank40.bin?v=ca8962ea10"];              // 3.52: files named by a hash (the parts of src/pro42.js, the extra questions)
+const KEEP = ["part-q.bin?v=aa86861187","part-x.bin?v=c5deee24e9","part-u.bin?v=9d7e206c63","part-s.bin?v=83c2b6eef0","bank40.bin?v=ca8962ea10"];              // 3.52: files named by a hash (the parts of src/pro42.js, the extra questions)
 self.addEventListener('install', e => {
   // 3.52: the page was downloaded twice (as ./ and as index.html): once is enough. On an update the new page is asked for
   // afresh, and the big files that did not change (their address holds a hash) move over instead of being downloaded again.
@@ -45,6 +45,7 @@ async function saveMeta(m) {
 function decide(m, chat, pack, paid, rank, note) {
   // 3.38: the payment this phone sent for approval is approved - the best news first (told once per Transaction ID)
   if (paid && paid.pass === 'active' && m.wait && m.opTold !== m.wait.tid) {
+    if (m.wait.sp) return { title: 'Your speaking course is open 🎉', body: 'Your payment is confirmed. All thirty days are yours. Ten minutes today is a good start.', go: 'speak', tag: 'rtk-open', op: m.wait.tid };
     return m.wait.lib ? { title: 'Your library is open 🎉', body: 'Your payment is confirmed. All twelve summaries are yours - tap to start reading.', go: 'home', tag: 'rtk-open', op: m.wait.tid }
       : { title: 'Your pass is open 🎉', body: 'Your payment is confirmed and everything is unlocked. Tap to start - make today count.', go: 'home', tag: 'rtk-open', op: m.wait.tid };
   }
