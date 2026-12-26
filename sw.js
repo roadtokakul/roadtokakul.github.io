@@ -2,10 +2,10 @@
    2.9: the phone can wake it while the app is closed - a push from the Road to Kakul team (sent by the studio) or
    Chrome's periodic refresh for installed apps. It then looks for what is new (a team message or new messages in the
    Community chat, a new answer from the team, news), shows one notification, and a tap opens that place. */
-const CACHE = 'rtk-5.6.0-my4klb52';
+const CACHE = 'rtk-5.7.0-my4lfnyh';
 const META = 'rtk-meta';                 // what the app last showed: kept across versions
 const CORE = ['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'privacy.html', 'fonts/inter.woff2', 'fonts/barlowc-600.woff2', 'fonts/barlowc-700.woff2'].concat(["part-q.bin?v=aa86861187","part-x.bin?v=4368c48d9a"]);
-const KEEP = ["part-q.bin?v=aa86861187","part-x.bin?v=4368c48d9a","part-u.bin?v=0ac21d652a","part-s.bin?v=7e33b5fd44","bank40.bin?v=ca8962ea10"];              // 3.52: files named by a hash (the parts of src/pro42.js, the extra questions)
+const KEEP = ["part-q.bin?v=aa86861187","part-x.bin?v=4368c48d9a","part-u.bin?v=fbc6ebd3b7","part-s.bin?v=a8d053bd2b","bank40.bin?v=ca8962ea10"];              // 3.52: files named by a hash (the parts of src/pro42.js, the extra questions)
 self.addEventListener('install', e => {
   // 3.52: the page was downloaded twice (as ./ and as index.html): once is enough. On an update the new page is asked for
   // afresh, and the big files that did not change (their address holds a hash) move over instead of being downloaded again.
@@ -48,6 +48,11 @@ function decide(m, chat, pack, paid, rank, note) {
     if (m.wait.sp) return { title: 'Your speaking course is open 🎉', body: 'Your payment is confirmed. All thirty days are yours. Ten minutes today is a good start.', go: 'speak', tag: 'rtk-open', op: m.wait.tid };
     return m.wait.lib ? { title: 'Your library is open 🎉', body: 'Your payment is confirmed. All twelve summaries are yours - tap to start reading.', go: 'home', tag: 'rtk-open', op: m.wait.tid }
       : { title: 'Your pass is open 🎉', body: 'Your payment is confirmed and everything is unlocked. Tap to start - make today count.', go: 'home', tag: 'rtk-open', op: m.wait.tid };
+  }
+  // 5.7: the speaking room this phone has a seat in begins soon (the studio wakes the phone about a quarter of an hour before)
+  if (m.room && m.room.at && Date.now() > m.room.at - 25 * 6e4 && Date.now() < m.room.at + 5 * 6e4 && m.rmTold !== m.room.id) {
+    const left = Math.round((m.room.at - Date.now()) / 6e4);
+    return { title: left > 1 ? 'Your speaking room begins in ' + left + ' minutes' : 'Your speaking room begins now', body: 'The others are coming too. Earphones in, one topic, twenty minutes.', go: 'room', tag: 'rtk-room', rm: m.room.id };
   }
   // 3.51: the team's private answer to this phone (told once; the app shows it whole)
   if (note && note.id > (m.ntTold || 0)) return { title: 'The team answered you', body: String(note.text).slice(0, 180), go: 'home', tag: 'rtk-note', nt: note.id };
@@ -147,6 +152,7 @@ async function check(push) {
   if (n.st) m.stTold = n.st;
   if (n.cb) m.cbTold = n.cb;
   if (n.op) m.opTold = n.op;
+  if (n.rm) m.rmTold = n.rm;
   if (n.rk) m.rkTold = n.rk;
   if (n.pr) m.prTold = n.pr;
   if (n.nt) m.ntTold = n.nt;
