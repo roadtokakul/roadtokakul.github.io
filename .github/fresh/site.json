@@ -1,0 +1,56 @@
+{
+ "data": "https://roadtokakul.github.io/fresh.json",
+ "app": "rtk",
+ "name": "Road to Kakul",
+ "url": "https://roadtokakul.github.io/",
+ "look": "guides/index.html",
+ "jobs": false,
+ "practise": "Practise for the initial test, free to start",
+ "tryPage": "practice/verbal-analogy-mcqs.html",
+ "advertsName": "Open registrations",
+ "advertsTitle": "PMA, Navy, PAF and AFNS registration, {month}: last dates",
+ "advertsDesc": "{n} open registrations for officer courses in the Pakistan Army, Navy and Air Force and for AFNS, with last date and who can apply.",
+ "advertsIntro": "Official registrations for officer courses, with the last date, who can apply and how to prepare for the initial test and ISSB.",
+ "newsTitle": "PMA, PAF, Navy and ISSB news: registration and test dates",
+ "newsDesc": "Registration, test and result dates for PMA Long Course, PAF, Pakistan Navy, AFNS and ISSB, each with its source.",
+ "newsIntro": "Registration, tests and results for officer courses on the day they are announced, each with its source.",
+ "guides": [],
+ "topics": [
+  {
+   "re": "\\bpma\\b|long course|army|kakul",
+   "n": "PMA Long Course: who can apply and every step",
+   "u": "guides/pma.html",
+   "q": 0
+  },
+  {
+   "re": "register|registration|apply|open",
+   "n": "How to register, step by step",
+   "u": "guides/register.html",
+   "q": 0
+  },
+  {
+   "re": "navy|\\bpaf\\b|air force|\\bgdp\\b",
+   "n": "Army, Navy or PAF: the three services",
+   "u": "guides/forces.html",
+   "q": 0
+  },
+  {
+   "re": "issb|call",
+   "n": "ISSB: what happens on each day",
+   "u": "guides/issb.html",
+   "q": 0
+  },
+  {
+   "re": "test|registration|course|cadet",
+   "n": "The initial test: what it asks",
+   "u": "guides/initial.html",
+   "q": 0
+  },
+  {
+   "re": ".",
+   "n": "Practice MCQs for the initial test",
+   "u": "practice/index.html",
+   "q": 0
+  }
+ ]
+}
