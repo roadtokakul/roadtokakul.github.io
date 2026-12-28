@@ -135,7 +135,9 @@ function get15(url, opt) {
   function academy() {
     let P = X.price, n = 30, d = 90, add = null, mine = get('class20_mine') || [];
     const by = ID.test(Q.get('by') || '') ? Q.get('by') : get('class20_by') || ''; if (by) put('class20_by', by);
-    const each = (d, total) => { const t = P.tiers.filter(x => total >= x[0]).pop(); return t ? Math.max(1, Math.floor((P.full[d] * (100 - t[1]) + 500) / 1000) * 10 - 1) : 0; };
+    const mOf = x => ({ 90: 3, 183: 6, 365: 12 })[x] || 0;
+    const pPct = x => (P.promo && P.promo.until > Date.now() && P.promo.pcts ? (+P.promo.pcts[mOf(x)] || 0) : 0);
+    const each = (d, total) => { const t = P.tiers.filter(x => total >= x[0]).pop(); const pct = t ? Math.max(t[1], pPct(d)) : 0; return t ? Math.max(1, Math.floor((P.full[d] * (100 - pct) + 500) / 1000) * 10 - 1) : 0; };
     const base = () => (add ? add.seats : 0);
     const quote = (k = n) => { const e = each(d, k + base()); return e ? { e, t: e * k } : null; };
     const inp = $('#n'), draw = () => {
@@ -145,7 +147,8 @@ function get15(url, opt) {
       const s = $('#sum'), h = $('#hint'); h.hidden = true;
       if (!q) { s.innerHTML = '<p class="sub">' + T('few', { n: min }) + '</p>'; $('#amt').textContent = '—'; $('#payh').textContent = T('pay', { t: '—' }); return; }
       const full = P.full[d], sv = (full - q.e) * n;
-      s.innerHTML = '<div><b>' + Rs(q.e) + '</b> ' + T('each') + ' <s>' + Rs(full) + '</s></div><div class="tot">' + T('tot', { n: fmt(n), t: Rs(q.t) }) + '</div><div class="good">' + T('save', { s: Rs(sv) }) + '</div>' + (P.promo && P.promo.until > Date.now() ? '<div class="good">' + T('promo', { p: P.promo.pct, t: day(P.promo.until - 6e4) + ' ' + new Date(P.promo.until - 6e4).toLocaleTimeString(ur ? 'ur-PK-u-nu-latn' : 'en-GB', { hour: 'numeric', minute: '2-digit', hour12: true }) }) + '</div>' : '');
+      const pp = P.promo && P.promo.until > Date.now() ? (P.promo.pcts ? pPct(d) : P.promo.pct) : 0;
+      s.innerHTML = '<div><b>' + Rs(q.e) + '</b> ' + T('each') + ' <s>' + Rs(full) + '</s></div><div class="tot">' + T('tot', { n: fmt(n), t: Rs(q.t) }) + '</div><div class="good">' + T('save', { s: Rs(sv) }) + '</div>' + (pp > 0 ? '<div class="good">' + T('promo', { p: pp, t: day(P.promo.until - 6e4) + ' ' + new Date(P.promo.until - 6e4).toLocaleTimeString(ur ? 'ur-PK-u-nu-latn' : 'en-GB', { hour: 'numeric', minute: '2-digit', hour12: true }) }) + '</div>' : '');
       $('#amt').textContent = fmt(q.t); $('#payh').textContent = T('pay', { t: Rs(q.t) });
       const nx = P.tiers.find(x => x[0] > n + base()), k = nx && nx[0] - base(), nq = nx && quote(k);
       if (nq) { const cheap = nq.t <= q.t; if (cheap || k - n <= 10) { h.hidden = false; h.innerHTML = (cheap ? T('next', { n: k, t: Rs(nq.t), m: n }) : T('nextUp', { n: k, e: Rs(nq.e) })) + ' <button type="button">' + T('take', { n: k }) + '</button>'; $('button', h).onclick = () => { n = k; draw(); }; } }
