@@ -1,5 +1,5 @@
 {
- "version": "2026-12-28.092444",
+ "version": "2026-12-28.092759",
  "news": [
   {
    "t": "Apply only on official websites — joinpakarmy.gov.pk, joinpaknavy.gov.pk, joinpaf.gov.pk",
@@ -477,6 +477,22 @@
     "edu": "Chartered Accountant/ ACCA/ ACMA OR Relevant Masters/M.Com/ MBA Finance, MS Finance, MS (A",
     "dom": "Open Merit",
     "src": "PEF"
+   },
+   {
+    "id": 19,
+    "t": "Driver Constable",
+    "org": "Special Protection Unit (SPU), Punjab",
+    "posts": "49",
+    "last": "2027-01-18",
+    "img": "https://roadtokakul.github.io/ads/srk_19_1798450074.jpg",
+    "url": "https://punjabpolice.gov.pk/system/files?file=SPU%20Advertisement_0.pdf",
+    "opens": "2026-12-30",
+    "age": "21 to 30 years",
+    "edu": "Matriculation",
+    "fee": "300",
+    "dom": "Punjab",
+    "apply": "http://punjabpolice.gov.pk",
+    "src": "Punjab Police"
    }
   ]
  },
