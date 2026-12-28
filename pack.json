@@ -1,5 +1,5 @@
 {
- "version": "2026-12-28.152453",
+ "version": "2026-12-28.180457",
  "news": [
   {
    "t": "Apply only on official websites — joinpakarmy.gov.pk, joinpaknavy.gov.pk, joinpaf.gov.pk",
@@ -134,10 +134,69 @@
       6
      ],
      "until": "2026-12-19"
+    },
+    "promo": {
+     "id": "sadaqa:2026-12-28",
+     "code": "SADAQA",
+     "pct": 60,
+     "months": [
+      3,
+      6,
+      12
+     ],
+     "start": 1798398000000,
+     "until": 1798829999000,
+     "t": "Sadaqa offer · 40% off 3 months, 60% off 6 months & 1 year",
+     "name": "Sadaqa offer",
+     "pcts": {
+      "3": 40,
+      "6": 60,
+      "12": 60
+     }
     }
    },
-   "mbbs": {},
-   "srk": {}
+   "mbbs": {
+    "promo": {
+     "id": "sadaqa:2026-12-28",
+     "code": "SADAQA",
+     "pct": 60,
+     "months": [
+      3,
+      6,
+      12
+     ],
+     "start": 1798398000000,
+     "until": 1798829999000,
+     "t": "Sadaqa offer · 40% off 3 months, 60% off 6 months & 1 year",
+     "name": "Sadaqa offer",
+     "pcts": {
+      "3": 40,
+      "6": 60,
+      "12": 60
+     }
+    }
+   },
+   "srk": {
+    "promo": {
+     "id": "sadaqa:2026-12-28",
+     "code": "SADAQA",
+     "pct": 60,
+     "months": [
+      3,
+      6,
+      12
+     ],
+     "start": 1798398000000,
+     "until": 1798829999000,
+     "t": "Sadaqa offer · 40% off 3 months, 60% off 6 months & 1 year",
+     "name": "Sadaqa offer",
+     "pcts": {
+      "3": 40,
+      "6": 60,
+      "12": 60
+     }
+    }
+   }
   }
  },
  "stats": {
