@@ -1,5 +1,5 @@
 {
- "version": "2026-12-29.190022",
+ "version": "2026-12-29.191844",
  "news": [
   {
    "t": "Apply only on official websites — joinpakarmy.gov.pk, joinpaknavy.gov.pk, joinpaf.gov.pk",
@@ -153,6 +153,16 @@
       "6": 60,
       "12": 60
      }
+    },
+    "notice": {
+     "id": "ep-down-2026-12-29",
+     "until": 1798743599000,
+     "t": "Easypaisa issue — no need to worry",
+     "t_ur": "ایزی پیسہ میں عارضی مسئلہ — پریشان نہ ہوں",
+     "b": "Easypaisa is having trouble right now, so payments may not go through. No need to worry — we have extended the Sadaqa offer (code SADAQA) for 1 more day so you get the best offer. Prepare and make your parents proud, Inshallah.",
+     "b_ur": "ایزی پیسہ میں اس وقت عارضی مسئلہ ہے، اس لیے ادائیگی شاید نہ ہو سکے۔ پریشان نہ ہوں — ہم نے صدقہ آفر (کوڈ SADAQA) مزید 1 دن بڑھا دی ہے تاکہ آپ کو بہترین آفر مل سکے۔ تیاری جاری رکھیں اور اپنے والدین کا نام روشن کریں، ان شاء اللہ۔",
+     "btn": "Got it",
+     "btn_ur": "سمجھ گیا"
     }
    },
    "mbbs": {
@@ -174,6 +184,16 @@
       "6": 60,
       "12": 60
      }
+    },
+    "notice": {
+     "id": "ep-down-2026-12-29",
+     "until": 1798743599000,
+     "t": "Easypaisa issue — no need to worry",
+     "t_ur": "ایزی پیسہ میں عارضی مسئلہ — پریشان نہ ہوں",
+     "b": "Easypaisa is having trouble right now, so payments may not go through. No need to worry — we have extended the Sadaqa offer (code SADAQA) for 1 more day so you get the best offer. Prepare and make your parents proud, Inshallah.",
+     "b_ur": "ایزی پیسہ میں اس وقت عارضی مسئلہ ہے، اس لیے ادائیگی شاید نہ ہو سکے۔ پریشان نہ ہوں — ہم نے صدقہ آفر (کوڈ SADAQA) مزید 1 دن بڑھا دی ہے تاکہ آپ کو بہترین آفر مل سکے۔ تیاری جاری رکھیں اور اپنے والدین کا نام روشن کریں، ان شاء اللہ۔",
+     "btn": "Got it",
+     "btn_ur": "سمجھ گیا"
     }
    },
    "srk": {
@@ -195,6 +215,16 @@
       "6": 60,
       "12": 60
      }
+    },
+    "notice": {
+     "id": "ep-down-2026-12-29",
+     "until": 1798743599000,
+     "t": "Easypaisa issue — no need to worry",
+     "t_ur": "ایزی پیسہ میں عارضی مسئلہ — پریشان نہ ہوں",
+     "b": "Easypaisa is having trouble right now, so payments may not go through. No need to worry — we have extended the Sadaqa offer (code SADAQA) for 1 more day so you get the best offer. Prepare and make your parents proud, Inshallah.",
+     "b_ur": "ایزی پیسہ میں اس وقت عارضی مسئلہ ہے، اس لیے ادائیگی شاید نہ ہو سکے۔ پریشان نہ ہوں — ہم نے صدقہ آفر (کوڈ SADAQA) مزید 1 دن بڑھا دی ہے تاکہ آپ کو بہترین آفر مل سکے۔ تیاری جاری رکھیں اور اپنے والدین کا نام روشن کریں، ان شاء اللہ۔",
+     "btn": "Got it",
+     "btn_ur": "سمجھ گیا"
     }
    }
   }
