@@ -1,5 +1,5 @@
 {
- "version": "2026-12-29.052326",
+ "version": "2026-12-29.052416",
  "news": [
   {
    "t": "Apply only on official websites — joinpakarmy.gov.pk, joinpaknavy.gov.pk, joinpaf.gov.pk",
@@ -559,6 +559,17 @@
  "examnews": {
   "rtk": [],
   "mbbs": [],
-  "srk": []
+  "srk": [
+   {
+    "t": "PPSC PMS 2026 Exam: Date and New Rules Announced",
+    "d": "2026-12-29",
+    "u": "https://road-to-sarkari-naukri.github.io/news/ppsc-pms-2026-exam-date-and-new-rules-announced.html"
+   },
+   {
+    "t": "FPSC CSS 2027 written exam schedule announced",
+    "d": "2026-12-29",
+    "u": "https://road-to-sarkari-naukri.github.io/news/fpsc-css-2027-written-exam-schedule-announced.html"
+   }
+  ]
  }
 }
