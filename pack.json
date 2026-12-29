@@ -1,5 +1,5 @@
 {
- "version": "2026-12-29.082333",
+ "version": "2026-12-29.082724",
  "news": [
   {
    "t": "Apply only on official websites — joinpakarmy.gov.pk, joinpaknavy.gov.pk, joinpaf.gov.pk",
@@ -552,6 +552,19 @@
     "dom": "Punjab",
     "apply": "http://punjabpolice.gov.pk",
     "src": "Punjab Police"
+   },
+   {
+    "id": 20,
+    "t": "Special Public Prosecutor",
+    "org": "Regional Directorate Anti Narcotics Force Balochistan",
+    "posts": "1",
+    "last": "2027-01-11",
+    "img": "https://roadtokakul.github.io/ads/srk_20_1798532751.jpg",
+    "url": "https://www.anf.gov.pk/images/Advtisement%20%26%20Publication%20%202027.pdf",
+    "edu": "hold license as Advocate of the High Court, Minimum 5 years experience as an advocate High",
+    "dom": "District Hub or adjoining districts",
+    "apply": "www.anf.gov.pk",
+    "src": "ANF"
    }
   ]
  },
