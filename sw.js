@@ -2,10 +2,10 @@
    2.9: the phone can wake it while the app is closed - a push from the Road to Kakul team (sent by the studio) or
    Chrome's periodic refresh for installed apps. It then looks for what is new (a team message or new messages in the
    Community chat, a new answer from the team, news), shows one notification, and a tap opens that place. */
-const CACHE = 'rtk-5.9.0-my7nha3y';
+const CACHE = 'rtk-5.9.1-myddkcvy';
 const META = 'rtk-meta';                 // what the app last showed: kept across versions
 const CORE = ['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'privacy.html', 'fonts/inter.woff2', 'fonts/barlowc-600.woff2', 'fonts/barlowc-700.woff2'].concat(["part-q.bin?v=aa86861187","part-x.bin?v=4368c48d9a"]);
-const KEEP = ["part-q.bin?v=aa86861187","part-x.bin?v=4368c48d9a","part-u.bin?v=a46eb70ad8","part-s.bin?v=a8d053bd2b","bank40.bin?v=ca8962ea10"];              // 3.52: files named by a hash (the parts of src/pro42.js, the extra questions)
+const KEEP = ["part-q.bin?v=aa86861187","part-x.bin?v=4368c48d9a","part-u.bin?v=4e9b2a7da2","part-s.bin?v=a8d053bd2b","bank40.bin?v=ca8962ea10"];              // 3.52: files named by a hash (the parts of src/pro42.js, the extra questions)
 self.addEventListener('install', e => {
   // 3.52: the page was downloaded twice (as ./ and as index.html): once is enough. On an update the new page is asked for
   // afresh, and the big files that did not change (their address holds a hash) move over instead of being downloaded again.
@@ -64,19 +64,38 @@ function decide(m, chat, pack, paid, rank, note) {
   // 3.12: keep the aspirant - a note a day or two before the pass ends, about what they keep (not about paying), and one
   // "your progress is saved" note after it ends
   const now = Date.now(), until = m.until || 0;
-  // 3.47: a festive promo code (studio 13.85.0) - once per code while it runs, never to a phone with a long pass left
+  // 3.47: a festive promo code (studio 13.85.0) - once at launch and once on the final day of multi-day offers, never to a phone with a long pass left
   const pr = pack && pack.config && pack.config.sites && pack.config.sites.rtk && pack.config.sites.rtk.promo;
-  if (!m.play && pr && pr.code && pr.pct && (pr.start || 0) <= now && now < pr.until && m.prTold !== pr.id && !(m.paid && !(until && until - now < 14 * 864e5))) {
-    const ms = (pr.months || []).filter(x => x === 3 || x === 6), lens = ms.length ? ms.join(' and ') + ' month' : 'longer';
-    const end = pr.until - now < 864e5 ? 'midnight tonight' : 'midnight on ' + new Date(pr.until + 5 * 3600e3 - 1).toUTCString().slice(0, 11).replace(',', '');   // the end of that Pakistan day
-    return { title: '🎉 ' + pr.pct + '% off: code ' + pr.code, body: (pr.t ? pr.t + '. ' : '') + pr.pct + '% off the ' + lens + ' passes until ' + end + '. Tap to use it.', go: 'pay', tag: 'rtk-promo', pr: pr.id };
+  const promoOn = !!(pr && pr.code && (pr.pct || pr.pcts) && (pr.start || 0) <= now && now < pr.until);
+  const promoMs = promoOn ? (pr.months || []).filter(x => x === 3 || x === 6) : [];
+  const promoVals = promoOn && pr.pcts ? promoMs.map(x => +pr.pcts[String(x)] || 0).filter(Boolean).sort((a, b) => a - b) : [];
+  const promoU = promoVals.filter((v, i, a) => a.indexOf(v) === i);
+  const promoLbl = promoU.length > 1 ? promoU[0] + '%–' + promoU[promoU.length - 1] + '%' : (promoU[0] || (pr && pr.pct) || 0) + '%';
+  if (!m.play && promoOn && !(m.paid && !(until && until - now < 14 * 864e5))) {
+    const lastDay = pr.until - (pr.start || 0) > 36 * 3600e3 && pr.until - now <= 864e5;
+    const prKey = lastDay ? pr.id + ':last' : pr.id;
+    if (m.prTold !== prKey) {
+      const lens = promoMs.length ? promoMs.join(' and ') + ' month' : 'longer';
+      const end = pr.until - now < 864e5 ? 'midnight tonight' : 'midnight on ' + new Date(pr.until + 5 * 3600e3 - 1).toUTCString().slice(0, 11).replace(',', '');   // the end of that Pakistan day
+      const title = (lastDay ? '⏰ Last day — ' : '🎉 ') + promoLbl + ' off: code ' + pr.code;
+      return { title, body: (pr.t ? pr.t + '. ' : '') + promoLbl + ' off the ' + lens + ' passes until ' + end + '. Tap to use it.', go: 'pay', tag: 'rtk-promo', pr: prKey };
+    }
   }
-  if (until > now && until - now < 2 * 864e5 && now - (m.renewTold || 0) > 20 * 3600e3) {
-    const h = Math.max(1, Math.round((until - now) / 3600e3));
-    return { title: h < 24 ? 'Your pass ends today' : 'Your pass ends tomorrow', body: 'Your plan, mocks, streak and progress stay with you.' + (m.play ? '' : ' Renew in one tap and keep going.'), go: m.play ? 'home' : 'pay', tag: 'rtk-renew', renew: true };
+  const renewWin = promoOn ? 7 * 864e5 : 2 * 864e5;
+  const renewGap = until - now < 2 * 864e5 ? 20 * 3600e3 : 48 * 3600e3;
+  if (until > now && until - now < renewWin && now - (m.renewTold || 0) > renewGap) {
+    const h = Math.max(1, Math.round((until - now) / 3600e3)), days = Math.ceil((until - now) / 864e5);
+    const title = h < 24 ? 'Your pass ends today' : h < 48 ? 'Your pass ends tomorrow' : 'Your pass ends in ' + days + ' days';
+    const tail = m.play ? '' : (promoOn ? ' Renew with code ' + pr.code + ' for ' + promoLbl + ' off.' : ' Renew in one tap and keep going.');
+    return { title, body: 'Your plan, mocks, streak and progress stay with you.' + tail, go: m.play ? 'home' : 'pay', tag: 'rtk-renew', renew: true };
   }
-  if (!m.play && until && until <= now && now - until < 10 * 864e5 && m.winFor !== until) {
-    return { title: 'Your progress is saved', body: 'Everything you practised is still here. Pick up where you left off — passes start at Rs 999 a month.', go: 'pay', tag: 'rtk-renew', win: until };
+  const winSpan = promoOn ? 30 * 864e5 : 10 * 864e5;
+  const winKey = promoOn ? String(until) + ':' + pr.id : until;
+  if (!m.play && until && until <= now && now - until < winSpan && m.winFor !== winKey) {
+    const body = promoOn
+      ? 'Everything you practised is still here. Come back now with code ' + pr.code + ' for ' + promoLbl + ' off.'
+      : 'Everything you practised is still here. Pick up where you left off — passes start at Rs 999 a month.';
+    return { title: 'Your progress is saved', body, go: 'pay', tag: 'rtk-renew', win: winKey };
   }
   // 3.36: the free weekly initial test (Sunday 18:00-23:30 Pakistan time) - told once a week, never after this phone sat it
   const pk = new Date(now + 5 * 3600e3), wk = pk.toISOString().slice(0, 10);
