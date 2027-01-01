@@ -1,5 +1,5 @@
 {
- "version": "2027-01-01.084413",
+ "version": "2027-01-01.114214",
  "news": [
   {
    "t": "Apply only on official websites — joinpakarmy.gov.pk, joinpaknavy.gov.pk, joinpaf.gov.pk",
@@ -350,7 +350,23 @@
  },
  "adverts": {
   "rtk": [],
-  "mbbs": [],
+  "mbbs": [
+   {
+    "id": 21,
+    "t": "MD/MS & Diploma Programs",
+    "org": "UNIVERSITY OF HEALTH SCIENCES LAHORE",
+    "posts": "",
+    "last": "2027-01-18",
+    "img": "https://roadtokakul.github.io/ads/mbbs_21_1798803659.jpg",
+    "url": "https://www.uhs.edu.pk/downloads/admissionsmdmsdiploma.jpg",
+    "opens": "2027-01-04",
+    "test": "2027-01-24",
+    "edu": "MBBS Degree with one-year house job completed, Valid Permanent PM&DC registration",
+    "fee": "Rs. 10,000/- for MD/MS programmes, Rs. 2,000/- for Level-II ",
+    "apply": "https://mdmsadmissions.uhs.edu.pk/ and https://diploma.uhs.edu.pk/",
+    "src": "UHS"
+   }
+  ],
   "srk": [
    {
     "id": 5,
